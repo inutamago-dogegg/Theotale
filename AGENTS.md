@@ -5,7 +5,7 @@
 ## 読む順番
 
 1. [Theotale-Requirements.md](docs/Theotale-Requirements.md)　D01〜D36(確定)と、モック比較後の方針
-2. [Theotale-Design-Review.md](docs/Theotale-Design-Review.md)　D37〜D46(提案)と、試作で確認すること
+2. [Theotale-Design-Review.md](docs/Theotale-Design-Review.md)　D37〜D46(提案)、D47(確定)と、試作で確認すること
 
 ## 進め方
 

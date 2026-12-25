@@ -9,7 +9,7 @@
 
 ## 進め方
 
-- 機能を考える、決める、作る、確かめる作業の前に [theo-workflow](.claude/skills/theo-workflow/SKILL.md) を読む。
+- 開発の手順は [requirements-first](.claude/skills/requirements-first/SKILL.md)、判断の記録やCodexへの依頼などの共通の決まりは [theo-workflow](.claude/skills/theo-workflow/SKILL.md) に従う。作業の前に両方を読む。
 - 使い勝手に関わる判断は、どぐえぐさんが決める。未決のものは文書に「提案」として書きため、まとめて聞く。
 - 決定は該当する文書に反映し、D番号を維持する。確定と提案を区別する。
 - 要件、設計、調査の文書は `docs/`、操作モックは `mocks/` に置く。

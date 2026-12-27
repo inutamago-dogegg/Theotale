@@ -1,0 +1,11 @@
+name: 要望
+description: こうしたいのにできない、など
+labels: [enhancement]
+body:
+  - type: textarea
+    id: want
+    attributes:
+      label: したいこと
+      description: どんな時に、何をしようとして困ったかを書いてください
+    validations:
+      required: true

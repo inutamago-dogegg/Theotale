@@ -1,0 +1,39 @@
+Copyright (c) 2026 どぐえぐ (dogegg / inutamago-dogegg)
+All rights reserved.
+
+このリポジトリのソースコード、文書、画像は、読んでもらうために公開しています。
+オープンソースではありません。
+
+認めること
+  1. このリポジトリをGitHub上で閲覧すること。GitHubの利用規約が全利用者に認める
+     範囲の操作(GitHub上でのフォークを含む)を、GitHubの中で行うこと。
+  2. 作者がこのリポジトリのReleasesで配布する実行ファイル(配布版)を、無料で
+     ダウンロードし、自分のパソコンで使うこと。仕事での利用も含みます。
+
+認めないこと
+  作者から事前に書面(電子メールやGitHub上の返事を含む)で許可を得ずに、ソース
+  コード、文書、画像、配布版の全部または一部を、複製、改変、再配布、販売すること。
+  上の「認めること」と、法律が許す引用などの利用は除きます。
+
+作ったもの
+  配布版を使って作った作品の権利は、作った人にあります。作者は権利を主張しません。
+
+ほかの人が作った部品
+  使用しているライブラリ、辞書などには、それぞれのライセンスが適用されます。この
+  文書は、それらのライセンスが与える権利を制限しません。
+
+無保証
+  ソフトウェアは現状のまま提供します。作者は、動作、正確さ、特定の目的に合うことを
+  保証せず、使ったことで生じた損害について、法律が許す範囲で責任を負いません。
+
+---------------------------------------------------------------------------
+English summary (the Japanese text above governs)
+
+This repository is source-available for reading only. It is not open source.
+You may view it (and use the functions GitHub's Terms of Service grant to all
+users, within GitHub), and you may download and use the official binaries from
+this repository's Releases free of charge, including at work. Copying,
+modifying, redistributing or selling the source code, documents, images or
+binaries requires prior written permission from the author. Works you create
+with the software are yours. Third-party components remain under their own
+licenses. Provided "as is", without warranty of any kind.

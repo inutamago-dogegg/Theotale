@@ -1,0 +1,25 @@
+name: 不具合の報告
+description: 動かない、消えた、表示がおかしいなど
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: 版の番号とOS
+      placeholder: "例: 0.1.0、Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: したこと
+      description: 同じことが起きるまでの操作を順に書いてください
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 起きたことと、期待していたこと
+      description: この内容は公開されます。作品の中身や個人の情報は載せないでください
+    validations:
+      required: true

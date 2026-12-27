@@ -33,10 +33,7 @@ AIがなくても、書く、並べる、つなぐ、確かめる、はすべて
 - 頼むと、選んだカードの文と依頼が、そのAIの会社へ送られます。送る内容は、頼む前後に画面で確かめられます。
 - 入れた場所がふつうと違うときは、環境変数 `THEOTALE_AGY` と `THEOTALE_CODEX` に実行ファイルの場所を書きます。
 
-実在の作品の組み立ては、このリポジトリに入っていません。資料棚に作品名を入れて「組み立てを調べる」を押すと、調べた結果が手元に残ります。手元のファイルも読みます。
-
-- `%LOCALAPPDATA%\Theotale-Trial\structures` の `.json`　作品の組み立て。形は [structure-research.md](mocks/structure-research.md) の「出すもの」
-- `%LOCALAPPDATA%\Theotale-Trial\local\samples.json`　追加の見本。最初から入っている見本は、Theotaleのために作った『見る係』だけです。
+作品を調べ、組み立てを見て、留めておけます。調べたものは手元のパソコンだけに残ります。
 
 ### 画面の案
 

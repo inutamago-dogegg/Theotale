@@ -563,10 +563,11 @@ async function probe(name){
  try{
   const child=launchAI(name,name==='Gemini'?['login','--status']:['login','status'],dir)
   child.stdin.on('error',()=>{}).end();child.stdout.resume();child.stderr.resume()
-  let timer=setTimeout(()=>terminate(child),90000)
+  // パソコンが混んでいると起動だけで二分を超える。待ち切れなかっただけの時を、ログイン切れと言わない。
+  let expired=false,timer=setTimeout(()=>{expired=true;terminate(child)},+process.env.THEOTALE_PROBE_MS||240000)
   try{
    const status=await new Promise((resolve,reject)=>child.once('error',reject).once('close',resolve))
-   availability[name]=status===0?'':failure(name,status===1?'login':'')
+   availability[name]=status===0?'':expired?name+'の確認に時間がかかっています。このまま頼めます。':failure(name,status===1?'login':'')
   }finally{clearTimeout(timer)}
  }catch(e){availability[name]=failure(name,e.code)}
  finally{fs.rm(dir,{recursive:true,force:true},()=>{})}

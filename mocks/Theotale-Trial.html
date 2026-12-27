@@ -574,7 +574,12 @@ async function manageWork(k,id){
  try{
   flush()
   let w=await workData(id)
-  if(k==='export')return backup(w.state)
+  if(k==='export'){
+   const titles=recorded(w.state)
+   if(!titles.length)return backup(w.state)
+   return modal('調べた作品の記録も入ります','<p>このファイルには、次の作品を調べた記録が入ります。人に渡すときは気をつけてください。</p><ul>'+titles.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'+btn('exportAll:'+w.id,'記録も入れて保存',true))
+  }
+  if(k==='exportAll'){$('#dlg').close();return backup(w.state)}
   if(k==='rename')return modal('題を変える',field('workName',w.title,'題名')+btn('named:'+id,'残す'))
   if(k==='named'){
    w.title=w.state.base.title=val('workName').trim()||'無題'
@@ -1478,7 +1483,7 @@ async function jobAction(k,id){
   }
   if(k!=='result'){await api(k==='codex'?'retry':k,{id,...(k==='codex'?{writer:'Codex'}:{})});return sync()}
   let j=await api('job',{id}),x=j.input
-  if(j.research&&!j.result?.raw){if(!s)load('empty');stockFilter='';onlyClips=false;u.left=true;render();$('#stockList')?.scrollIntoView({block:'nearest'});return}
+  if(j.research&&!j.result?.raw){if(!s)load('empty');stockFilter='';onlyClips=false;u.left=true;u.notes=false;render();$('#stockList')?.scrollIntoView({block:'nearest'});return}
   if(x.work!==workId)await openWork(x.work)
   if(workId!==x.work)return
   if(x.attempts){
@@ -1949,24 +1954,23 @@ function stockList(){
 }
 const openNotes=new Set()
 document.addEventListener('toggle',e=>{let id=e.target.dataset?.note;if(id&&e.target.isConnected)openNotes[e.target.open?'add':'delete'](id)},true)
-function shelfRows(){
- const empty=!stock.size&&!studies().length&&!builtins.length
- return stockList()||(empty&&online?'<p>まだ作品がありません。上の欄に作品名を入れて「組み立てを調べる」を押すと、調べた作品がここに並びます。</p>':'')
-}
+// 資料が一つもない間は、調べる欄だけを見せる。
+const shelfEmpty=()=>!stock.size&&!studies().length&&!builtins.length
 function showStock(){
  let box=$('#stockList');if(!box)return
  if(box.contains(document.activeElement)){
   box.addEventListener('focusout',()=>setTimeout(showStock,100),{once:true});return
  }
- box.innerHTML=shelfRows()
+ box.innerHTML=stockList()
+ $('#shelf').hidden=shelfEmpty()
 }
 function researchTools(){
  return (online?'<h3>知っている作品の組み立てを調べる</h3><div class="shelfFields">'+field('strTitle','','作品名')+field('strScope','','範囲（任意）')+btn('strFind','組み立てを調べる')+'</div>':'')+
   '<h3>自分の話に近い作品を探す</h3>'+btn('research',nearTitle())
 }
 function shelfPanel(){
- return '<h3>ためた資料</h3><div class="shelfFields">'+field('stockFilter',stockFilter,'資料を絞り込む')+btn('clips','📎 留めたものだけ',onlyClips)+'</div>'+
-  ([...stock.values()].some(a=>a.deleted)?btn('stockUndo','捨てた資料を戻す'):'')+'<div id="stockList">'+shelfRows()+'</div>'
+ return '<div id="shelf"'+(shelfEmpty()?' hidden':'')+'><h3>ためた資料</h3><div class="shelfFields">'+field('stockFilter',stockFilter,'資料を絞り込む')+btn('clips','📎 留めたものだけ',onlyClips)+'</div>'+
+  ([...stock.values()].some(a=>a.deleted)?btn('stockUndo','捨てた資料を戻す'):'')+'<div id="stockList">'+stockList()+'</div></div>'
 }
 function attachStock(a,p){
  if(!a)return
@@ -2033,7 +2037,7 @@ async function findWorks(copyOnly){
   return
  }
  if(!online)return
- try{await submit('research',{request:subject,prompt:researchPrompt(subject),origin:cur()?.id});stockFilter='';onlyClips=false;u.left=true;render();$('#stockList')?.scrollIntoView({block:'start'})}
+ try{await submit('research',{request:subject,prompt:researchPrompt(subject),origin:cur()?.id});stockFilter='';onlyClips=false;u.left=true;u.notes=false;render();$('#stockList')?.scrollIntoView({block:'start'})}
  catch(e){el.innerHTML=esc(e.message)+' '+btn('researchGo','もう一度頼む')}
 }
 function placeFinding(item,p){
@@ -3054,6 +3058,12 @@ async function files(list,p){
  if(p)p.y+=210
  }catch{note('ファイルを読めませんでした')}
 }
+function recorded(state){
+ return [...new Set([state.base,state.other].filter(Boolean).flatMap(x=>[
+  ...x.docs.filter(t=>t.steps||storySource(t)).map(t=>(storySource(t)||t).title.replace(/【結末】/g,'')),
+  ...(x.references||[]).map(r=>r.clip.snapshot.work.title)
+ ]))]
+}
 function backup(state=s){
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));a.download='Theotale.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
@@ -3172,7 +3182,7 @@ function run(action){
  if(command==='connectLocal')return connectLocal()
  if(command==='combine')return combine()
  if(command==='switch')return openWork(arg)
- if(['trashWork','restoreWork','rename','named','export'].includes(command))return manageWork(command,arg||workId)
+ if(['trashWork','restoreWork','rename','named','export','exportAll'].includes(command))return manageWork(command,arg||workId)
  if(command==='project')return projectList()
  if(!s){if(action==='close')return projectList();if(action==='import')return choose(true);if(action.startsWith('load:'))return load(action.split(':')[1]);return}
  let [k,id,j]=action.split(':'),c=cur(),a=get(id),r=d.routes.find(t=>t.id===id)||active(),i=Number(id),p=at
@@ -3302,7 +3312,7 @@ function run(action){
  case 'graphFit':return fitGraph()
  case 'view':u.needSel=[];graphView=null;u.view=i;u.full=i===4;u.notes=false;if(i===4){u.right=false;if(c?.type==='場面')u.when=c.id};if(i===2&&c?.type==='場面')u.target=c.id;break
  case 'expand':graphView=null;u.full=!u.full;break
- case 'docs':u.left=!u.left;render();fitIdeas();return
+ case 'docs':u.left=!u.left;if(u.left)u.notes=false;render();fitIdeas();if(u.left&&shelfEmpty())$('[data-field=strTitle]')?.focus();return
  case 'doc':u.doc=id;u.left=true;u.fix=false;u.quote='';quote=null;break
  case 'source':if(a&&!a.ref)return run('go:'+id);u.doc=a?.ref||id;u.quote=a?.id;u.left=true;u.fix=false;render();$('mark.current')?.scrollIntoView({block:'center'});return
  case 'fix':u.fix=!u.fix;break

@@ -8,9 +8,39 @@
 
 要件の整理と操作モックの段階です。**製品のアプリと配布版は、まだありません。** 要件は変わることがあります。
 
+一つの作品を通しで作れる試作のモックがあります。カードを並べて話を組み立て、AIに案を頼み、参考にする作品の組み立てを調べられます。試作なので、画面と保存の形は変わることがあります。
+
 ## 使い方
 
-リポジトリをダウンロードし、`mocks/` の中のHTMLをブラウザーで開くと、画面の案を触れます。見た目と操作を比べるための見本で、作品作りには使えません。
+Windowsで動きます。リポジトリをダウンロードして使います。
+
+### 試作のモック
+
+1. [Node.js](https://nodejs.org/) を入れる。
+2. [Start-Theotale-Trial.cmd](mocks/Start-Theotale-Trial.cmd) を開く。ふだんのブラウザーで画面が開きます。一緒に出る黒い窓を閉じると止まります。
+
+書いたものは、パソコンの中の `%LOCALAPPDATA%\Theotale-Trial` に自動で保存されます。
+
+AIがなくても、書く、並べる、つなぐ、確かめる、はすべて使えます。AIに頼むには、次の二つを入れて、それぞれログインします。
+
+| 使う所 | AI | 要るもの |
+|---|---|---|
+| アイデアから広げる、続き、台詞の言い換え、決まりの抜け道 | Gemini | [Antigravity CLI](https://antigravity.google/) |
+| 作品の検索、組み立ての調査、出典との照らし合わせ | Codex | [Codex CLI](https://github.com/openai/codex) |
+
+- 文章を書くAIは、画面右上の「その他」でCodexに替えられます。Geminiが使えないときは理由が出て、「Codexで頼む」を選べます。
+- 「アイデアから広げる」は、参考作品の検索と照らし合わせもするので、両方のAIを使います。
+- 頼むと、選んだカードの文と依頼が、そのAIの会社へ送られます。送る内容は、頼む前後に画面で確かめられます。
+- 入れた場所がふつうと違うときは、環境変数 `THEOTALE_AGY` と `THEOTALE_CODEX` に実行ファイルの場所を書きます。
+
+実在の作品の組み立ては、このリポジトリに入っていません。資料棚に作品名を入れて「組み立てを調べる」を押すと、調べた結果が手元に残ります。手元のファイルも読みます。
+
+- `%LOCALAPPDATA%\Theotale-Trial\structures` の `.json`　作品の組み立て。形は [structure-research.md](mocks/structure-research.md) の「出すもの」
+- `%LOCALAPPDATA%\Theotale-Trial\local\samples.json`　追加の見本。最初から入っている見本は、Theotaleのために作った『見る係』だけです。
+
+### 画面の案
+
+ブラウザーで開くと触れます。見た目と操作を比べるための見本で、作品作りには使えません。
 
 - [Theotale.html](mocks/Theotale.html)　最初の画面の案
 - [Theotale-Layouts.html](mocks/Theotale-Layouts.html)　配置の比較
@@ -22,7 +52,7 @@
 
 ## 文書
 
-- [要件](docs/Theotale-Requirements.md)、[設計の見直しと、試作で確かめること](docs/Theotale-Design-Review.md)、[変更の記録](CHANGELOG.md)
+- [要件](docs/Theotale-Requirements.md)、[設計の見直しと、試作で確かめること](docs/Theotale-Design-Review.md)、[試作のモックの仕様](docs/Theotale-Interaction-Trial.md)、[変更の記録](CHANGELOG.md)
 
 不具合の報告と要望は [Issues](https://github.com/inutamago-dogegg/theotale/issues) へどうぞ。プルリクエストは受け付けていません。詳しくは [参加について](CONTRIBUTING.md) と [安全上の問題の知らせ方](SECURITY.md) にあります。
 

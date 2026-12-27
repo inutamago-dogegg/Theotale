@@ -39,12 +39,14 @@ for (const file of files.filter((f) => f.endsWith(".md"))) {
   }
 }
 
-// 4. 公開してはいけないもの
+// 4. リポジトリに入れてはいけないもの
 const secrets = [
   [/-----BEGIN [A-Z ]*PRIVATE KEY-----/, "秘密鍵"],
   [/\b(gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{30,}|sk-[A-Za-z0-9_-]{32,}|AKIA[0-9A-Z]{16}|AIza[\w-]{35})/, "アクセス用の鍵"],
   [/[\w.+-]+@(gmail|outlook|hotmail|icloud|yahoo)\.[a-z.]{2,}/i, "個人のメールアドレス"],
   [/[A-Z]:[\\/]+Users[\\/]+(?!<|%|\$|Public\b|runneradmin\b|name\b|test\b|someone\b|作者)[^\\/\s"'`]+[\\/]/i, "パソコンの中の個人の場所"],
+  // 作品の記録やクリップは、使う人のパソコンの中だけに置く。試験には example.com などの架空のリンクを使う。
+  [/\b(youtu\.be\/[\w-]{11}|youtube\.com\/(watch\?v=|shorts\/|playlist\?list=)[\w-]{11}|store\.steampowered\.com\/app\/\d|nicovideo\.jp\/watch\/\w|open\.spotify\.com\/(track|album)\/|soundcloud\.com\/[\w-]+\/|[\w-]+\.bandcamp\.com\/(track|album)\/)/, "実在の作品へのリンク"],
 ];
 for (const file of files) {
   if (statSync(file).size > 4 << 20) continue;

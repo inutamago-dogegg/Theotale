@@ -1452,6 +1452,7 @@ async function submit(path,input){
   try{await api(path,payload);break}
   catch(e){if(e.message!==disconnected||i>=12)throw e;await new Promise(done=>setTimeout(done,500))}
  }
+ askedJobs.add(id)
  await sync()
  return id
 }
@@ -1552,14 +1553,19 @@ async function refreshStructure(){
 }
 // 画像は表示中のページだけで共有し、作品の保存・写しには渡さない。
 const workCovers=new Map(),duplicateCovers=new Set()
+// この画面で頼んだ検索と調査の結果。頼んだ続きなので、一覧でも画像を取りに行く。
+const askedJobs=new Set()
+const askedFor=id=>historyJobs.some(j=>askedJobs.has(j.id)&&(j.id===id||j.items?.includes(id)))
 function cover(work,small=false){
  const {title,kind,year}=work,pages=[work.official,...work.pages||[]].map(webURL).filter(Boolean)
  let key=''
  if(online&&pages.length){
   const request={title,original:work.original||'',pages,year:year||''}
   key=JSON.stringify(request)
-  if(!workCovers.has(key))workCovers.set(key,api('official-image',request).catch(()=>({})))
-  const result=workCovers.get(key)
+  // 一覧を出しただけでは、手元にない画像を取りに行かない。作品を開いたときに取る。
+  const held=small&&!askedFor(work.id)&&!workCovers.has(key)?'held '+key:key
+  if(!workCovers.has(held))workCovers.set(held,api('official-image',{...request,held:held!==key}).catch(()=>({})))
+  const result=workCovers.get(held)
   queueMicrotask(async()=>{
    const {src,page,digest,duplicate}=await result
    if(duplicate){
@@ -1946,7 +1952,7 @@ function stockList(){
   if(a.snapshot)return clipShelf(a)
   const source=storySource(a)
   let link=source?webURL(source.official):sealed(a)?webURL(a.official):a.links?.[0]||a.url
-  return '<article class="stock" draggable="true" data-stock="'+a.id+'">'+(a.steps?cover(a,true):source?cover({...source,title:source.title.replace(/【結末】|[『』]/g,'').trim()},true):'')+btn('stockOpen:'+a.id,a.title)+'<small>'+esc([a.author||source?.作者,a.year].filter(Boolean).join(' ・ '))+'</small><div>'+esc(source?source.intro:a.intro||(!sealed(a)&&a.text?.slice(0,72))||'')+'</div>'+
+  return '<article class="stock" draggable="true" data-stock="'+a.id+'">'+(a.steps?cover(a,true):source?cover({...source,id:a.id,title:source.title.replace(/【結末】|[『』]/g,'').trim()},true):'')+btn('stockOpen:'+a.id,a.title)+'<small>'+esc([a.author||source?.作者,a.year].filter(Boolean).join(' ・ '))+'</small><div>'+esc(source?source.intro:a.intro||(!sealed(a)&&a.text?.slice(0,72))||'')+'</div>'+
    (link&&/^https?:\/\//i.test(link)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(link)+'">'+esc(siteName(link))+'</a>'+(!sealed(a)&&a.links&&!a.verified?.[0]?unsure:''):'')+
    (a.steps?structureButton(a.id):'')+'<div>'+btn('star:'+a.id,a.clip?'📎 留めた':'📎 留める',a.clip)+btn('attachStock:'+a.id,'この作品に追加')+btn('trashStock:'+a.id,'捨てる')+'</div>'+
    '<details data-note="'+a.id+'"'+(a.tags||a.memo||openNotes.has(a.id)?' open':'')+'><summary>分類・メモ</summary>'+field('tags:'+a.id,a.tags,'分類（読点で区切る）')+field('memo:'+a.id,a.memo,'一行メモ')+'</details></article>'
@@ -2560,7 +2566,11 @@ function ask(extra='',kind=0){
  let ids=new Set(u.sel)
  for(let e of connections())if(u.sel.includes(e.a)||u.sel.includes(e.b)){ids.add(e.a);ids.add(e.b)}
  if(originNeed?.fact)ids.add(originNeed.fact)
- let cards=d.cards.filter(c=>ids.has(c.id)||kind===6&&c.adopted)
+ if(kind===6){
+  // 送るのは、選んだカードと線でたどれる採用済みの案だけ。作品のほかの部分は入れない。
+  for(let id of ids)if(u.sel.includes(id)||get(id)?.adopted)for(let e of connections())for(let [a,b] of [[e.a,e.b],[e.b,e.a]])if(a===id&&(u.sel.includes(id)||get(b)?.adopted))ids.add(b)
+ }
+ let cards=d.cards.filter(c=>ids.has(c.id))
  let refs=new Set(cards.flatMap(c=>[c.ref,...c.refs,...c.links.map(l=>l.id)]))
  context=[...new Set([...cards,...d.cards.filter(c=>refs.has(c.id))])].map(({id,type,title,text,body,show,needs,lie,interpret})=>({id,type,title,text,body,show,needs,lie,interpret}))
  for(let c of context)refs.add(get(c.id).ref)
@@ -2571,7 +2581,7 @@ function ask(extra='',kind=0){
  let box=document.createElement('div');box.id='ask';box.origin=cur().id;box.context=context;box.need=originNeed;box.selection=selection&&copy(selection);$('#app').append(box)
  box.innerHTML='<div class="row"><strong>何を考えてもらう？</strong>'+btn('close','閉じる')+'</div><div class="choices">'+['別の方法','足りない場面','設定の影響','反対の立場','初見の人へ','言い換え','ここから広げる'].map((t,i)=>btn('choice:'+i,t,i===kind)).join('')+'</div><input type="hidden" data-field="request" value="'+esc(asks[kind])+'">'+
  '<div class="tones">'+tones.map((t,i)=>btn('tone:'+i,t)).join('')+'</div><div class="row">'+field('extra','','面白いと思ったこと、試したいこと')+(online?btn('send',kind===6?'ここから広げる':kind===5?'別の台詞を考えてもらう':'続きを考えてもらう'):btn('example','見本 ・ 補欠の試合'))+'</div><details><summary id="count"></summary>'+
- context.map((a,i)=>check('send:'+i,a.id?name(a):a.type,!veiled(get(a.id))&&!sealed(doc(a.id)))+'<div class="plain">'+esc(veiled(get(a.id))||sealed(doc(a.id))?'核心に触れる内容なので伏せています':[a.text,a.body,a.interpret,a.lie,...(a.show||[]),...(a.needs||[]).map(n=>n.text)].filter(Boolean).join('\n'))+'</div>').join('')+'</details>'+
+ context.map((a,i)=>check('send:'+i,a.id?name(a):a.type,a.type!=='見送った案'&&!veiled(get(a.id))&&!sealed(doc(a.id)))+'<div class="plain">'+esc(veiled(get(a.id))||sealed(doc(a.id))?'核心に触れる内容なので伏せています':[a.text,a.body,a.interpret,a.lie,...(a.show||[]),...(a.needs||[]).map(n=>n.text)].filter(Boolean).join('\n'))+'</div>').join('')+'</details>'+
  '<details><summary>依頼文を確認</summary><pre id="prompt"></pre><small id="retryNote"></small></details>'+btn('copyAI','依頼文をコピー')+
  (online?'':'<details><summary>Codex と手動でやり取り</summary>'+field('answer','','返答を貼り付ける',3)+btn('answer','返事を見る')+'</details>')
  box.insertAdjacentHTML('beforeend','<div id="askError" class="bad"></div>')
@@ -2784,7 +2794,7 @@ async function request(action){
  if(sample){grow=true;dialogue=false;need=null;response=JSON.stringify(examples())}
  if(action==='send'){
   box.remove()
-  try{await submit('ideas',{...input,origin,sel,fact:need?.fact})}
+  try{await submit('ideas',{...input,origin,sel,fact:need?.fact});if(grow)note(data.length+'枚のカードを送りました。送った文は「その他」の「頼んだこと」で見られます。')}
   catch(e){if(work===d){u.sel=savedSel;failedAsk(box,e.message)}}
   return
  }

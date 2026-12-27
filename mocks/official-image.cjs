@@ -127,12 +127,13 @@ module.exports=function imageStore(home){
   fs.writeFileSync(index+'.tmp',JSON.stringify(records))
   fs.renameSync(index+'.tmp',index)
  }
- return async({title,original,pages,year})=>{
+ return async({title,original,pages,year,held})=>{
   if(typeof original!=='string')original=''
   pages=[...new Set(Array.isArray(pages)?pages:[])].filter(t=>typeof t==='string'&&/^https:\/\//i.test(t)).slice(0,4)
   if(typeof title!=='string'||!title||!pages.length)return {}
   const key=hash(JSON.stringify([normalize(title),original,pages]))
-  if(!records[key]||records[key].retry<=Date.now()||records[key].digest&&!fs.existsSync(path.join(dir,records[key].digest))){
+  if(held&&!records[key]?.digest)return {}
+  if(!held&&(!records[key]||records[key].retry<=Date.now()||records[key].digest&&!fs.existsSync(path.join(dir,records[key].digest)))){
    if(!pending.has(key))pending.set(key,load(key,title,original,pages,String(year||'')).finally(()=>pending.delete(key)))
    await pending.get(key)
   }

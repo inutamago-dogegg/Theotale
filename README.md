@@ -19,7 +19,7 @@ Windowsで動きます。リポジトリをダウンロードして使います�
 1. [Node.js](https://nodejs.org/) を入れる。
 2. [Start-Theotale-Trial.cmd](mocks/Start-Theotale-Trial.cmd) を開く。ふだんのブラウザーで画面が開きます。一緒に出る黒い窓を閉じると止まります。
 
-書いたものは、パソコンの中の `%LOCALAPPDATA%\Theotale-Trial` に自動で保存されます。
+書いたもの、AIの案、調べた作品の分析、留めたものは、パソコンの中だけに残ります。場所は `%LOCALAPPDATA%\Theotale-Trial` で、自動で保存されます。表示の設定などは、使ったブラウザーの中に残ります。
 
 AIがなくても、書く、並べる、つなぐ、確かめる、はすべて使えます。AIに頼むには、次の二つを入れて、それぞれログインします。
 

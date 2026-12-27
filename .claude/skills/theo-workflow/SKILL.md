@@ -7,7 +7,7 @@ description: Theoシリーズ(Theoreate / Theocore、Theorenone、Theorenderer�
 
 開発の手順は、どぐえぐさんの [requirements-first](../requirements-first/SKILL.md) に従う。要求の整理、要件定義、解決策の比較、画面設計、実装・検証の順に進める。ここには、シリーズで共通の決まりだけを書く。
 
-二つのスキルの共有版はTheoreateリポジトリの `.claude/skills/` に置き、変更はそこから他のリポジトリへ写す。requirements-firstの原本はどぐえぐさんのパソコンにあり、内容の変更は本人が決める。シリーズ全体の順番は、Theoreateリポジトリの `docs/Series-Plan.md` にある。資料とコードの正本はGitHubに置く。
+二つのスキルの共有版はTheoreateリポジトリの `.claude/skills/` に置き、変更はそこから他のリポジトリへ写す。requirements-firstの内容の変更は、どぐえぐさんが決める。シリーズ全体の順番は、Theoreateリポジトリの `docs/Series-Plan.md` にある。資料とコードの正本はGitHubに置く。
 
 ## まず、軸から考える
 
@@ -58,7 +58,7 @@ description: Theoシリーズ(Theoreate / Theocore、Theorenone、Theorenderer�
 
 ## 作業をCodexに任せるとき
 
-Claudeのトークンは限られ、Codexの利用枠には余裕がある。Claudeは要件の整理、質問の取りまとめ、依頼文、結果の確認、統合を受け持つ。実装、モックの作成、試験の作成と実行、不具合の調査はCodexに任せる。プルリクエストのレビューは、GitHubで `@codex review` と書いて頼む。
+Claudeは要件の整理、質問の取りまとめ、依頼文、結果の確認、統合を受け持つ。実装、モックの作成、試験の作成と実行、不具合の調査はCodexに任せる。プルリクエストのレビューは、GitHubで `@codex review` と書いて頼む。
 
 依頼は、前の会話を知らなくても進められるように書く。
 
@@ -74,7 +74,7 @@ Claudeのトークンは限られ、Codexの利用枠には余裕がある。Cla
 Get-Content task.md -Raw | codex exec -m gpt-6.3-astra -c model_reasoning_effort=low --sandbox workspace-write -C <作業用のリポジトリ> -o result.md -
 ```
 
-仕事ごとに新しい会話で始め、続きも、必要なことを依頼文に書いて渡す(長い会話の続きは、読み直しで利用枠を大きく使う)。モデルは `gpt-6.3-astra` の `low` を基本にし、単純な作業は `gpt-6.2-sol` も試す。実際に足りなかった作業だけ上げる。commitとpushは、差分と試験結果を確かめた側が行う。Codexの報告だけで完了にしない。
+仕事ごとに新しい会話で始め、続きも、必要なことを依頼文に書いて渡す。モデルは `gpt-6.3-astra` の `low` を基本にし、単純な作業は `gpt-6.2-sol` も試す。実際に足りなかった作業だけ上げる。commitとpushは、差分と試験結果を確かめた側が行う。Codexの報告だけで完了にしない。
 
 ## 試験と完成
 
@@ -100,7 +100,7 @@ Theorenone、Theorenderer、Theotale、Theoreateは公開、Theopuzzleは非公�
 **入れないもの**
 
 - 鍵、メールアドレス、パソコンの中の場所などの個人の情報。commitの作者には、GitHubの `users.noreply.github.com` のアドレスを使う。
-- 本人の発言の引用、本人の作品。文書には、決まったことと理由だけを書く。
+- 本人の発言の引用、本人の作品、AIの契約や利用枠などの本人の事情。文書には、決まったことと理由だけを書く。
 - 他人の作品の具体的な記録。謎、物語、ゲーム、曲、映像のどれでも、作品名の一覧、リンク集、紹介、分析、構造、クリップ、答え、仕掛け、結末、本文、画像、音を入れない。自分の言葉での要約も同じ。調べたものと留めたものは、使う人のパソコンの中だけに保存する。
 - リポジトリに残すのは、調べる、構造にする、留める、並べて見るための仕組みだけ。READMEにも、それができることだけを書く。見本、画面の画像、試験の材料は、自分たちで作った架空の作品にする。機能を比べる既存の道具の名前と、部品や辞書の出典は書いてよい。
 - ツールを動かすのに要らない研究用の資料と試行の記録。本人のパソコンの中だけに置く。

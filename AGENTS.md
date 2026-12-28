@@ -7,8 +7,9 @@
 1. [Theotale-Requirements.md](docs/Theotale-Requirements.md)　D01〜D36(確定)と、モック比較後の方針
 2. [Theotale-Design-Review.md](docs/Theotale-Design-Review.md)　D37〜D46(提案)、D47(確定)と、試作で確認すること
 3. [Theotale-Interaction-Trial.md](docs/Theotale-Interaction-Trial.md)　D37〜D46を触って決めるための操作モックの仕様(提案)
-4. [Theotale-Structure-Clips.md](docs/Theotale-Structure-Clips.md)　実在の作品を構造ごとクリップして使う(D63。手段の一つ)
-5. [walkthrough-1.md](docs/trials/walkthrough-1.md)　一本通して作り、考えが止まった所と直す順番
+4. [Theotale-Screen.md](docs/Theotale-Screen.md)　画面の仕様(提案)。試作の画面はこれに合わせる
+5. [Theotale-Structure-Clips.md](docs/Theotale-Structure-Clips.md)　実在の作品を構造ごとクリップして使う(D63。手段の一つ)
+6. [walkthrough-1.md](docs/trials/walkthrough-1.md)　一本通して作り、考えが止まった所と直す順番
 
 ## 進め方
 

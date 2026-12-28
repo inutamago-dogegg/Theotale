@@ -23,7 +23,7 @@ section{flex:1;min-width:0}section.split{max-width:49%}
 .grip{width:6px;cursor:ew-resize;background:#dbe5e1}
 .big{position:fixed;inset:9% 15%;width:auto;z-index:6;box-shadow:0 0 0 100vw #14282566;border-radius:12px}
 dialog{border:0;border-radius:12px;width:min(670px,90vw);max-height:85vh;box-shadow:0 14px 64px #14344435}
-dialog::backdrop{background:#14282555}
+dialog::backdrop{background:#14282555}#dlg.localState::backdrop{background:none}
 #board{position:relative;overflow:hidden;flex:1;min-width:0;background-color:#edf2ed;background-image:radial-gradient(#b5c9c0 1px,transparent 1px);touch-action:none;user-select:none}
 #world{position:absolute;transform-origin:0 0;will-change:transform}#board.dense .card{box-shadow:none}#board.dense.tiny .card{border-radius:2px}
 .card,.idea{position:absolute;background:#fffefa;border:1px solid #bfcfc8;border-top:5px solid #37877c;border-radius:12px;padding:9px 12px;box-shadow:0 4px 12px #18393412;cursor:grab}
@@ -49,7 +49,6 @@ img{max-width:100%;max-height:60vh}.card img{height:92px;object-fit:contain}
 pre,.paper{white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--body);line-height:1.7;background:#f6f6ef;padding:9px;border-radius:8px}
 .paper{font-size:var(--body);line-height:1.8;user-select:text}
 table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #dee6e2;text-align:left;padding:3px}td input{border:0;min-width:88px!important}th{white-space:nowrap}
-.tree{display:flex;align-items:center;gap:7px;width:max-content}.branch{border-right:2px solid #9ab4aa;padding:6px;margin:4px}.leaf{width:190px;padding:7px;background:#edf4ef;border-radius:8px}
 .hole{border:2px dashed #c18653;padding:4px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;min-width:0}.grid>*{min-width:0}
 .toolbar{position:sticky;top:-14px;background:white;padding:4px 0;z-index:1}
@@ -61,14 +60,16 @@ footer{background:#f5f5ef;color:#536763}
 .card [data-size]{position:absolute;z-index:2;pointer-events:auto}.card [data-size=e]{right:-5px;top:0;bottom:0;width:10px;cursor:ew-resize}.card [data-size=s]{left:0;right:0;bottom:-5px;height:10px;cursor:ns-resize}.card [data-size=se]{right:-3px;bottom:-3px;width:26px;height:26px;cursor:nwse-resize;opacity:0;border:solid #17675e;border-width:0 4px 4px 0;border-radius:0 0 10px}.card:hover [data-size=se],.selected [data-size=se]{opacity:1}.pin{z-index:3}
 .card{padding:9px 12px 12px;border-top-width:4px}.card b{line-height:1.4}.card small{display:block}.card:has(small){border-color:#ceb48d;font-size:var(--card)}.card img{width:100%;height:110px;object-fit:cover}.tags{flex-wrap:wrap;overflow:visible}.card .tag{margin-top:4px;font-size:var(--card);white-space:normal;text-align:left}.tiny .card:not(.frame){height:auto!important}.step{position:absolute;right:-12px;top:-16px;background:#115e54;color:white;font-size:var(--heading);min-width:40px;border-radius:22px;text-align:center}.missing span{display:block;color:#904222;background:#faeedf;padding:3px;margin:4px 0;border-left:4px solid #bd6844;font-size:var(--card)}.reading{color:#196958}.fiction{color:#a34f2c}.edge.hot path:nth-child(2){stroke:#137164;stroke-width:6}#caption{position:absolute;background:#fff2d2;padding:5px 7px;pointer-events:none;border-radius:6px}
 section{display:flex;flex-direction:column;gap:9px;padding:10px 13px;overflow:hidden}.toolbar{position:static;flex-shrink:0;border-bottom:1px solid #dae4dd}.toolbar b{font-size:var(--card);margin-right:auto}.scroll{min-height:0;flex:1;overflow:auto}.split{flex-basis:49%}
-#graph{position:relative;overflow:hidden;flex:1;background:#f5f7f3;touch-action:none;cursor:grab}
-#diagram{position:absolute;transform-origin:0 0}
-#diagram svg,#strips svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke:#89aba5;fill:none;stroke-width:2}
-.vertex{position:absolute;background:#fff;width:202px;border:1px solid #aac5bc;border-radius:8px;padding:6px;box-shadow:0 3px 12px #2343;font-size:var(--body)}
-.vertex button{background:none;font-weight:bold}.vertex button:hover,.moment button:hover{background:#16695d}.vertex.kind0{border-radius:0;background:#e3eeed}.vertex.kind1{border-radius:22px;background:#fff1cf}.vertex.kind2{border-left:6px solid #ad747f;background:#fae8eb}.vertex.hole{border:2px dashed #b98544;background:#fffef9}.vertex.broken{background:#ffddd0;border-color:#a14f2e}.picked{outline:3px solid #267567}
-#strips{position:relative;width:max-content;min-width:100%;padding:9px 4px}#strips svg{stroke-width:1.7;stroke:#79a69e}
-.strip{display:flex;gap:6px;align-items:center;position:relative;min-height:98px;margin-bottom:16px;border-block:1px solid #d7e5dd;background:#edf5f054;padding:6px}.strip.over{outline:2px dashed #196859}.strip>:first-child{width:92px;flex:none}.moment{width:clamp(114px,8.9vw,146px);padding:6px;border-radius:9px;background:#fff;box-shadow:0 1px 6px #153f3926;border-top:3px solid #42877f;cursor:grab;position:relative}.moment small,.matrix small,td small,.preview small,.idea small{display:block}.moment button{background:transparent;text-align:left;padding:2px}.moment.event{background:#fdf1db;border-color:#d4a464}.moment[data-step]{padding-right:16px}.moment [data-act^="cutStep"]{position:absolute;right:0;top:0;width:24px;text-align:center}.end{margin-left:auto;width:clamp(252px,22vw,370px);background:#fff8ed;padding:7px;border-radius:9px}.matrix{table-layout:fixed}.matrix td,.matrix th{padding:9px;white-space:normal}.matrix th,#list th{background:#e8f0eb;position:sticky;top:0}
-#list{table-layout:fixed}#list th{white-space:normal;z-index:1}#list th i{position:absolute;right:0;top:0;height:100%;width:8px;border-right:1px solid #a2bbb1;cursor:col-resize}#list td{vertical-align:top}#list textarea{border:0;background:transparent;resize:none;font-size:var(--ui);field-sizing:content;overflow:hidden;min-height:34px;overflow-wrap:anywhere;line-height:1.5}#list tr:hover{background:#f1f6f2}.filters input{flex:1;min-width:100px}.filters select{max-width:30%}
+.paths{width:max-content;min-width:100%;padding:12px}.pathRow{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:6px 0}.pathRow{position:relative}.pathRow small{position:relative;align-self:stretch;display:grid;place-items:center;width:10em;margin-left:-6px;text-align:center;overflow-wrap:anywhere}.pathRow small::before{content:'';position:absolute;inset:50% 0 auto;border-top:1.5px solid #84a89c}.pathRow small span{position:relative;background:white;padding:2px 5px;max-width:8.4em}.pathRow>div:not(:empty)+.support{position:relative}.pathRow>div:not(:empty)+.support::before{content:'';position:absolute;right:100%;top:50%;width:10px;border-top:1.5px solid #84a89c}.pathRow>div>.pathRow::after{content:'';position:absolute;right:0;top:-6px;bottom:-6px;border-right:1.5px solid #84a89c}.pathRow>div>.pathRow:first-child::after{top:50%}.pathRow>div>.pathRow:last-child::after{bottom:50%}
+.support{width:14em;padding:10px;background:#e1f1ea;border-left:4px solid #408579;border-radius:6px;overflow-wrap:anywhere}.support.fact{background:#fff1d7;border-color:#cc9641}.support.hole{border:2px dashed #b98544;min-height:4em;background:white}
+.schedule{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}.schedule th,.schedule td{width:11em;max-width:14em;vertical-align:middle;border-right:1px solid #dfeae4}
+.schedule tr>:first-child{position:sticky;left:0;background:#f6faf7;z-index:1;width:14em}.schedule thead th{position:sticky;top:0;z-index:2;background:#edf4ef;vertical-align:top}.schedule thead th:first-child{z-index:3}.schedule tbody .who{position:sticky;left:14em;background:#f6faf7;z-index:1;width:5.5em;min-width:5.5em;font-weight:400}
+.schedule thead button[draggable]{cursor:grab;white-space:normal;text-align:left;overflow-wrap:anywhere;width:100%;padding-right:20px}.schedule th:not(:hover,:focus-within) [data-act^="cutStep"]{opacity:0}.schedule [data-act^="cutStep"]{position:absolute;right:0;top:0;padding:4px}
+.schedule tbody tr:first-child>*{border-top:2px solid #9fbbb2}.schedule b,.schedule small,td small,.preview small,.idea small,.proposal small{display:block}
+.schedule td{padding:2px 0}.schedule td button{display:block;border:0;border-radius:0;width:100%;min-height:2.3em;background:transparent;color:#155c54}.schedule td button.truth{background:#bde5d9}.schedule td button.guess,.schedule i{background:repeating-linear-gradient(135deg,#fff1d6 0 5px,#efcb94 5px 7px);color:#734115}
+.schedule i{display:inline-block;border:2px solid;border-radius:50%;width:1em;height:1em;vertical-align:middle}.schedule strong{color:#c53028;font-size:var(--heading)}.schedule .dim{opacity:.42}.schedule button{scroll-margin:10em 0 0 15em}.schedule button:hover,.schedule button:focus-visible{outline:2px solid #24796d;outline-offset:-2px}.schedule.over{outline:2px dashed #24796d}.schedule td span{background:#fff4df;padding:1px 6px;border-radius:4px;margin-left:4px}.schedule .lap{background:#edf2ee}
+#list th{position:sticky;top:0;background:#e8f0eb}#list th:last-child{width:9em}
+#list{table-layout:fixed}#list th{white-space:normal;z-index:1}#list td{vertical-align:top}#list textarea{border:0;background:transparent;resize:none;font-size:var(--ui);field-sizing:content;overflow:hidden;min-height:34px;overflow-wrap:anywhere;line-height:1.5}#list tr:hover{background:#f1f6f2}
 #right{padding:13px 17px}.title input{flex:1;font-size:var(--heading);font-weight:bold;border:none}.manuscript{position:relative;margin:12px 0;border-block:1px solid #e1e9e4}.manuscript textarea,#ink{display:block;width:100%;height:48vh;white-space:pre-wrap;overflow-wrap:break-word;overflow-y:auto;scrollbar-gutter:stable;padding:9px 4px;font:var(--body)/1.7 "Yu Gothic UI",sans-serif;letter-spacing:0;border:none;resize:none}
 #ink{position:absolute;inset:0;color:#667570;pointer-events:none}.manuscript textarea{position:relative;background:transparent;color:transparent;caret-color:#163a36}.manuscript textarea::selection{color:#163a36;background:#bce1db}.speech{color:#10574e;background:#eff7f3}#ink u{text-decoration:underline #b47d2c 2px;text-underline-offset:4px}
 .chips{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:9px 0}.chips button,.choices button{font-size:var(--ui);border-radius:18px}.chips small{font-weight:bold}summary{cursor:pointer;padding:4px;color:#326c64}
@@ -85,7 +86,7 @@ section{display:flex;flex-direction:column;gap:9px;padding:10px 13px;overflow:hi
 .flow:has(.flowNotes:not([hidden])){z-index:5}.flowWire{pointer-events:none}.flowWire text{font-size:var(--card);paint-order:stroke;stroke:#f3f6ef;stroke-width:6px}
 
 .phrases{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:7px 0}.phrases button{font-size:var(--body)}
-.hand #board,.hand #graph,.hand .card,.hand .vertex,.hand #graph *{cursor:grab!important}
+.hand #board,.hand .card{cursor:grab!important}
 .marquee{position:fixed;background:#19887320;border:1px solid #198873;pointer-events:none;z-index:12}
 
 .flowCard{height:auto;min-height:80px}.flowCard textarea{font:var(--body)/1.7 "Yu Gothic UI",sans-serif;field-sizing:content;resize:none;min-height:30px;padding:1px 2px;overflow-wrap:anywhere;overflow:hidden;border:0}
@@ -98,18 +99,17 @@ section{display:flex;flex-direction:column;gap:9px;padding:10px 13px;overflow:hi
 @container (max-width:480px){.sources{display:block}.chain{flex-wrap:wrap}.chain span{min-width:110px}}
 .seal{border:1px dashed #b8895a;border-radius:8px;padding:6px 10px 10px;background:#fff8ec}.seal p{margin:4px 0 6px}
 #jobs{position:fixed;z-index:20;right:14px;top:58px}#jobs div{background:#164f48;color:white;padding:5px 10px;border-radius:10px;margin-bottom:4px}#jobs button{color:white}
-.cover{display:block;background:#234b57;color:#ffdaa0;font:var(--heading)/104px Georgia;border-radius:8px}.covers button:nth-child(3) .cover{background:#954a36}.covers button:nth-child(4) .cover{background:#48634a}.covers small{display:block}.grid.covers{grid-template-columns:repeat(3,1fr)}.covers .blank{height:104px}
+.cover{display:block;width:100%;height:104px;background:#eff5f1;border-radius:8px}.project .cover{width:120px;height:68px;float:left;margin-right:12px}.covers small{display:block}.grid.covers{grid-template-columns:repeat(3,1fr)}.covers .blank{height:104px}
 .cardTools{position:absolute;display:flex;white-space:nowrap;left:0;z-index:5;background:white;border-radius:9px;box-shadow:0 2px 12px #1233}
 .cardTools button{font-size:var(--ui);padding:4px 6px}
 .card:has(.cardTools){z-index:4}
-
 .card .gapDot{display:inline-block;border:2px solid #bd5722;width:.8em;height:.8em;border-radius:50%;margin-left:6px}
 .card[data-type="人物"]{border-radius:23px}.card[data-type="設定"]{border-radius:3px}
 .study.card{padding:8px 11px}.study.card b{font-size:var(--heading);line-height:1.35}.study.card small{font-size:var(--card)}.card.peak{background:#fff5da;border-color:#d39b3c!important;padding:17px}.card.peak b{color:#91501c;font-size:var(--heading)}.card.peak .summary{font-size:var(--heading);font-weight:bold;-webkit-line-clamp:10;line-height:1.45}
 .edge text{font-size:var(--heading);font-weight:600}.edge path:nth-child(2){opacity:.78}
 .seed{position:absolute;top:51px;left:22px;right:22px;font-size:var(--card);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .flowCard.growth{min-height:135px;border:2px dashed #978051}.flowCard.climax{width:448px;background:#fff2cc}.flowCard.climax textarea{font-size:var(--heading);line-height:1.4}.growth button{color:#12685b;font-size:var(--card)}
-#told small{display:block;color:#296b61}.matrix th,.matrix td{min-width:135px}
+#told small{display:block;color:#296b61}
 #warning:not(:empty){position:fixed;z-index:32;bottom:42px;right:12px;padding:6px;background:#fff1d1;color:#923d0b;border:1px solid #e2be84}
 #jobs:not(:empty){top:auto;bottom:43px;right:10px;background:#16564e;border-radius:12px;padding:3px;max-width:55vw;display:flex;box-shadow:0 3px 10px #17292233}
 #jobs button{background:#16564e;color:#fff;white-space:nowrap;flex:none}#jobs [data-act=history]{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}#jobs button:hover,#jobs button:focus-visible{background:#073932}
@@ -125,12 +125,10 @@ button:disabled,button:disabled:hover{background:#f3f4f3;color:#737b77;cursor:de
 .big .manuscript textarea,.big #ink{height:100%;position:absolute;inset:0}
 #right .title input{min-width:100px}
 .card b,.card .summary,.tiny .card:not(.peak) .summary{display:block;overflow:visible}
-.card,.moment,.vertex,.end,.flow,#ask,td,th,pre{overflow-wrap:anywhere;white-space:normal}
+.card,.flow,#ask,td,th,pre{overflow-wrap:anywhere;white-space:normal}
 pre,.seed,#results button{white-space:pre-wrap}
 .card .pin{min-height:0;width:16px;height:16px;border:2px solid white;box-shadow:0 0 0 1px #327870;top:50%;left:50%;transform:translate(-50%,-50%)}
 .pin[data-pin=left]{left:0}.pin[data-pin=right]{left:100%}.pin[data-pin=top]{top:0}.pin[data-pin=bottom]{top:100%}
-.moment[data-step]{padding-right:6px}.moment [data-act^="cutStep"]{position:static;width:auto;color:#175d51;background:#edf5f1}
-.moment [data-act^="cutStep"]:hover{background:#175d51;color:white}
 .flowHead{height:auto;min-height:38px;flex-wrap:wrap}.seed,.flowCard small,.card .tag{max-height:none;overflow:visible;text-overflow:clip}
 header button{height:auto;min-height:28px}header [data-act=project]{max-width:18vw}
 #jobs button,#jobs [data-act=history]{white-space:normal;overflow:visible;max-width:48%;flex-shrink:1}
@@ -176,20 +174,9 @@ body:has(#story) #jobs:not(:empty){left:12px;right:auto;bottom:110px;max-width:2
 .card.jotted b{font-size:var(--body)}
 .card.jotted small{font-size:var(--ui)}
 .card.jotted small:empty{display:none}
-
-.card .belief,.band .guess{color:#784724;background:#ffe2b6}
+.card .belief{color:#784724;background:#ffe2b6}
 .mini .card .belief,.card .belief{display:block;margin-top:4px;padding:4px 6px;border-left:3px solid #bf792a}
 .card.used{outline:5px solid #cf7829}
-.when{display:flex;overflow:auto;flex:none;gap:5px;padding:4px}
-.when button{flex:none;max-width:235px;white-space:normal}
-.know{width:max-content;min-width:100%}
-.know td,.know th{min-width:150px;max-width:245px;padding:4px;white-space:normal}
-.know tr>:first-child{position:sticky;left:0;background:#f5f8f6;min-width:220px;z-index:1}
-.know thead th:first-child{z-index:2}
-.know td button{width:100%;min-height:46px;white-space:normal}
-.know td button:hover{background:#14675e;color:white}
-.know td button.changed,.know .changed{background:#ccece2;color:#115547}
-.know .odd{outline:3px solid #b76128;outline-offset:-3px}
 .cast{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
 .cast input{width:142px}
 #beforeScene{float:right;width:36%;margin:9px 0 6px 9px;padding:6px;background:#f0f6f4;font-size:var(--ui);max-height:44vh;overflow:auto}
@@ -199,16 +186,10 @@ body:has(#story) #jobs:not(:empty){left:12px;right:auto;bottom:110px;max-width:2
 #right:has(#beforeScene) .manuscript{overflow:hidden}
 #right.big:has(#beforeScene){display:block}
 #right.big:has(#beforeScene) .manuscript{height:60vh}
-.band{display:flex;margin:-18px 0 22px;padding:0 6px;align-items:stretch}
-.band>b{overflow-wrap:anywhere;width:100px;font-size:var(--ui)}
-.band span{width:calc(clamp(114px,8.9vw,146px) + 8px);padding:4px;overflow-wrap:anywhere}
-.band .truth{background:#c1e7dc;color:#154f47}
-.band .early{background:#ffe2dc;box-shadow:inset 0 0 0 2px #b64223;color:#902f18}
 header{flex-wrap:nowrap}
 @media(max-width:1400px){header{gap:4px;padding-inline:7px}header button[data-act^="view:"]{padding-inline:4px}}
 header button{padding-inline:5px;white-space:nowrap;flex:none}
 header [data-act=project]{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.when button:not(.on):hover{background:#d5ebe5;color:#154f47}
 #dlg.localState{position:fixed;margin:0;width:min(310px,95vw);inset:auto}
 #dlg.localState>button{display:block;width:100%;margin-top:4px}
 #dlg.localState input{width:100%}
@@ -311,8 +292,7 @@ const field=(id,v='',hint='',rows=0)=>{let a=`data-testid="${esc(id)}" data-fiel
 const select=(id,v,options)=>`<select data-testid="${id}" data-field="${id}">${options.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select>`
 const check=(id,label,v)=>`<label><input type=checkbox data-field="${esc(id)}" ${v?'checked':''}>${esc(label)}</label>`
 const words=s=>[...new Set((s||'').split(/[、,\n]/).map(t=>t.trim()).filter(Boolean))]
-const views=['カード','一覧','見どころから逆算','見せる順','誰が何を知っているか']
-
+const views=['盤面','一覧','見どころから逆算','見せる順']
 // 見本。手元の保存先に local/samples.json があれば、起動時に後ろへ足す。
 const books=[
  {
@@ -327,7 +307,7 @@ const books=[
   "effect": "宗一が歩けると分かる驚きが消える。",
   "rows": [
    [
-    "宗一は写真に写っていて、ダムから動けない",
+    "宗一は歩ける",
     "見続けている間、写真に写ったものは動けない。ダムの上で弁当を待つ宗一が、ここから動けないと話す。",
     "台詞",
     "ダムから降ろしてあげたくなる"
@@ -353,9 +333,17 @@ const books=[
   ]
  }
 ]
-
-
-const covers=()=>books.map((b,i)=>'<button data-act="resetSample:'+i+'"><span class="cover">'+esc(b.art||'')+'</span>'+esc(b.title)+(b.real?'<small>結末まで触れます</small>':'')+'</button>').join('')
+function thumbnail({cards,edges}){
+ if(!cards.length)return ''
+ let map=new Map(cards.map(c=>[c.id,c])),x=Math.min(...cards.map(c=>c.x)),y=Math.min(...cards.map(c=>c.y))
+ const width=c=>c.w||W,height=c=>c.h||H
+ let right=Math.max(...cards.map(c=>c.x+width(c))),bottom=Math.max(...cards.map(c=>c.y+height(c)))
+ const center=c=>[c.x+width(c)/2,c.y+height(c)/2].join(',')
+ return '<svg class="cover" aria-hidden="true" viewBox="'+[x-30,y-30,right-x+60,bottom-y+60].join(' ')+'">'+
+ edges.map(e=>map.has(e.a)&&map.has(e.b)?'<path stroke="#597879" stroke-width="14" d="M'+center(map.get(e.a))+' L'+center(map.get(e.b))+'"/>':'').join('')+
+ cards.map(c=>'<rect x="'+c.x+'" y="'+c.y+'" width="'+width(c)+'" height="'+height(c)+'" rx="14" fill="'+({場面:'#41877f',情報:'#ce9144',人物:'#9876ae',設定:'#728dba'}[c.type]||'#a9b9b3')+'"/>').join('')+'</svg>'
+}
+const covers=()=>books.map((b,i)=>'<button data-act="resetSample:'+i+'">'+thumbnail(initial(b))+esc(b.title)+(b.real?'<small>結末まで触れます</small>':'')+'</button>').join('')
 function card(x,y,title='',text='',type='場面',id=uid()){return {id,x,y,w:W,title,text,type,body:'',show:[],needs:[],refs:[],links:[],place:'',time:'',status:'着想'}}
 const routeNew=name=>({id:uid(),name,steps:[],carry:[]})
 function initial(book){
@@ -367,7 +355,7 @@ function initial(book){
  book.rows.forEach(([text,scene,method,why],i)=>{
   let a={...card(0,i*160,'',text,'情報'),w:340},b={...card(470,i*160,'',scene),body:scene,w:450}
   cards.push(a,b);tell(a,b,method)
-  edges.push({id:uid(),a:b.id,b:peak.id,kind:'因果',label:why})
+  edges.push({id:uid(),a:b.id,b:peak.id,kind:'因果',label:'',why})
  })
  let theme={...card(1320,610,'',book.theme,'情報'),w:420}
  cards.push(theme);tell(theme,peak,book.themeMethod||'行動')
@@ -377,6 +365,21 @@ function initial(book){
  if(book.early){
   let reveal=book.reveal==='peak'?'gate':order[book.reveal]||order.at(-1)
   routes.push({...routeNew(book.early),steps:[reveal,...routes[0].steps.filter(id=>id!==reveal)],effect:book.effect})
+ }
+ if(book===books[0]){
+  let [gate,walk,dam,photo,night,alone,ledger,silent,dawn]=cards
+  let names=['宗一','千代','主人公']
+  names.forEach((p,i)=>cards.push(card(470*i,-180,'',p,'人物')))
+  dam.cast=dawn.cast=['宗一','主人公'];night.cast=ledger.cast=['主人公'];gate.cast=['千代','主人公']
+  walk.belief='宗一はダムから動けない'
+  edges[0].kind='思わせる'
+  tell(walk,night,'小道具')
+  const entry=(person,state,detail='',at='start')=>({person,at,state:states[state],detail})
+  const secret=()=>[entry('宗一',3,'千代、主人公'),entry('宗一',3,'千代、主人公',dam.id),entry('宗一',3,'千代',night.id)]
+  walk.known=[...secret(),entry('千代',2,walk.belief),entry('主人公',2,walk.belief,dam.id),entry('主人公',0,'',night.id)]
+  photo.known=[...secret(),entry('主人公',0,'',night.id)]
+  alone.known=[entry('宗一',0),entry('主人公',0,'',ledger.id)]
+  silent.known=[entry('宗一',0),entry('主人公',0,'',dawn.id)]
  }
  return {title:book.title,cards,edges,routes,events:[],docs:[]}
 }
@@ -390,7 +393,9 @@ function workTitle(base){
  return base.title||first?.text||first?.title||'無題'
 }
 function bind(){u=s.ui;d=s.alt&&s.other?s.other:s.base
+ if(u.view===4){u.view=3;u.full=true}
  if(u.ideaDraft&&!d.notes?.length){d.notes=[{text:u.ideaDraft}];delete u.ideaDraft}
+ for(let c of d.cards)if(c.peak&&c.title==='見どころ')c.title=''
  migrate();syncOutline(true)}
 function note(t){$('#toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',3500)}
 const works=new Map(),stock=new Map(),pending=new Map(),tab=uid()
@@ -484,7 +489,7 @@ function resetView(){
  ruleId=null
  viewer=null;selectedReference={}
  $('#dlg').oncancel=null
- historyDirty=false;graphView=boardSize=focusedStep=openedLinks=null;heights.clear();ideas=[];edit='';undo=[];redo=[];batch=''
+ historyDirty=false;boardSize=openedLinks=null;heights.clear();ideas=[];edit='';undo=[];redo=[];batch=''
  selection=quote=originNeed=clip=phraseChoice=null;researchQuery='';lastState=''
 }
 async function workData(id){
@@ -561,7 +566,8 @@ function projectList(){
  let list=[...works.values()].sort((a,b)=>b.date-a.date)
  modal('作品',btn('load:empty','新しい作品',true)+btn('import','保存した作品を開く')+(online?'':btn('connectLocal','起動したTheotaleと合わせる'))+
  list.map(w=>'<div class="project">'+(w.deleted?esc(w.title)+btn('restoreWork:'+w.id,'捨てた作品を戻す'):
- '<button data-act="switch:'+w.id+'"><b>'+esc(w.title)+'</b><small>'+esc(new Date(w.date).toLocaleString('ja-JP'))+'</small>'+esc(w.peak)+'</button><details><summary>…</summary>'+(s&&w.id===workId?btn('alt',s.alt?'元の作品に戻る':'試し書きを始める')+(s.other?btn('compare','変更を比べる'):'')+btn('commands','やりたいことを入力'):'')+btn('rename:'+w.id,'題を変える')+btn('export:'+w.id,'ファイルに保存')+btn('trashWork:'+w.id,'捨てる')+'</details>')+'</div>').join('')+'<div class="row"><h3>見本</h3></div><div class="grid covers">'+covers().replaceAll('resetSample:','load:sample')+'</div>')
+ '<button data-act="switch:'+w.id+'">'+(w.state?thumbnail(w.state.alt&&w.state.other||w.state.base):'<span data-thumb="'+w.id+'"></span>')+'<b>'+esc(w.title)+'</b><small>'+esc(new Date(w.date).toLocaleString('ja-JP'))+'</small>'+esc(w.peak)+'</button><details><summary>…</summary>'+(s&&w.id===workId?btn('alt',s.alt?'元の作品に戻る':'試し書きを始める')+(s.other?btn('compare','変更を比べる'):'')+btn('commands','やりたいことを入力'):'')+btn('rename:'+w.id,'題を変える')+btn('export:'+w.id,'ファイルに保存')+btn('trashWork:'+w.id,'捨てる')+'</details>')+'</div>').join('')+'<div class="row"><h3>見本</h3></div><div class="grid covers">'+covers().replaceAll('resetSample:','load:sample')+'</div>')
+ for(let el of all('[data-thumb]'))api('get',{id:el.dataset.thumb}).then(w=>{if(el.isConnected&&w?.state)el.outerHTML=thumbnail(w.state.alt&&w.state.other||w.state.base)}).catch(()=>{})
  if(!s){$('#dlg [data-act=close]')?.remove();$('#dlg').oncancel=e=>{if(!s)e.preventDefault()}}
 }
 async function manageWork(k,id){
@@ -662,7 +668,7 @@ function restore(a,b){
 function load(mode){
  flush();resetView();workId=uid()
  let sample=mode!=='empty',index=sample?Number(mode.slice(6))||0:0,base=initial(sample&&books[index])
- s={mode:sample?'sample':'empty',index,base,ui:{sel:[sample?'gate':base.cards[0].id],target:sample?'gate':base.cards[0].id,view:0,x:0,y:0,z:1,step:0,...prefs()}}
+ s={mode:sample?'sample':'empty',index,base,ui:{sel:[sample?'gate':base.cards[0].id],target:sample?'gate':base.cards[0].id,view:0,x:0,y:0,z:1,step:0,...(sample&&!index?{viewers:['','宗一','千代','主人公']}:{}),...prefs()}}
  bind();if(!sample){d.cards=[];u.sel=[];delete u.target;u.notes=true}$('#dlg').close();render();fit(!sample);save();if(!sample)focusNote(0)
 }
 const sparks=[
@@ -985,16 +991,6 @@ function known(a,person,ids){
  }
 }
 const describe=t=>t?[t.state,t.detail,t.quote&&'「'+t.quote+'」'].filter(Boolean).join(' ・ '):''
-function personChoices(names){
- let options=new Set()
- for(let c of scenes()){
-  for(let p of speakers(c))options.add(p)
-  for(let m of [c.title,c.text,c.body].join('\n').matchAll(/([ァ-ヶー]{2,12}|[一-龠々]{1,6}|[A-Z][a-z]{1,15})(?:さん|くん|ちゃん)?(?=は|が|を|と|に|も|の|だけ|から|へ|「|[。！？]|$)/g)){
-   if(!/^(写真|世界|場面|町|村|家|海|手|目|朝|夜|時|日|秘密|扉|名前|約束|理由|言葉|声|空|部屋|橋|手紙|場所|時間|弁当|全員|ダム|プレイヤー|夜明|一人|何|誰|所|係|人|月|私|自分|言|見|動|知|話|降|書|置|取|前|後)$/.test(m[1]))options.add(m[1])
-  }
- }
- return field('person','','＋ 人物').replace('<input ','<input list="personChoices" ')+'<datalist id="personChoices">'+[...options].filter(p=>!names.includes(p)).map(p=>'<option value="'+esc(p)+'"></option>').join('')+'</datalist>'
-}
 let ruleId=null
 const decisions=['もうやった','できない理由がある','まだ考えていない']
 const ruleLinks=(c,row)=>d.edges.filter(e=>e.a===c.id&&e.ruleRow===row.id)
@@ -1063,23 +1059,6 @@ function ruleAction(k,c,i,state){
   }
  }
  showAttempts(c)
-}
-function knowledge(){
- let order=sequence(),names=people(),extra=scenes().filter(c=>!order.includes(c.id))
- let at=get(u.when)?.type==='場面'?u.when:'start',ids=through(at)
- let tab=id=>btn('when:'+id,id==='start'?'はじめから':name(get(id)),id===at)
- return '<div class="when">'+order.map(tab).join('')+(extra.length?'<b style="flex:none">まだ並べていない場面</b>'+extra.map(c=>tab(c.id)).join(''):'')+'</div>'+
- '<div class="scroll"><table class="matrix know"><thead><tr><th>伝えたいこと</th><th>プレイヤー</th>'+names.map((p,i)=>'<th>'+(i?btn('shiftPerson:'+i,'←'):'')+esc(p)+(i+1<names.length?btn('shiftPerson:'+i+':right','→'):'')+'</th>').join('')+'<th>'+personChoices(names)+btn('person','追加')+'</th></tr></thead><tbody>'+
- facts().map(a=>{
-  let cells=names.map(p=>known(a,p,ids)),shown=!a.hide&&ids.find(id=>ways(a).some(e=>e.b===id))
-  let values=cells.map(t=>t?.state).filter(Boolean)
-  if(shown)values.push(states[0])
-  let side=v=>v===states[0]||v===states[3]
-  let key=values.every(v=>side(v)===side(values[0]))?v=>v:side
-  let odd=v=>values.length>=3&&values.filter(x=>key(x)===key(v)).length===1
-  return '<tr data-fact="'+a.id+'"><td>'+btn('factOpen:'+a.id,message(a))+'</td><td class="'+(shown===at?'changed ':'')+(shown&&odd(states[0])?'odd':'')+'">'+(shown?'出した':'')+'</td>'+
-  cells.map((t,i)=>'<td>'+btn('know:'+a.id+':'+i,describe(t)).replace('class=""','class="'+(t?.at===at?'changed ':'')+(t&&odd(t.state)?'odd':'')+'" aria-label="'+esc(names[i]+' ・ '+message(a)+' '+describe(t))+'"')+'</td>').join('')+'</tr>'
- }).join('')+'<tr><td>'+field('moreFact','','伝えたいこと')+btn('moreFact','追加')+'</td></tr></tbody></table></div>'
 }
 function castBar(c){
  return '<div class="cast"><b>出ている人</b>'+speakers(c).map((p,i)=>c.cast?.includes(p)?btn('uncast:'+i,p+' ×'):'<span>'+esc(p)+'</span>').join('')+field('actor','','名前')+btn('actor','追加')+'</div>'
@@ -1170,9 +1149,6 @@ function connections(){
  for(let c of scenes())for(let [i,n] of c.needs.entries())if(get(n.fact))
  list.push({id:n.edgeId||'info_'+c.id+'_'+i,a:n.fact,b:c.id,label:'先に知ってほしい',info:true,i})
  return list
-}
-function messageTable(){
- return '<details open><summary>場面ごとの伝え方</summary><div style="overflow:auto;max-height:34vh"><table class="matrix"><thead><tr><th>伝えたいこと</th>'+scenes().map(c=>'<th>'+esc(name(c))+'</th>').join('')+'</tr></thead><tbody>'+facts().map(a=>'<tr><td>'+esc(message(a))+'</td>'+scenes().map(c=>'<td>'+esc(ways(a).filter(e=>e.b===c.id).map(e=>e.label).join('、')||'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>'
 }
 
 // 長い線の言葉はカードの間で折り返す。文字は省略しない。
@@ -1350,22 +1326,21 @@ function render(){
  if(u.right)u.notes=false
  if(u.right||u.notes||ruleId)viewer=null
  if(ruleId&&(cur()?.id!==ruleId||cur()?.type!=='設定'||u.right||u.view||u.notes||u.left))ruleId=null
- let leftTop=$('#left')?.scrollTop
+ let leftTop=$('#left')?.scrollTop,scroll=$('.schedule')?.parentElement,sx=scroll?.scrollLeft,sy=scroll?.scrollTop
  followScenes();syncMessages()
  if(edit&&!get(edit))edit=''
  let c=cur()
- $('#app').innerHTML='<header>'+namedButton('project',briefName(workTitle(s.base),14)+' ▾',workTitle(s.base))+'<div id="undoBar">'+btn('undo','元に戻す')+btn('redo','やり直す')+'</div>'+btn('docs','資料',u.left)+views.slice(0,4).map((v,i)=>btn('view:'+i,i?v:'盤面',u.view===i)).join('')+
+ $('#app').innerHTML='<header>'+namedButton('project',briefName(workTitle(s.base),14)+' ▾',workTitle(s.base))+'<div id="undoBar">'+btn('undo','元に戻す')+btn('redo','やり直す')+'</div>'+btn('docs','資料',u.left)+views.map((v,i)=>btn('view:'+i,v,u.view===i)).join('')+
  '<span style="flex:1"></span><button data-testid="search" data-act="search" title="検索" aria-label="検索">🔍</button>'+btn('ai','AIに頼む')+btn('body','本文',u.right)+'<button data-testid="other" data-act="other" title="設定" aria-label="設定">⚙</button></header>'+
  '<main>'+(u.left?side('left',library()):'')+
  (!u.full||!u.view?'<div id="board" tabindex="-1" data-testid="board"><div id="world"></div>'+(u.map?'<canvas id="map" width="170" height="110"></canvas>':'')+
  '<div class="float row">'+btn('new','＋ 場面')+others()+btn('notes','続けて書く',u.notes)+'<button id="zoom" data-act="zoomMenu" title="倍率"></button></div></div>':'')+
- (u.view?'<section class="'+(u.full?'':'split')+'"><div class="toolbar row"><b>'+views[u.view]+'</b>'+btn('expand',u.full?'横に並べる':'広げる')+btn('view:0','閉じる')+'</div>'+[null,table,tree,order,knowledge][u.view]()+'</section>':'')+
+ (u.view?'<section class="'+(u.full?'':'split')+'"><div class="toolbar row"><b>'+views[u.view]+'</b>'+btn('expand',u.full?'横に並べる':'広げる')+btn('view:0','閉じる')+'</div>'+[null,table,tree,order][u.view]()+'</section>':'')+
  (ruleId?rulePanel(cur()):'')+(u.notes?notebook():'')+(c&&u.right?side('right',writer(c)):'')+'</main>'
-
+ if(scroll&&$('.schedule'))$('.schedule').parentElement.scrollTo(sx,sy)
  if(ruleId)suggestions()
  if(viewer&&!u.view)$('main').append(viewer.panel)
  historyButtons();draw();preserve();layout();resumeBody();if(leftTop&&$('#left'))$('#left').scrollTop=leftTop;save()
- if(u.view===4){$('.when .on')?.scrollIntoView({block:'nearest',inline:'nearest'});if(c?.type==='情報')$('[data-fact="'+c.id+'"]')?.scrollIntoView({block:'nearest'})}
 }
 function side(k,html){
  let big=k==='right'&&u.bodyMode==='大きく本文',bar=big?'':'<div class="grip" data-resize="'+k+'"></div>'
@@ -2186,288 +2161,206 @@ function highlight(a){
  }
  return out+esc(a.text.slice(pos))
 }
-const cols=['title','place','time','show','needs','status']
 const cell=(c,k)=>c.peak&&k==='title'?c.text:k==='needs'?c.needs.map(n=>n.text).join('\n'):k==='show'?c.show.join('\n'):c[k]
-const visibleCols=()=>u.full?cols:['title','needs']
+function orderedScenes(){
+ let ids=new Set(active().steps)
+ return [...[...ids].map(get).filter(c=>c?.type==='場面'),...scenes().filter(c=>!ids.has(c.id))]
+}
 function table(){
- let filters=['place','status'].map((k,i)=>select('by:'+k,u[k]||'',['すべての'+['場所','書き具合'][i],...new Set(scenes().map(c=>c[k]).filter(Boolean))])).join('')
- return messageTable()+'<div class="row filters">'+field('filter',u.filter,'場面を絞り込む')+filters+select('by:missing',u.missing,['伝えたいことすべて','抜けあり','抜けなし'])+'</div><div class="scroll"><table id="list"><thead><tr>'+visibleCols().map(k=>'<th style="width:'+(Number(u.widths?.[k])||(u.full?[18,11,12,22,26,11][cols.indexOf(k)]:k==='title'?38:62))+'%">'+btn('sort:'+cols.indexOf(k),k==='needs'?(u.full?'先に知ってほしいこと':'まだ伝わっていないこと')+'（'+active().name+'）':['題名','場所','起きた時','伝えること','先に知ってほしいこと','書き具合'][cols.indexOf(k)])+'<i data-column="'+k+'"></i></th>').join('')+'</tr></thead><tbody>'+rows()+'</tbody></table></div>'
+ return field('filter',u.filter,'絞り込み')+'<div class="scroll"><table id="list"><thead><tr><th>場面</th><th>出ている人</th><th>伝えること</th><th>本文の文字数</th></tr></thead><tbody>'+rows()+'</tbody></table></div>'
+}
+function rows(){
+ return orderedScenes().map(c=>{
+  let title=c.peak||!c.title?'text':'title',cast=(c.cast||[]).join('、'),show=c.show.join('\n'),count=[...c.body].length
+  if(![c[title],cast,show,count].join('\n').includes(u.filter||''))return ''
+  return '<tr><td>'+field('c:'+c.id+':'+title,c[title],'場面',1)+'</td><td>'+field('performers:'+c.id,cast,'出ている人',1)+'</td><td>'+field('messages:'+c.id,show,'伝えること',1)+'</td><td>'+count+'</td></tr>'
+ }).join('')
+}
+function replaceMessages(c,value){
+ let texts=new Set(value.split('\n').map(t=>t.trim()).filter(Boolean))
+ d.edges=d.edges.filter(e=>e.b!==c.id||e.kind!=='伝え方'||get(e.a)?.hide||!c.show.includes(message(get(e.a)))||texts.has(message(get(e.a))))
+ for(let t of texts)if(!c.show.includes(t))tell(factFor(t,c),c,'本文')
+ syncMessages()
 }
 function hiddenFact(n){return n.hide||get(n.fact)?.hide}
-function unmet(c,n){return !hiddenFact(n)&&!/^\d+手目/.test(statusOf(c,n,active()))}
 function chronological(a,b){
  if(a.time===b.time)return 0
  if(!a.time||!b.time)return a.time?-1:1
  return a.time==='幼い日'?-1:b.time==='幼い日'?1:a.time.localeCompare(b.time,'ja',{numeric:true})
 }
-function rows(){
- let k=cols[u.sort??2]
- return scenes().filter(c=>(!u.place||c.place===u.place)&&(!u.status||c.status===u.status)&&(!u.missing||u.missing==='伝えたいことすべて'||c.needs.some(n=>unmet(c,n))===(u.missing==='抜けあり'))&&[c.body,c.text,...cols.map(k=>cell(c,k))].join(' ').includes(u.filter||'')).sort((a,b)=>(k==='time'?chronological(a,b):cell(a,k).localeCompare(cell(b,k),'ja',{numeric:true}))*(u.reverse?-1:1)).map(c=>'<tr>'+visibleCols().map(k=>{
- let notes=k==='needs'?c.needs.filter(n=>u.full||unmet(c,n)).map(n=>'<small class="'+(unmet(c,n)?'bad':'')+'">'+(u.full?'':esc(n.text)+' ・ ')+statusOf(c,n,active())+'</small>').join(''):''
- return '<td>'+(k==='show'?esc(c.show.join('、')):!u.full&&k==='needs'?notes||'—':field('c:'+c.id+':'+(c.peak&&k==='title'?'text':k),cell(c,k),k==='title'?name(c):'',1)+notes)+'</td>'
- }).join('')+'</tr>').join('')
+function supports(root,{cards,edges}){
+ let seen=new Set(),byId=new Map(cards.map(c=>[c.id,c])),get=id=>byId.get(id)
+ function visit(c,parent){
+  let inputs=[],gap=false
+  if(!seen.has(c.id)){
+   seen.add(c.id)
+   for(let e of edges){
+    if(e.b!==c.id||e.kind==='伝え方'&&e.a===parent)continue
+    let a=get(e.a)
+    if(a&&(so(e)||e.kind==='伝え方'&&a.type==='情報'))inputs.push([a,e.why||e.label||(so(e)?'だから':'伝え方')])
+   }
+   for(let n of c.needs)if(get(n.fact))inputs.push([get(n.fact),n.why||n.label||n.reason||'先に知ってほしい'])
+   if(c.type==='情報'){
+    let sources=edges.filter(e=>e.kind==='伝え方'&&e.a===c.id&&get(e.b)?.type==='場面')
+    gap=!sources.length
+    for(let e of sources)if(e.b!==parent)inputs.push([get(e.b),e.why||e.label||'伝え方'])
+   }
+  }
+  return {card:c,gap,branches:inputs.map(([a,label])=>({node:visit(a,c.id),label}))}
+ }
+ return visit(root)
 }
-let column
-document.addEventListener('pointerdown',e=>{
- let k=e.target.dataset.column;if(!k)return
- let th=e.target.parentNode
- column={k,th,x:e.clientX,w:th.offsetWidth,table:$('#list').offsetWidth};e.preventDefault()
-})
-document.addEventListener('pointermove',e=>{
- if(!column)return
- let {k,th,x,w,table}=column;u.widths??={};u.widths[k]=Math.min(80,Math.max(76,w+e.clientX-x)*100/table)
- th.style.width=u.widths[k]+'%'
-})
-document.addEventListener('pointerup',()=>{if(column){column=null;save()}})
-function target(){
- return '確かめる場面 <select data-field="target" title="'+esc(name(get(u.target)))+'">'+scenes().map(c=>'<option title="'+esc(name(c))+'" value="'+c.id+'" '+(c.id===u.target?'selected':'')+'>'+esc(briefName(name(c),16))+'</option>').join('')+'</select>'
-}
-function providers(n,c){let a=get(n.fact);return a?scenes().filter(t=>t!==c&&ways(a).some(e=>e.b===t.id)):[]}
-let graphView,graphDrag,routeDrag,focusedStep
 function tree(){
- let nodes=new Map(),links=[],gone=new Set([u.omit])
- function visit(c){
- if(!c||nodes.has(c.id))return
- let v={c,level:0};nodes.set(c.id,v)
- for(let [i,n] of c.needs.entries()){
- let from=hiddenFact(n)?[]:providers(n,c)
- if(n.flip&&!hiddenFact(n)){
-  let a=get(n.fact),sources=a?scenes().filter(t=>t!==c&&hints(a).some(e=>e.b===t.id)):[]
-  links.push({c,i,n,from:sources,hint:true})
-  for(let t of sources)visit(t)
+ let peaks=scenes().filter(c=>c.peak),options=peaks.length?peaks:scenes(),root=options.find(c=>c.id===u.target)||(peaks.length?peaks[0]:null)
+ let picker='<select data-field="target" data-testid="target">'+(!root?'<option value="">場面</option>':'')+options.map(c=>'<option value="'+c.id+'" '+(c===root?'selected':'')+'>'+esc(name(c))+'</option>').join('')+'</select>'
+ if(!root)return picker
+ function branch({card:c,gap,branches}){
+  let hole=gap?'<button class="support hole" data-act="gap:'+c.id+'" data-testid="gap:'+c.id+'" title="場面を書く"></button>':''
+  let paths=branches.map(({node,label})=>'<div class="pathRow">'+branch(node)+'<small><span>'+esc(label)+'</span></small></div>').join('')
+  return '<div class="pathRow"><div>'+hole+paths+'</div><b class="support '+(c.type==='情報'?'fact':'')+'">'+esc(name(c))+'</b></div>'
  }
- links.push({c,i,n,from})
- for(let a of from)visit(a)
- }
- }
- visit(get(u.target))
- for(let j=0;j<nodes.size;j++)for(let {c,n,from} of links){
- if(from.length&&from.every(a=>gone.has(a.id)))gone.add(c.id)
- for(let a of from){let v=nodes.get(a.id);v.level=Math.min(nodes.size-1,Math.max(v.level,nodes.get(c.id).level+1))}
- }
- let depth=Math.max(1,...[...nodes.values()].map(v=>v.level)),rows=[],paths=[],html=''
- function put(col,key,body,cls=''){
- let y=rows[col]||0;rows[col]=y+114
- html+='<div id="g-'+key+'" class="vertex '+cls+'" style="left:'+col*244+'px;top:'+y+'px">'+body+'</div>'
- }
- for(let {c,level} of nodes.values()){
- let col=(depth-level)*2
- put(col,c.id,btn('pick:'+c.id,name(c))+(u.pick===c.id?btn('omit:'+c.id,u.omit===c.id?'戻す':'外してみる'):'')+(gone.has(c.id)?'<small>'+(u.omit===c.id?'外した':'影響あり')+'</small>':''),(gone.has(c.id)?'broken ':'')+(u.sel.includes(c.id)?'picked':''))
- }
- for(let {c,n,i,from,hint} of links){
- let col=(depth-nodes.get(c.id).level)*2-1,k=c.id+':'+i,key='n'+c.id+'_'+i+(hint?'hint':'')
- let hole=!from.length&&!hiddenFact(n)
- put(col,key,'<small>'+(hint?'思わせる':n.flip?'明かす':'先に知ってほしい')+'</small><div>'+esc(hint?get(n.fact)?.belief||n.text:n.text)+'</div>'+(hiddenFact(n)?'伝えないと決めた':''),'kind1'+(u.needSel?.includes(k)?' picked':''))
- paths.push([key,c.id])
- if(hole){put(col-1,'h'+key,field((hint?'hintGap:':'gap:')+k,'','ここに場面を書く')+btn((hint?'fillHint:':'fill:')+k,'追加')+btn('solve:'+k,'続きを考えてもらう'),'hole');paths.push(['h'+key,key])}
- for(let a of from)paths.push([a.id,key])
- }
- return ('<div class="row">'+target()+btn('graphFit','全部を収める')+'</div><div id="graph"><div id="diagram" style="width:'+(depth*488+202)+'px;height:'+Math.max(100,...rows)+'px"><svg></svg>'+html+'</div></div>')
- .replace('<svg>', '<svg data-links="'+esc(JSON.stringify(paths))+'">')
-}
-const graphFingers=new Map()
-let graphPinch
-function pair(){
- let [a,b]=graphFingers.values()
- return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,len:Math.hypot(a.x-b.x,a.y-b.y)}
-}
-function releaseGraph(e){
- graphFingers.delete(e.pointerId);graphPinch=null
- if(graphDrag?.box){
-  graphDrag.box.remove()
-  if(e.type==='pointerup'){u.sel=[...graphDrag.ids];u.needSel=[...graphDrag.needs];u.pick=u.sel.length===1?u.sel[0]:'';u.line='';render()}
- }
- graphDrag=null
-}
-function graphSelection(g,x,y){
- let left=Math.min(g.x,x),top=Math.min(g.y,y),right=Math.max(g.x,x),bottom=Math.max(g.y,y)
- Object.assign(g.box.style,{left:left+'px',top:top+'px',width:right-left+'px',height:bottom-top+'px'})
- g.ids=new Set(g.shift?u.sel:[]);g.needs=new Set(g.shift?u.needSel:[])
- for(let el of all('.vertex')){
-  let b=el.getBoundingClientRect(),id=el.id.slice(2),match=id.match(/^n(.+)_(\d+)$/)
-  let touch=left<=b.right&&right>=b.left&&top<=b.bottom&&bottom>=b.top
-  if(match){let key=match[1]+':'+match[2];if(touch)g.needs.add(key);el.classList.toggle('picked',g.needs.has(key))}
-  else if(get(id)){if(touch)g.ids.add(id);el.classList.toggle('picked',g.ids.has(id))}
- }
-}
-document.addEventListener('pointercancel',releaseGraph)
-function graphTransform(){
- let v=graphView;if(v&&$('#diagram'))$('#diagram').style.transform='translate('+v.x+'px,'+v.y+'px) scale('+v.z+')'
-}
-function fitGraph(){
- let g=$('#graph'),a=$('#diagram');if(!g)return
- let z=Math.min(1.25,(g.clientWidth-20)/a.offsetWidth,(g.clientHeight-18)/a.offsetHeight)
- z=Math.max(.05,z);graphView={z,x:Math.min((g.clientWidth-a.offsetWidth*z)/2,g.clientWidth-12-a.offsetWidth*z),y:Math.max(10,(g.clientHeight-a.offsetHeight*z)/2)};graphTransform()
+ return picker+'<div class="scroll"><div class="paths">'+branch(supports(root,d))+'</div></div>'
 }
 function curve(x,y,X,Y,vertical=false){
  let mx=(x+X)/2,my=(y+Y)/2
  return '<path d="M'+x+' '+y+' C'+(vertical?[x,my,X,my]:[mx,y,mx,Y]).join(' ')+' '+X+' '+Y+'"/>'
 }
 function layout(){
- let svg=$('#diagram svg')
- if(svg){
- let diagram=$('#diagram'),bottom=0
- let columns=[...new Set(all('.vertex').map(el=>el.offsetLeft))].sort((a,b)=>a-b)
- for(let el of all('.vertex'))el.style.left=columns.indexOf(el.offsetLeft)*246+'px'
- diagram.style.width=Math.max(1,(columns.length-1)*246+202)+'px'
- for(let l of new Set(all('.vertex').map(el=>el.offsetLeft))){
- let y=0
- for(let el of all('.vertex').filter(el=>el.offsetLeft===l)){el.style.top=y+'px';y+=el.offsetHeight+14}
- bottom=Math.max(bottom,y)
- }
- diagram.style.height=bottom+'px'
- for(let l of new Set(all('.vertex').map(el=>el.offsetLeft))){
- let col=all('.vertex').filter(el=>el.offsetLeft===l),last=col.at(-1),add=(bottom-last.offsetTop-last.offsetHeight-14)/2
- for(let el of col)el.style.top=el.offsetTop+add+'px'
- }
- svg.innerHTML=JSON.parse(svg.dataset.links).map(([a,b])=>{let x=document.getElementById('g-'+a),y=document.getElementById('g-'+b);return curve(x.offsetLeft+x.offsetWidth,x.offsetTop+x.offsetHeight/2,y.offsetLeft,y.offsetTop+y.offsetHeight/2)}).join('')
- if(!graphView)fitGraph();else graphTransform()
- }
- let strip=$('#strips')
- if(strip){
- function trace(lane){
- let root=strip.getBoundingClientRect()
- $('#strips svg').innerHTML=all('[data-lane="'+lane+'"] [data-step]').map(el=>{
- let from=$('[data-top="'+el.dataset.scene+'"]');if(!from)return ''
- let a=from.getBoundingClientRect(),b=el.getBoundingClientRect()
- return curve(a.left-root.x+a.width/2,a.bottom-root.y,b.left-root.x+b.width/2,b.top-root.y,true)
- }).join('')
- }
- trace(active().id)
- for(let el of all('[data-lane]')){
- el.onmouseenter=()=>trace(el.dataset.lane)
- el.onmouseleave=()=>trace(active().id)
- }
- }
  paintBody()
-}
-function verdict(x){
- if(!x.inOrder)return '<div class="bad">この順に入っていない</div>'
- return x.missing.length?'<div class="bad">抜け ・ '+esc(x.missing.join('、'))+'</div>':'<div>足りないことはない</div>'
 }
 function flipped(n,r){
  let a=get(n.fact);if(!a)return false
  let [hint,truth]=reversal(a,r)
  return hint>=0&&truth>hint
 }
-function statusOf(c,n,r){
- let steps=route(r.id).steps,at=steps.findIndex(t=>t.id===c.id)
- if(at<0)return 'この順に入っていない'
- if(hiddenFact(n))return '伝えないと決めた'
- let shown=steps[at].before.get(n.fact)
- if(n.flip&&!flipped(n,r))return '思わせてから明かす場面がない'
- if(shown)return shown+'手目で出した'
- let src=providers(n,c)
- if(!src.length)return 'まだ伝わっていない'
- return steps.slice(at+1).some(t=>src.some(a=>a.id===t.id))?'この場面より後に出る':'この順では、まだ出ていない'
-}
 const hints=a=>d.edges.filter(e=>e.kind==='思わせる'&&e.a===a.id)
 function reversal(a,r){
  let first=edges=>r.steps.findIndex(id=>edges.some(e=>e.b===id))
  return [first(hints(a)),a.hide?-1:first(ways(a))]
 }
-function bands(r){
- return facts().filter(a=>a.belief).map(a=>{
-  let [hint,truth]=reversal(a,r)
-  return '<div class="band"><b>'+esc(message(a))+'</b>'+r.steps.map((id,i)=>{
-   if(i===truth)return hint<0||i<=hint?'<span class="early">'+(hint<0?'思わせる場面がない':hint===i?'同じ場面で明かす':'先に明かす')+'</span>':'<span class="truth">明かす</span>'
-   if(i===hint)return '<span class="guess">'+esc(a.belief)+'</span>'
-   return hint>=0&&i>hint&&(truth<0||i<truth)?'<span class="guess"></span>':'<span></span>'
-  }).join('')+'</div>'
- }).join('')
+function marks(order,a,person){
+ let linksByScene=new Map()
+ if(!person)for(let e of order.edges)if(e.a===a.id){
+  if(!linksByScene.has(e.b))linksByScene.set(e.b,[])
+  linksByScene.get(e.b).push(e)
+ }
+ let entry=at=>a.known?.find(t=>t.person===person&&t.at===at)
+ let state=person?entry('start')?.state:null,shown=false
+ return order.steps.map(c=>{
+  if(c==='loop'){
+   if(!order.carry.includes((person?'人物の記憶':'読んだこと')+'・'+message(a))){state=null;shown=false}
+   return {}
+  }
+  let old=state,t=person&&entry(c.id),label='',mark=''
+  if(person){
+   if(t){
+    state=t.state
+    mark=state===states[2]?'思い違いする':state===states[3]?'隠している':state===states[0]?'知る':''
+   }
+  }else{
+   let links=linksByScene.get(c.id)||[],ways=links.filter(e=>e.kind==='伝え方'&&!a.hide)
+   if(ways.length){
+    shown=true;state=states[0];mark='知る';label=ways.map(e=>e.label||'本文').join('、')
+   }else if(links.some(e=>e.kind==='思わせる')){state=states[2];mark='思い違いする'}
+  }
+  if(mark==='知る'&&old===states[2])mark='解ける'
+  return {mark,label,prior:old,band:state===states[2]?'guess':state===states[0]||state===states[3]?'truth':'',
+   missing:!person&&!shown&&c.needs.some(n=>n.fact===a.id&&!n.hide)}
+ })
+}
+const viewers=()=>['',...people()]
+function selectedPeople(){
+ let list=viewers().filter(p=>u.viewers?.includes(p))
+ return list.length?list:['']
+}
+function timeline(){
+ let r=active()
+ return {steps:r.steps.map(k=>get(k)||'loop'),carry:r.carry,edges:d.edges}
 }
 function order(){
- let top='<div class="row">'+target()+btn('appendStep','選んだ場面を順に足す')+btn('matrix',u.matrix?'帯に戻る':'順ごとの足りないこと')+btn('routeNew','＋ 別の順')+btn('loop','二周目へ')+btn('clear','並べた場面を外す')+btn('event','＋ 出来事')+'</div>'
- let c=get(u.target)
- if(u.matrix&&c)return top+'<table class="matrix"><thead><tr><th>伝えたいこと</th>'+d.routes.map(r=>'<th>'+esc(r.name)+'</th>').join('')+'</tr></thead><tbody>'+c.needs.map(n=>'<tr><td>'+esc(n.text)+'</td>'+d.routes.map(r=>'<td>'+statusOf(c,n,r)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
- let times=[...d.events,...scenes()].sort(chronological)
- let waiting=scenes().filter(c=>!active().steps.includes(c.id))
- return top+(waiting.length?'<div class="row">まだ並べていない場面　'+waiting.map(c=>btn('append:'+c.id,briefName(name(c),18))).join('')+'</div>':'')+'<div class="scroll"><div id="strips"><svg></svg><div class="strip"><b>起きた順</b>'+times.map(t=>'<div class="moment '+(t.scenes?'event':'')+'" '+(t.scenes?'':'tabindex="0" data-top="'+t.id+'"')+'><small>'+esc(t.time||'時期未定')+'</small>'+(t.scenes?btn('event:'+t.id,t.text):'<div>'+esc(name(t))+'</div>')+'</div>').join('')+'</div>'+
- d.routes.map(r=>{
- let x=route(r.id),j=0
- return (r.effect?'<small>'+esc(r.effect)+'</small>':'')+'<div class="strip" data-lane="'+r.id+'">'+btn('route:'+r.id,r.name,r===active())+r.steps.map((k,i)=>{
- let id=r.id+':'+i,t=x.steps[j]
- return '<div class="moment '+(focusedStep===id?'picked':'')+'" data-step="'+i+'" data-scene="'+k+'" draggable="true" tabindex="0">'+(k==='loop'?btn('carry:'+r.id,'二周目へ'):'<b>'+(++j)+'　'+esc(name(get(k)))+'</b><small>'+'出した ・ '+esc(t.added.join('、')||'なし')+(t.missing.length?'<br>不足　'+esc(t.missing.join('、')):'')+'</small>')+btn('cutStep:'+id,'順から外す')+'</div>'
- }).join('')+'<div class="end"><small>'+esc(name(c))+'までに</small>'+verdict(x)+'</div></div>'+bands(r)
- }).join('')+'</div></div>'
+ let r=active(),who=selectedPeople(),names=viewers(),plan=timeline(),dates=scenes().filter(c=>c.time?.trim()).sort(chronological)
+ let alone=who.length===1&&who[0],dim=c=>alone&&c!=='loop'&&!speakers(c).includes(alone)?'dim':''
+ let placed=new Set(r.steps.slice(r.steps.indexOf('loop')+1)),extra=scenes().filter(c=>!placed.has(c.id)),number=0
+ function heading(c,i){
+  let loop=c==='loop',free=i>=r.steps.length,date=dates.indexOf(c)
+  let act=free?'append:'+c.id:loop?'carry:'+r.id:'',attr=free?'data-free="'+c.id+'"':'data-step="'+i+'"'
+  return '<th class="'+(free?'dim':dim(c))+'"><button draggable="true" '+attr+' data-testid="heading:'+i+'" '+(act?'data-act="'+act+'"':'')+'>'+
+   (loop?'二周目':(free?'＋ ':++number+'　')+esc(name(c)))+'</button>'+
+   (dates.length>1&&date>=0?'<small>起きた順 '+(date+1)+'</small>':'')+
+   (free?'':btn('cutStep:'+r.id+':'+i,'×').replace('<button ','<button title="順から外す" '))+'</th>'
+ }
+ function row(a,p,index){
+  let cells=marks(plan,a,p),person=names.indexOf(p)
+  return '<tr>'+(index?'':'<th rowspan="'+who.length+'">'+esc(message(a))+'</th>')+(who.length>1?'<th class="who">'+esc(p||'受け手')+'</th>':'')+cells.map(({mark,label,band,missing},i)=>{
+   let c=plan.steps[i];if(c==='loop')return '<td class="lap"></td>'
+   let act='mark:'+a.id+':'+person+':'+i
+   let symbol=mark==='思い違いする'?'<i></i>':mark==='解ける'?'◎':mark?'●':''
+   return '<td class="'+dim(c)+'"><button class="'+band+'" data-act="'+act+'" data-testid="'+act+'" aria-label="'+esc([p||'受け手',message(a),name(c),mark,missing?'不足':''].join(' '))+'">'+symbol+esc(mark==='隠している'?mark:label)+(band==='guess'&&cells[i-1]?.band!=='guess'?'<span>'+esc((p?known(a,p,through(c.id))?.detail:a.belief)||'')+'</span>':'')+(missing?'<strong>○</strong>':'')+'</button></td>'
+  }).join('')+'</tr>'
+ }
+ return '<div class="row">'+btn('routes',r.name+' ▾')+viewers().map((p,i)=>btn('viewer:'+i,p||'受け手',who.includes(p))).join('')+'</div><div class="scroll"><table class="schedule" data-lane="'+r.id+'"><thead><tr><th colspan="'+(who.length>1?2:1)+'">伝えたいこと</th>'+[...plan.steps,...extra].map(heading).join('')+'</tr></thead>'+
+ facts().map(a=>'<tbody>'+who.map((p,i)=>row(a,p,i)).join('')+'</tbody>').join('')+'</table></div>'
 }
+function markMenu(a,p,i,action){
+ let person=viewers()[p],at=active().steps[i],{mark,prior}=marks(timeline(),a,person)[i]
+ let detail=person?known(a,person,through(at))?.detail:a.belief
+ changing={a,person,at,mark,anchor:$('[data-act="'+action+'"]').getBoundingClientRect(),action}
+ let labels=['知る','思い違いする','解ける','隠している']
+ stateDialog(person||'受け手',labels.map((v,j)=>j===3&&!person||j===2&&prior!==states[2]||!j&&prior===states[2]?'':btn('setMark:'+j,v,mark===v)).join('')+
+ field('thought',mark==='思い違いする'||prior===states[2]||!person?detail:'','何と思っているか')+btn('thought','思い違いを残す'))
+}
+function changeMark(index){
+ let {a,person,at,mark,action}=changing,detail=val('thought').trim()
+ let remove=index!==-1&&mark===['知る','思い違いする','解ける','隠している'][index]
+ if(index===-1)index=1
+ before('','知っていることを変更')
+ if(person){
+  let old=known(a,person,[at])
+  if(remove)a.known=a.known.filter(t=>t!==old)
+  else{
+   let t=old||{person,at}
+   if(!old)(a.known??=[]).push(t)
+   t.state=states[[0,2,0,3][index]];t.detail=index===1?detail:''
+  }
+ }else{
+  let kind=index===1?'思わせる':'伝え方'
+  let same=e=>e.a===a.id&&e.b===at
+  d.edges=d.edges.filter(e=>!same(e)||!['思わせる','伝え方'].includes(e.kind)||(remove?e.kind!==kind:e.kind===kind))
+  if(!remove){
+   if(index===1)a.belief=detail
+   else a.hide=false
+   if(!d.edges.some(e=>same(e)&&e.kind===kind))d.edges.push({id:uid(),a:a.id,b:at,kind,label:'本文'})
+  }
+ }
+ render();$('[data-act="'+action+'"]')?.focus()
+}
+let routeDrag
+document.addEventListener('change',e=>{
+ let el=e.target,[k,id]=(el.dataset.field||'').split(':')
+ if(k!=='messages'&&k!=='performers')return
+ before('','場面を編集')
+ if(k==='messages')replaceMessages(get(id),el.value)
+ else get(id).cast=words(el.value)
+ draw()
+})
 function insertStep(lane,i,source){
  let r=d.routes.find(r=>r.id===lane);if(!r||!source)return
  before('','見せる順を変更');r.manual=true
  let k=source.id
  if(source.lane){let old=d.routes.find(t=>t.id===source.lane);old.manual=true;k=old.steps.splice(source.index,1)[0];if(old===r&&source.index<i)i--}
- r.steps.splice(i,0,k);u.route=r.id;focusedStep=r.id+':'+i;render()
+ r.steps.splice(i,0,k);u.route=r.id;render()
  let el=$('[data-lane="'+lane+'"] [data-step="'+i+'"]');el?.focus();el?.scrollIntoView({block:'nearest',inline:'nearest'})
 }
 function dropIndex(lane,x){return [...lane.querySelectorAll('[data-step]')].filter(el=>{let b=el.getBoundingClientRect();return x>b.left+b.width/2}).length}
-let upperDrag
-document.addEventListener('pointerdown',e=>{
- let el=e.target.closest('[data-top]');if(!el||e.button)return
- e.preventDefault();el.focus({preventScroll:true});el.setPointerCapture(e.pointerId)
- upperDrag={id:el.dataset.top,x:e.clientX,y:e.clientY}
-})
-document.addEventListener('pointermove',e=>{
- let g=upperDrag;if(!g||Math.hypot(e.clientX-g.x,e.clientY-g.y)<5)return
- if(!g.ghost){
- g.ghost=document.createElement('div');g.ghost.className='moment'
- g.ghost.textContent=name(get(g.id))
- g.ghost.style.cssText='position:fixed;pointer-events:none;z-index:15'
- document.body.append(g.ghost)
- }
- g.ghost.style.left=e.clientX+10+'px';g.ghost.style.top=e.clientY+10+'px'
- let lane=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-lane]')
- if(g.lane!==lane){g.lane?.classList.remove('over');g.lane=lane;lane?.classList.add('over')}
-})
-function finishUpper(e){
- let g=upperDrag;if(!g)return
- upperDrag=null;g.ghost?.remove();g.lane?.classList.remove('over')
- if(e.type==='pointercancel')return
- if(!g.ghost)return run('go:'+g.id)
- if(g.lane)insertStep(g.lane.dataset.lane,dropIndex(g.lane,e.clientX),{id:g.id})
-}
-document.addEventListener('pointerup',finishUpper)
-document.addEventListener('pointercancel',finishUpper)
 document.addEventListener('dragstart',e=>{
- let el=e.target.closest('[data-step]');if(!el)return
- routeDrag={lane:el.parentNode.dataset.lane,index:+el.dataset.step}
+ let el=e.target.closest('[data-step],[data-free]');if(!el)return
+ routeDrag=el.dataset.free?{id:el.dataset.free}:{lane:el.closest('[data-lane]').dataset.lane,index:+el.dataset.step}
  e.dataTransfer.setData('text/plain',el.innerText)
 })
 document.addEventListener('dragend',()=>routeDrag=null)
 document.addEventListener('dragover',e=>{let lane=e.target.closest('[data-lane]');if(lane&&routeDrag){e.preventDefault();lane.classList.add('over')}})
 document.addEventListener('dragleave',e=>e.target.closest('[data-lane]')?.classList.remove('over'))
 document.addEventListener('drop',e=>{let lane=e.target.closest('[data-lane]');if(lane&&routeDrag){e.preventDefault();insertStep(lane.dataset.lane,dropIndex(lane,e.clientX),routeDrag);routeDrag=null}})
-document.addEventListener('pointerdown',e=>{
- let g=e.target.closest('#graph')
- if(g&&e.pointerType==='touch'){
- graphFingers.set(e.pointerId,e)
- if(graphFingers.size===2){graphPinch=pair();graphDrag?.box?.remove();graphDrag=null;return}
- }
- if(g&&(space||e.button)){e.preventDefault();graphDrag={x:e.clientX-graphView.x,y:e.clientY-graphView.y}}
- else if(g&&!e.target.closest('.vertex')){
-  e.preventDefault();document.activeElement.blur()
-  let box=document.createElement('div');box.className='marquee';document.body.append(box)
-  graphDrag={box,x:e.clientX,y:e.clientY,shift:e.shiftKey,ids:new Set(e.shiftKey?u.sel:[]),needs:new Set(e.shiftKey?u.needSel:[])}
- }
- let el=e.target.closest('[data-step]');if(el){$('.moment.picked')?.classList.remove('picked');el.classList.add('picked');focusedStep=el.parentNode.dataset.lane+':'+el.dataset.step}
-})
-document.addEventListener('pointermove',e=>{
- if(graphPinch&&graphFingers.has(e.pointerId)){
- graphFingers.set(e.pointerId,e)
- let p=pair(),v=graphView,b=$('#graph').getBoundingClientRect(),z=Math.max(.05,Math.min(4,v.z*p.len/Math.max(1,graphPinch.len)))
- v.x=p.x-b.x-(graphPinch.x-b.x-v.x)*z/v.z;v.y=p.y-b.y-(graphPinch.y-b.y-v.y)*z/v.z
- v.z=z;graphPinch=p;graphTransform();return
- }
- if(graphDrag?.box)return graphSelection(graphDrag,e.clientX,e.clientY)
- if(graphDrag){graphView.x=e.clientX-graphDrag.x;graphView.y=e.clientY-graphDrag.y;graphTransform()}})
-document.addEventListener('pointerup',releaseGraph)
-document.addEventListener('contextmenu',e=>{if(e.target.closest('#graph'))e.preventDefault()})
-document.addEventListener('wheel',e=>{
- let el=e.target.closest('#graph');if(!el)return
- e.preventDefault();let v=graphView,b=el.getBoundingClientRect(),x=e.clientX-b.x,y=e.clientY-b.y
- if(!e.ctrlKey&&isPad(e)){v.x-=e.deltaX;v.y-=e.deltaY}
- else{let z=Math.min(4,Math.max(.05,v.z*Math.exp(-e.deltaY*.002)));v.x=x-(x-v.x)*z/v.z;v.y=y-(y-v.y)*z/v.z;v.z=z}
- graphTransform()
-},{passive:false})
 function isPad(e){return u.wheel==='トラックパッド'||u.wheel==='自動'&&!e.deltaMode&&(e.deltaX||Math.abs(e.deltaY)<45||!Number.isInteger(e.deltaY))}
 function modal(title,html){let el=$('#dlg');if(el.classList.contains('localState')){el.classList.remove('localState');el.style.left=el.style.top=''}el.innerHTML='<div class="row"><h2 style="flex:1">'+esc(title)+'</h2>'+btn('close','閉じる')+'</div>'+html;if(!el.open)el.showModal();el.querySelector('input:not([type=checkbox]),textarea')?.focus()}
 function condition(i){
@@ -3125,7 +3018,6 @@ function accept(list,pos){
  u.sel=[originCard,...added.map(a=>a.id)].filter(get);u.target=get(originCard)?.type==='場面'?originCard:scenes()[0]?.id
  ideas=ideas.filter(x=>!list.includes(x));render();fit(true)
 }
-function satisfy(c,n,a){tell(get(n.fact)||factFor(n.text,c),a,'本文')}
 function anchor(c,text,source='body'){
  d.edges=d.edges.filter(e=>{
   if(!e.quote||e.b!==c.id||e.source!==source)return true
@@ -3350,29 +3242,26 @@ function run(action){
  case 'notes':ruleId=null;viewer=null;u.notes=!u.notes;if(u.notes){u.view=0;u.left=false};u.full=false;u.right=false;render();if(u.notes)focusNote(d.notes.length-1);return
  case 'spark':u.spark=i;render();return focusNote(0)
  case 'types':return openMenu(noteKinds.map((v,n)=>btn('classify:'+id+':'+n,v)).join(''),$('[data-act="types:'+id+'"]').getBoundingClientRect())
- case 'when':u.when=id;break
- case 'person':case 'actor':{
+ case 'routes':return modal('見せる順',d.routes.map(t=>btn('route:'+t.id,t.name,t===r)).join('')+btn('routeNew','新しい順')+btn('loop:'+r.id,'二周目'))
+ case 'viewer':{
+  let p=viewers()[i],list=selectedPeople()
+  u.viewers=list.includes(p)?list.filter(t=>t!==p):[...list,p];break}
+ case 'mark':return markMenu(a,+j,+action.split(':')[3],action)
+ case 'setMark':return changeMark(i)
+ case 'thought':return changeMark(-1)
+ case 'gap':return modal('場面',field('newScene','','場面',3)+btn('provide:'+id,'追加'))
+ case 'provide':{
+  let text=val('newScene').trim();if(!text)return
+  before('','場面を追加')
+  let p=vacant({x:a.x-460,y:a.y}),scene=card(p.x,p.y,'',text)
+  d.cards.push(scene);tell(a,scene,'本文');break}
+ case 'actor':{
   let p=val(k).trim();if(!p)return
   before('','人物を追加')
   d.people=[...new Set([...people(),p])]
-  if(k==='actor')c.cast=[...new Set([...(c.cast||[]),p])]
+  c.cast=[...new Set([...(c.cast||[]),p])]
   render();$('[data-field="'+k+'"]')?.focus();return}
  case 'uncast':before('','出ている人を変更');c.cast=c.cast.filter(p=>p!==speakers(c)[i]);break
- case 'shiftPerson':{
-  before('','人物を並べ替える');let list=people(),to=i+(j?1:-1)
-  list.splice(to,0,...list.splice(i,1));d.people=list;break}
- case 'moreFact':{
-  let v=val(k).trim();if(!v)return
-  before('','伝えたいことを追加')
-  let peers=facts(),peer=(c?.type==='情報'?c:null)||peers.findLast(t=>t.jotted)||peers.at(-1)||d.cards.findLast(t=>t.jotted)||scenes().at(-1)
-  let next=card(0,0,'',v,'情報')
-  if(peer){
-   next.w=w(peer);if(peer.h)next.h=peer.h;if(peer.jotted)next.jotted=true
-   let row=peers.filter(t=>t.y===peer.y).sort((a,b)=>a.x-b.x)
-   Object.assign(next,rightOf(row[0]||peer,w(next),h(peer)))
-  }else Object.assign(next,vacant(center()))
-  d.cards.push(next);render();$('[data-field="moreFact"]').focus();return}
- case 'know':return editState(a,people()[j],get(u.when)?.type==='場面'?u.when:'start',$('[data-act="'+action+'"]').getBoundingClientRect())
  case 'castEdit':return editState(a,speakers(c)[j],c.id)
  case 'sceneLearn':case 'speech':{
   changing={person:speakers(c)[i],at:c.id,line:k==='speech'?selection:null}
@@ -3402,7 +3291,7 @@ function run(action){
  }
  case 'factOpen':u.view=0;u.notes=false;return run('go:'+id)
  case 'editCast':case 'editBelief':run('factOpen:'+id);return $(k==='editCast'?'[data-field="actor"]':'[data-field$=":belief"]')?.focus()
- case 'clip':selectCard(a);return modal('「'+name(a)+'」に留める',d.events.map(t=>check('eventLink:'+t.id,t.text,t.scenes.includes(a.id))+btn('event:'+t.id,'編集')).join('')+btn('event','＋ 出来事')+[...d.docs,...d.cards.filter(t=>t.ref||t.type==='設定')].map(t=>check('ref:'+t.id,name(t),a.refs.includes(t.id))+btn('source:'+t.id,'開く')).join('')+btn('files','ファイルを選ぶ'))
+ case 'clip':selectCard(a);return modal('「'+name(a)+'」に留める',d.events.map(t=>check('eventLink:'+t.id,t.text,t.scenes.includes(a.id)) ).join('')+[...d.docs,...d.cards.filter(t=>t.ref||t.type==='設定')].map(t=>check('ref:'+t.id,name(t),a.refs.includes(t.id))+btn('source:'+t.id,'開く')).join('')+btn('files','ファイルを選ぶ'))
  case 'hideFact':before('','情報の見せ方を変更');c.hide=!c.hide;break
  case 'untell':before('','伝え方を外す');d.edges=d.edges.filter(e=>e.id!==id);break
  case 'tell':return modal('これで伝える',facts().map(t=>btn('tellTo:'+t.id,message(t))).join('')+field('newFact','','伝えたいこと')+btn('tellTo','書いたことを伝える'))
@@ -3446,11 +3335,8 @@ function run(action){
  case 'redo':restore(redo,undo)
   if(redo.length&&d.cards.length>1&&d.cards.some(c=>cur()===c&&['場面','未定','人物','設定','情報'].includes(c.type)&&!c.jotted&&!c.title&&!c.text&&!c.body&&!c.ref))restore(redo,undo)
   return
- case 'matrix':u.matrix=!u.matrix;break
- case 'pick':u.line='';u.needSel=[];u.pick=id;u.sel=[id];break
- case 'graphFit':return fitGraph()
- case 'view':u.needSel=[];graphView=null;u.view=i;u.full=i===4;u.notes=false;if(i===4){u.right=false;if(c?.type==='場面')u.when=c.id};if(i===2&&c?.type==='場面')u.target=c.id;break
- case 'expand':graphView=null;u.full=!u.full;break
+ case 'view':u.needSel=[];u.view=i;u.full=!!i;u.notes=false;if(i===2&&c?.type==='場面')u.target=c.id;break
+ case 'expand':u.full=!u.full;break
  case 'docs':u.left=!u.left;if(u.left)u.notes=false;render();fitIdeas();if(u.left&&shelfEmpty())$('[data-field=strTitle]')?.focus();return
  case 'doc':u.doc=id;u.left=true;u.fix=false;u.quote='';quote=null;break
  case 'source':if(a&&!a.ref)return run('go:'+id);u.doc=a?.ref||id;u.quote=a?.id;u.left=true;u.fix=false;render();$('mark.current')?.scrollIntoView({block:'center'});return
@@ -3490,27 +3376,16 @@ function run(action){
  case 'link':return chooseCard('linked',d.cards.filter(t=>t.type==='設定'))
  case 'linked':before('','設定に結ぶ');c.links.push({...selection,id});break
  case 'lookup':u.query=selection.quote;u.left=true;break
- case 'sort':u.reverse=u.sort===i?!u.reverse:false;u.sort=i;break
- case 'fillHint':case 'fill':{before('','足りない場面を追加');let n=a.needs[j],b=create('場面',vacant({x:a.x-430,y:a.y+210*Number(j)}));b.title=val((k==='fillHint'?'hintGap:':'gap:')+id+':'+j).trim()||(k==='fillHint'&&get(n.fact)?.belief)||n.text;if(k==='fillHint')d.edges.push({id:uid(),a:n.fact,b:b.id,kind:'思わせる',label:'本文'});else satisfy(a,n,b);u.target=a.id;graphView=null;render();return}
- case 'omit':u.omit=u.omit===id?'':id;break
- case 'events':return modal('起きた出来事',d.events.map(t=>check('eventLink:'+t.id,t.text,t.scenes.includes(c.id))).join('')+btn('event','＋ 出来事'))
- case 'event':{let t=d.events.find(t=>t.id===id);return modal('起きた出来事',field('eventText',t?.text,'何が起きたか')+field('eventTime',t?.time,'いつ')+scenes().map(a=>check('eventScene:'+a.id,name(a),t?t.scenes.includes(a.id):a===c)).join('')+btn('saveEvent:'+(id||''),'残す')+(id?btn('deleteEvent:'+id,'出来事を外す'):''))}
- case 'saveEvent':{if(!val('eventText'))return;before('','出来事を編集');let t=d.events.find(t=>t.id===id);if(!t){t={id:uid()};d.events.push(t)}Object.assign(t,{text:val('eventText'),time:val('eventTime'),scenes:scenes().filter(a=>checked('eventScene:'+a.id)).map(a=>a.id)});break}
- case 'deleteEvent':before('','出来事を削除');d.events=d.events.filter(t=>t.id!==id);break
  case 'routeNew':before('','見せる順を追加');r=routeNew('見せる順 '+(d.routes.length+1));d.routes.push(r);u.route=r.id;break
  case 'route':u.route=id;break
- case 'appendStep':if(c?.type!=='場面')return note('場面を選んでください');return insertStep(active().id,active().steps.length,{id:c.id})
- case 'clear':before('','順から場面を外す');r.manual=true;r.steps=[];r.carry=[];break
  case 'loop':if(!r.steps.includes('loop')){before('','二周目を追加');r.manual=true;r.steps.push('loop')}
  case 'carry':{
  let items=new Set()
  for(let t of r.steps.slice(0,r.steps.indexOf('loop')).map(get).filter(Boolean))for(let [l,arr] of [['人物の記憶',words(t.memory)],['持ち物',words(t.items)],['読んだこと',t.show]])for(let v of arr)items.add(l+'・'+v)
- u.route=r.id;render();return modal('二周目に引き継ぐもの',[...items].map(t=>check('carry:'+t,t,r.carry.includes(t))).join('')||'先に場面に記憶・持ち物・伝えることを書いてください')}
- case 'up':case 'down':case 'cutStep':{let m=+j+(k==='up'?-1:1);before('','見せる順を変更');r.manual=true;if(k==='cutStep')r.steps.splice(+j,1);else if(m>=0&&m<r.steps.length)[r.steps[m],r.steps[j]]=[r.steps[j],r.steps[m]];break}
-
+ u.route=r.id;render();return modal('二周目に引き継ぐもの',[...items].map(t=>check('carry:'+t,t,r.carry.includes(t))).join(''))}
+ case 'cutStep':before('','順から場面を外す');r.manual=true;r.steps.splice(+j,1);break
  case 'choice':$('[data-field=request]').value=asks[i];countContext();for(let el of all('.choices button'))el.classList.toggle('on',el.dataset.act===action);return
 
- case 'solve':u.sel=[a.id];c=a;i=+j
  case 'ask':originNeed=c.needs[i];return ask('',1)
  case 'phrase':originNeed=null;return ask(selection.quote,5)
 
@@ -3540,14 +3415,13 @@ function run(action){
  case 'duplicate':before('','カードを複製');duplicate(capture());break
  case 'label':before('','線の言葉を編集');d.edges.find(e=>e.id===id).label=val('label');break
  case 'search':case 'commands':return modal(k==='search'?'作品内を検索':'やりたいことを入力　Ctrl+K',field(k,'',k==='search'?'名前や文章':'やりたいことを入力')+'<div id="results">'+results('',k==='commands')+'</div>')
-
  }
  render()
 }
 document.addEventListener('click',e=>{
  let flow=e.target.closest('.flow')
  for(let el of all('.flowNotes'))el.hidden=!flow||!flow.contains(el)||!!e.target.closest('button')
- let b=e.target.closest('[data-act]');if(b?.dataset.act.startsWith('pick:')&&e.shiftKey){let id=b.dataset.act.slice(5);u.line='';u.sel=u.sel.includes(id)?u.sel.filter(t=>t!==id):[...u.sel,id];u.pick='';render();return}
+ let b=e.target.closest('[data-act]')
  if(b)run(b.dataset.act)})
 document.addEventListener('input',e=>{
  let el=e.target,f=el.dataset.field;if(!f)return
@@ -3577,8 +3451,7 @@ document.addEventListener('input',e=>{
  if(k==='ref'){before('','資料を留める');let c=cur();c.refs=el.checked?[...c.refs,id]:c.refs.filter(v=>v!==id);render();return}
  if(k==='eventLink'){before('','出来事を留める');let a=d.events.find(t=>t.id===id),key=cur().id;a.scenes=el.checked?[...a.scenes,key]:a.scenes.filter(x=>x!==key);render();return}
  if(k==='ui'){u[id]=v;render();return}
- if(k==='target'){graphView=null;u.target=v;render();return}
- if(k==='by'){u[id]=el.selectedIndex?v:'';render();return}
+ if(k==='target'){u.target=v;render();return}
  if(k==='filter'){u.filter=v;$('#list tbody').innerHTML=rows();save();return}
  if(k==='finddoc'){u.query=v;$('#doclist').innerHTML=doclist();save();return}
  if(k==='search'||k==='commands'){$('#results').innerHTML=results(v,k==='commands');return}
@@ -3625,10 +3498,9 @@ document.addEventListener('input',e=>{
  if(j==='body'){if($('#cast')){$('#cast').innerHTML=castBar(c);$('#beforeScene').innerHTML=beforeScene(c);$('#learnTools').innerHTML=learnTools(c)}savePosition(el);paintBody();if($('#told'))$('#told').innerHTML=told(c)}
  }
  if(!el.closest('#board'))draw()
- if(el.closest('#list')&&$('section details'))$('section details').outerHTML=messageTable()
  if(el.closest('aside')&&$('section')&&u.view){
  let panel=$('section'),x=panel.scrollLeft,y=panel.scrollTop
- panel.innerHTML=$('.toolbar').outerHTML+[null,table,tree,order,knowledge][u.view]()
+ panel.innerHTML=$('.toolbar').outerHTML+[null,table,tree,order][u.view]()
  panel.scrollLeft=x;panel.scrollTop=y;layout()
  }
 })
@@ -3637,7 +3509,7 @@ document.addEventListener('focusout',e=>{
  if(e.target.matches('[data-field]')&&e.target.closest('aside,table'))setTimeout(()=>{
  if(s&&!drag&&!$('#dlg').open&&!document.activeElement.closest('aside,table,button')&&u.view&&$('section')){
  let section=$('section'),top=section.scrollTop,left=section.scrollLeft
- if(u.view!==1){section.innerHTML=$('.toolbar').outerHTML+(u.view===2?tree():u.view===4?knowledge():order());section.scrollTop=top;section.scrollLeft=left;layout()}
+ if(u.view!==1){section.innerHTML=$('.toolbar').outerHTML+(u.view===2?tree():order());section.scrollTop=top;section.scrollLeft=left;layout()}
  else $('#list tbody').innerHTML=rows()
  }
  },60)
@@ -3813,7 +3685,7 @@ document.addEventListener('pointermove',e=>{
 document.addEventListener('pointerup',e=>{
  touches.delete(e.pointerId);pinch=null
  let g=drag;drag=null;if(!g)return
- if(g.resize){graphView=null;layout();save();return}
+ if(g.resize){layout();save();return}
  $('#guide')?.remove()
  let {c,kind,edge}=g,x=e.clientX,y=e.clientY,t=hit(x,y),p=point(x,y)
  if(g.button||space)return
@@ -3870,8 +3742,7 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();let [,id,i]=f.split(':')
   return $('[data-field="attempt:'+id+':'+(+i+1)+'"]')?.focus()
  }
- if(k==='enter'&&f?.startsWith('hintGap:'))return run('fillHint:'+f.slice(8))
- if(k==='enter'&&['actor','person','moreFact','detail','learnText'].includes(f)){
+ if(k==='enter'&&['actor','detail','learnText'].includes(f)){
   e.preventDefault();return run(f==='detail'?$('#dlg [data-act^="detail:"]').dataset.act:f==='learnText'?'learnFact':f)
  }
  if(ctrl&&(k==='z'||k==='y')&&(f?.startsWith('jot:')||edit&&e.target.closest('.card'))){
@@ -3888,9 +3759,20 @@ document.addEventListener('keydown',e=>{
    before('','行の深さを変更');shiftRows(d.notes,i,e.shiftKey?-1:1);return finishNotes(i,el.selectionStart)}
   if(k==='backspace'&&i&&!el.selectionStart&&!el.selectionEnd){e.preventDefault();return joinNote(i)}
  }
- if(u.view===4&&!$('#dlg').open&&!e.target.closest('textarea,input,select')&&['arrowleft','arrowright'].includes(k)){
-  e.preventDefault();let ids=sequence(),i=Math.max(0,ids.indexOf(u.when))
-  return run('when:'+(ids[i+(k==='arrowleft'?-1:1)]||ids[i]))
+ if(f==='thought'&&k==='enter'){e.preventDefault();return run('thought')}
+ let st=e.target.closest('[data-step]')
+ if(st&&e.altKey&&['arrowleft','arrowright'].includes(k)){
+  e.preventDefault();let i=+st.dataset.step,lane=active().id
+  if(k==='arrowleft'?i>0:i<active().steps.length-1)return insertStep(lane,i+(k==='arrowleft'?-1:2),{lane,index:i})
+  return
+ }
+ if(st&&k.startsWith('arrow')){e.preventDefault();return}
+ if(e.target.closest('.schedule td')&&k.startsWith('arrow')){
+  e.preventDefault()
+  let td=e.target.closest('td'),row=td.parentNode,rows=all('.schedule tbody tr')
+  if(k==='arrowup'||k==='arrowdown'){let j=[...row.querySelectorAll('td')].indexOf(td);td=rows[rows.indexOf(row)+(k==='arrowup'?-1:1)]?.querySelectorAll('td')[j]}
+  else do{td=k==='arrowleft'?td.previousElementSibling:td.nextElementSibling}while(td&&!td.querySelector('button'))
+  td?.querySelector('button')?.focus();return
  }
  if(e.target.closest('#list')&&!e.shiftKey&&['arrowup','arrowdown','enter'].includes(k)){
  let td=e.target.closest('td'),tr=td.parentNode,dx=k==='arrowleft'?-1:k==='arrowright'?1:0,row=dx?tr:k==='arrowup'?tr.previousElementSibling:tr.nextElementSibling
@@ -3901,10 +3783,6 @@ document.addEventListener('keydown',e=>{
  if(f==='subject'&&k==='enter')return run(online?'researchGo':'copySearch')
 
  if(f==='chip'&&k==='enter')return $('#dlg [data-act^="chip:"]').click()
- if(f?.startsWith('gap:')&&k==='enter')return run('fill:'+f.slice(4))
- if(e.target.dataset.top&&k==='enter')return run('go:'+e.target.dataset.top)
- let st=e.target.closest('[data-step]')
- if(st&&['arrowleft','arrowright'].includes(k)){e.preventDefault();let i=+st.dataset.step,lane=st.parentNode.dataset.lane;return insertStep(lane,Math.max(0,Math.min(st.parentNode.querySelectorAll('[data-step]').length,i+(k==='arrowleft'?-1:2))),{lane,index:i})}
  if($('#dlg').open){if(k==='enter'&&['commands','search'].includes(f))$('#results button')?.click();return}
  if(e.target.closest('textarea,input,select')){
   if(k==='escape'&&e.target.closest('#waysOut')){e.preventDefault();return run('closeRule')}

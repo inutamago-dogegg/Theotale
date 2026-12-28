@@ -2371,6 +2371,34 @@ function changeMark(index){
  render();$('[data-act="'+action+'"]')?.focus()
 }
 let routeDrag
+// 図と表の端に書いて足す欄。書いたまま離れても、書いた物は残す
+const adding=f=>['newScene','newPeak','newFact'].includes(f)||!!f?.startsWith('before:')
+function addWritten(f,text){
+ before('','カードを足す')
+ let all=d.cards.filter(c=>c.type!=='枠'),left=()=>all.length?Math.min(...all.map(c=>c.x)):0,below=gap=>all.length?Math.max(...all.map(c=>c.y+h(c)))+gap:0
+ if(f.startsWith('before:')){
+  let c=get(f.slice(7)),a=written(text,all.filter(a=>a!==c))
+  if(!a){let p=vacant({x:c.x-W-110,y:c.y});d.cards.push(a=card(p.x,p.y,'',text,'未定'))}
+  connect(a.id,c.id);return f
+ }
+ let a=written(text,undecided())
+ if(f==='newFact'){
+  if(a)a.type='情報';else d.cards.push(card(left(),below(40),'',text,'情報'))
+  return f
+ }
+ let last=get(active().steps.filter(id=>id!=='loop').at(-1)),p=vacant(last?{x:last.x+w(last)+110,y:last.y}:{x:left(),y:below(80)})
+ if(a)a.type='場面';else d.cards.push(a=card(p.x,p.y,'',text,'場面'))
+ if(f==='newPeak'){a.peak=true;u.target=a.id;return 'before:'+a.id}
+ if(active().manual)active().steps.push(a.id)
+ return f
+}
+document.addEventListener('change',e=>{
+ let el=e.target,f=el.dataset.field
+ if(!adding(f)||!el.value.trim())return
+ let text=el.value.trim();el.value='';addWritten(f,text);save()
+ // 離れるために押した所が先に働くよう、描き直しは後にする
+ setTimeout(()=>{if(!$('[data-field]:focus'))render()},250)
+})
 document.addEventListener('change',e=>{
  let el=e.target,[k,id]=(el.dataset.field||'').split(':')
  if(k!=='messages'&&k!=='performers')return
@@ -3821,29 +3849,12 @@ document.addEventListener('keydown',e=>{
  if((f==='strTitle'||f==='strScope')&&k==='enter')return run('strFind')
  if(f==='subject'&&k==='enter')return run(online?'researchGo':'copySearch')
 
- if(f?.startsWith('before:')&&k==='enter'&&!e.isComposing&&val(f).trim()){
-  e.preventDefault();before('','カードを足す')
-  let c=get(f.slice(7)),old=written(val(f).trim(),d.cards.filter(a=>a!==c&&a.type!=='枠'))
-  if(old){connect(old.id,c.id);render();save();$('[data-field="'+f+'"]')?.focus();return}
-  let p=vacant({x:c.x-W-110,y:c.y}),a=card(p.x,p.y,'',val(f).trim(),'未定')
-  d.cards.push(a);connect(a.id,c.id)
-  render();save();$('[data-field="'+f+'"]').focus();return
- }
- if((f==='newScene'||f==='newPeak')&&k==='enter'&&!e.isComposing&&val(f).trim()){
-  e.preventDefault();before('','場面を足す')
-  let rows=d.cards.filter(c=>c.type!=='枠'),last=get(active().steps.filter(id=>id!=='loop').at(-1))
-  let p=vacant(last?{x:last.x+w(last)+110,y:last.y}:{x:rows.length?Math.min(...rows.map(c=>c.x)):0,y:rows.length?Math.max(...rows.map(c=>c.y+h(c)))+80:0})
-  let a=written(val(f).trim(),undecided())
-  if(a)a.type='場面';else d.cards.push(a=card(p.x,p.y,'',val(f).trim(),'場面'))
-  if(f==='newPeak'){a.peak=true;u.target=a.id}
-  else if(active().manual)active().steps.push(a.id)
-  render();save();$('[data-field="'+(f==='newPeak'?'before:'+a.id:f)+'"]')?.focus();return
- }
- if(f==='newFact'&&k==='enter'&&!e.isComposing&&val('newFact').trim()){
-  e.preventDefault();before('','伝えたいことを足す')
-  let list=d.cards.filter(c=>c.type!=='枠'),a=written(val('newFact').trim(),undecided())
-  if(a)a.type='情報';else d.cards.push(a=card(list.length?Math.min(...list.map(c=>c.x)):0,list.length?Math.max(...list.map(c=>c.y+h(c)))+40:0,'',val('newFact').trim(),'情報'))
-  render();save();$('[data-field=newFact]').focus();return
+ if(adding(f)&&!e.isComposing&&(k==='enter'||k==='escape')){
+  e.preventDefault()
+  let text=e.target.value.trim();e.target.value=''
+  if(k==='escape')return e.target.blur()
+  if(!text)return
+  let next=addWritten(f,text);render();save();$('[data-field="'+next+'"]')?.focus();return
  }
  if(f==='chip'&&k==='enter')return $('#dlg [data-act^="chip:"]').click()
  if($('#dlg').open){if(k==='enter'&&['commands','search'].includes(f))$('#results button')?.click();return}

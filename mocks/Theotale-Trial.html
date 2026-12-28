@@ -152,7 +152,7 @@ body:has(#story) #jobs:not(:empty){left:12px;right:auto;bottom:110px;max-width:2
 @media(max-width:760px){#story{width:calc(100vw - 20px)}body:has(#story) #jobs:not(:empty){max-width:90vw;max-height:90px;bottom:8px}}
 .notes{width:min(720px,54vw);display:flex;flex-direction:column;gap:7px}
 .notes .scroll{flex:1;min-height:0;overflow:auto}.jot:focus-within{border-color:#217b70;background:#f3f8f5}.jot textarea:focus-visible{outline:0;background:none}#board:focus-visible,main:focus-visible{outline:0}
-.notes .row b{margin-right:auto}
+aside .row>b:first-child{margin-right:auto}
 .jot{display:flex;align-items:start;border-bottom:1px solid #dfe9e5}
 .jot button{padding:4px 7px;background:transparent;border:0}
 #waysOut{width:min(760px,60vw);overflow:auto;flex:none;padding:9px}
@@ -262,6 +262,7 @@ main:has(#structure) #board .float{max-width:98%;width:max-content}
 .workSheet button.cite{font-size:var(--hint);padding:0 3px;min-height:0;border:0;line-height:1.5;color:#14675e;background:transparent}
 .workSheet button.cite:is(:hover,:focus){background:#dae8e1}
 #citationTip{position:fixed;z-index:9999;max-width:min(26em,100vw - 12px);max-height:min(12em,100vh - 12px);overflow:auto;overflow-wrap:anywhere;background:#fffef8;color:#203c35;border:1px solid #83a99e;border-radius:6px;padding:6px 9px;font-size:var(--hint);line-height:1.6;box-shadow:0 2px 8px #18302926}
+.shelfAdd{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.shelfAdd button{text-align:left}#ask label{display:flex;align-items:flex-start;gap:8px;margin:6px 0;line-height:1.5}#ask label input{flex:none;margin:2px 0 0!important;min-height:0;height:16px;padding:0}#ask textarea+.row{margin-top:14px}textarea[data-field$=":body"]:focus-visible{outline:0;border-color:#217b70}
 .shelfFields{display:flex;gap:4px;align-items:center}
 .shelfFields input{flex:1;width:0}
 .shelfFields button{flex:none}
@@ -2072,8 +2073,8 @@ function showStock(){
  $('#shelf').hidden=shelfEmpty()
 }
 function researchTools(){
- return (online?'<div class="shelfFields">'+field('strTitle','','作品名')+field('strScope','','範囲（任意）')+btn('strFind','組み立てを調べる')+'</div>':'')+
-  btn('research',nearTitle())
+ return '<h3>実在の作品</h3>'+(online?'<div class="shelfFields">'+field('strTitle','','作品名')+field('strScope','','第1話など')+'</div>':'')+
+  '<div class="shelfAdd">'+(online?btn('strFind','組み立てを調べる'):'')+btn('research',nearTitle())+'</div>'
 }
 function shelfPanel(){
  return '<div id="shelf"'+(shelfEmpty()?' hidden':'')+'><h3>ためた資料</h3><div class="shelfFields">'+field('stockFilter',stockFilter,'資料を絞り込む')+btn('clips','📎 留めたものだけ',onlyClips)+'</div>'+
@@ -2123,7 +2124,7 @@ function learn(t){
 }
 function nearSubject(){return cur()?.text||cur()?.title||researchQuery||''}
 function nearTitle(t=nearSubject()){
- let title=[...t].length>17?[...t].slice(0,9).join('')+'…'+[...t].slice(-6).join(''):t
+ let title=briefName(t,10)
  return title?'「'+title+'」に近い作品を探す':'場面を入力して探す'
 }
 function research(previous){
@@ -2172,7 +2173,7 @@ function placeFinding(item,p){
 }
 function library(){
  let a=doc(u.doc)
- return '<div class="row">'+btn('docs','閉じる')+btn('files','ファイルを選ぶ')+btn('paste','文章・URL')+'</div>'+researchTools()+(d.docs.length?'<h3>この作品の資料</h3>'+(d.docs.length>5?field('finddoc',u.query,'この作品の資料を検索'):'')+'<div id="doclist">'+doclist()+'</div>':'')+
+ return '<div class="row"><b>資料</b>'+btn('docs','閉じる')+'</div><div class="shelfAdd">'+btn('files','ファイルを選ぶ')+btn('paste','文章・URL')+'</div>'+researchTools()+(d.docs.length?'<h3>この作品の資料</h3>'+(d.docs.length>5?field('finddoc',u.query,'この作品の資料を検索'):'')+'<div id="doclist">'+doclist()+'</div>':'')+
  (a?.steps?finding(a):storySource(a)?storedStory(a):a?'<h3>'+esc(a.title)+'</h3>'+(a.img?'<img draggable="true" data-photo="yes" src="'+esc(a.img)+'">':a.url?'<a target="_blank" rel="noopener noreferrer" href="'+esc(a.url)+'">'+esc(a.url)+'</a>':u.fix?field('doc:'+a.id,a.text,'原文',10):'<div class="paper" id="paper">'+highlight(a)+'</div>')+
  '<div class="row"><span draggable="true" id="pull">'+btn('pull','全文をカードにする')+'</span>'+(!a.img&&!a.url?btn('fix',u.fix?'直し終える':'資料を直す'):'')+'</div>':'')+
  shelfPanel()+

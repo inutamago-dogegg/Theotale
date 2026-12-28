@@ -15,7 +15,7 @@ button,input,select,textarea{font:inherit;color:inherit;border:1px solid #cbd7d1
 button{cursor:pointer;overflow-wrap:anywhere}button:hover,.on{background:#14675e;color:white}
 :focus-visible{outline:3px solid #df8721;outline-offset:1px}
 textarea,input:not([type=checkbox]){width:100%}textarea{resize:vertical;display:block;font-size:var(--body);line-height:1.7}
-label{display:block;margin:4px 0}input[type=checkbox]{vertical-align:middle;width:24px;margin:0}
+label{display:block;margin:4px 0}input[type=checkbox]{vertical-align:-2px;width:16px;height:16px;margin:0 6px 0 0;accent-color:#17675e}
 h2,h3,p{margin:6px 0}small,.muted{font-size:var(--hint);color:#536d6b}
 aside,section,dialog{background:#fff;padding:10px;overflow:auto;overflow-wrap:anywhere}
 aside{width:var(--w);flex-shrink:0;border-inline:1px solid #d5dfdb}
@@ -53,21 +53,21 @@ table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #dee6e2;
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;min-width:0}.grid>*{min-width:0}
 .toolbar{position:sticky;top:-14px;background:white;padding:4px 0;z-index:1}
 #menu{position:fixed;z-index:10;padding:4px;background:white;border-radius:8px;box-shadow:0 4px 20px #1234}#menu button{display:block;width:100%}
-body{background:#f6f7f3;color:#203d40}button{border-color:transparent;background:#eef3ef;font-weight:500}header{padding:0 13px;gap:6px;min-height:38px}header button,footer button,.toolbar button,th button{background:none;border:0}header button{height:42px}header button[data-act^="view:"]{padding-inline:7px;border-radius:0}header button.on{background:#edf6f0;color:#14675e;box-shadow:inset 0 -3px #187565}.float button:first-child{background:#17675e;color:white}
+body{background:#f6f7f3;color:#203d40}button{border-color:transparent;background:#eef3ef;font-weight:500}header{padding:0 13px;gap:6px;min-height:38px}header button,footer button,.toolbar button,th button{background:none;border:0}header button{height:42px}header button[data-act^="view:"]{padding-inline:7px;border-radius:0}header button.on{background:#edf6f0;color:#14675e;box-shadow:inset 0 -3px #187565}
 footer{background:#f5f5ef;color:#536763}
 .covers button{background:white;border:1px solid #cadad4;font-size:var(--card);padding:7px 7px 12px;margin:9px 0 17px}.covers button:hover{color:#16695d;border-color:#16695d}.covers img,.blank{width:100%;height:170px;display:grid;place-items:center;border-radius:6px;object-fit:cover;margin-bottom:9px}.blank{font-size:var(--heading);color:#519082;background:radial-gradient(#b9cfc4 1px,transparent 1px) 0 0/16px 16px,#ecf2ed}dialog{padding:19px}
 .card b,.card .summary{-webkit-line-clamp:none;white-space:pre-wrap}.card.long:not(.peak) b,.card.long:not(.peak) .summary{font-size:var(--body);line-height:1.65;font-weight:500}.card textarea{field-sizing:content;width:100%;min-height:1.6em;line-height:1.6}
 .card [data-size]{position:absolute;z-index:2;pointer-events:auto}.card [data-size=e]{right:-5px;top:0;bottom:0;width:10px;cursor:ew-resize}.card [data-size=s]{left:0;right:0;bottom:-5px;height:10px;cursor:ns-resize}.card [data-size=se]{right:-3px;bottom:-3px;width:26px;height:26px;cursor:nwse-resize;opacity:0;border:solid #17675e;border-width:0 4px 4px 0;border-radius:0 0 10px}.card:hover [data-size=se],.selected [data-size=se]{opacity:1}.pin{z-index:3}
-.card{padding:9px 12px 12px;border-top-width:4px}.card b{line-height:1.4}.card small{display:block}.card:has(small){border-color:#ceb48d;font-size:var(--card)}.card img{width:100%;height:110px;object-fit:cover}.tags{flex-wrap:wrap;overflow:visible}.card .tag{margin-top:4px;font-size:var(--card);white-space:normal;text-align:left}.tiny .card:not(.frame){height:auto!important}.step{position:absolute;right:-12px;top:-16px;background:#115e54;color:white;font-size:var(--heading);min-width:40px;border-radius:22px;text-align:center}.missing span{display:block;color:#904222;background:#faeedf;padding:3px;margin:4px 0;border-left:4px solid #bd6844;font-size:var(--card)}.reading{color:#196958}.fiction{color:#a34f2c}.edge.hot path:nth-child(2){stroke:#137164;stroke-width:6}#caption{position:absolute;background:#fff2d2;padding:5px 7px;pointer-events:none;border-radius:6px}
+.card{padding:9px 12px 12px;border-top-width:4px}.card b{line-height:1.4}.card small{display:block}.card:has(small){border-color:#ceb48d;font-size:var(--card)}.card img{width:100%;height:110px;object-fit:cover}.tags{flex-wrap:wrap;overflow:visible}.card .tag{margin-top:4px;font-size:var(--card);white-space:normal;text-align:left}.tiny .card:not(.frame){height:auto!important}.step{position:absolute;right:-12px;top:-16px;background:#115e54;color:white;font-size:var(--heading);min-width:40px;border-radius:22px;text-align:center}.missing span{display:block;color:#904222;background:#faeedf;padding:3px;margin:4px 0;border-left:4px solid #bd6844;font-size:var(--card)}.reading{color:#196958}.fiction{color:#a34f2c}.edge.hot path:nth-child(2){stroke:#137164;stroke-width:3}#caption{position:absolute;background:#fff2d2;padding:5px 7px;pointer-events:none;border-radius:6px}
 section{display:flex;flex-direction:column;gap:9px;padding:10px 13px;overflow:hidden}.toolbar{position:static;flex-shrink:0;border-bottom:1px solid #dae4dd}.toolbar b{font-size:var(--card);margin-right:auto}.scroll{min-height:0;flex:1;overflow:auto}.split{flex-basis:49%}
-.paths{width:max-content;min-width:100%;padding:12px}.pathRow{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:6px 0}.pathRow{position:relative}.pathRow small{position:relative;align-self:stretch;display:grid;place-items:center;width:10em;margin-left:-6px;text-align:center;overflow-wrap:anywhere}.pathRow small::before{content:'';position:absolute;inset:50% 0 auto;border-top:1.5px solid #84a89c}.pathRow small span{position:relative;background:white;padding:2px 5px;max-width:8.4em}.pathRow>div:not(:empty)+.support{position:relative}.pathRow>div:not(:empty)+.support::before{content:'';position:absolute;right:100%;top:50%;width:10px;border-top:1.5px solid #84a89c}.pathRow>div>.pathRow::after{content:'';position:absolute;right:0;top:-6px;bottom:-6px;border-right:1.5px solid #84a89c}.pathRow>div>.pathRow:first-child::after{top:50%}.pathRow>div>.pathRow:last-child::after{bottom:50%}
+.paths{width:max-content;min-width:100%;padding:12px}.pathRow{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:6px 0}.pathRow{position:relative}.pathRow small{position:relative;align-self:stretch;display:grid;place-items:center;width:10em;margin-left:-6px;text-align:center;overflow-wrap:anywhere}.pathRow small:empty{width:3.5em}.pathRow small::before{content:'';position:absolute;inset:50% 0 auto;border-top:1.5px solid #84a89c}.pathRow small span{position:relative;background:white;padding:2px 5px;max-width:8.4em}.pathRow>div:not(:empty)+.support{position:relative}.pathRow>div:not(:empty)+.support::before{content:'';position:absolute;right:100%;top:50%;width:10px;border-top:1.5px solid #84a89c}.pathRow>div>.pathRow::after{content:'';position:absolute;right:0;top:-6px;bottom:-6px;border-right:1.5px solid #84a89c}.pathRow>div>.pathRow:first-child::after{top:50%}.pathRow>div>.pathRow:last-child::after{bottom:50%}
 .support{width:14em;padding:10px;background:#e1f1ea;border-left:4px solid #408579;border-radius:6px;overflow-wrap:anywhere}.support.fact{background:#fff1d7;border-color:#cc9641}.support.hole{border:2px dashed #b98544;min-height:4em;background:white}
 .schedule{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}.schedule th,.schedule td{width:11em;max-width:14em;vertical-align:middle;border-right:1px solid #dfeae4}
 .schedule tr>:first-child{position:sticky;left:0;background:#f6faf7;z-index:1;width:14em}.schedule thead th{position:sticky;top:0;z-index:2;background:#edf4ef;vertical-align:top}.schedule thead th:first-child{z-index:3}.schedule tbody .who{position:sticky;left:14em;background:#f6faf7;z-index:1;width:5.5em;min-width:5.5em;font-weight:400}
 .schedule thead button[draggable]{cursor:grab;white-space:normal;text-align:left;overflow-wrap:anywhere;width:100%;padding-right:20px}.schedule th:not(:hover,:focus-within) [data-act^="cutStep"]{opacity:0}.schedule [data-act^="cutStep"]{position:absolute;right:0;top:0;padding:4px}
 .schedule tbody tr:first-child>*{border-top:2px solid #9fbbb2}.schedule b,.schedule small,td small,.preview small,.idea small,.proposal small{display:block}
 .schedule td{padding:2px 0}.schedule td button{display:block;border:0;border-radius:0;width:100%;min-height:2.3em;background:transparent;color:#155c54}.schedule td button.truth{background:#bde5d9}.schedule td button.guess,.schedule i{background:repeating-linear-gradient(135deg,#fff1d6 0 5px,#efcb94 5px 7px);color:#734115}
-.schedule i{display:inline-block;border:2px solid;border-radius:50%;width:1em;height:1em;vertical-align:middle}.schedule strong{color:#c53028;font-size:var(--heading)}.schedule .dim{opacity:.42}.schedule button{scroll-margin:10em 0 0 15em}.schedule button:hover,.schedule button:focus-visible{outline:2px solid #24796d;outline-offset:-2px}.schedule.over{outline:2px dashed #24796d}.schedule td span{background:#fff4df;padding:1px 6px;border-radius:4px;margin-left:4px}.schedule .lap{background:#edf2ee}
+.schedule i{display:inline-block;border:2px solid;border-radius:50%;width:1em;height:1em;vertical-align:middle}.schedule strong{color:#c53028;font-size:var(--heading)}.schedule .dim{opacity:.42}.schedule button{scroll-margin:10em 0 0 15em}.schedule button:hover,.schedule button:focus-visible{outline:2px solid #24796d;outline-offset:-2px}.schedule.over{outline:2px dashed #24796d}.schedule td span{background:#fff4df;padding:1px 6px;border-radius:4px;margin-left:4px}.schedule tfoot input{width:100%;border:0;background:none}.schedule .lap{background:#edf2ee}
 #list th{position:sticky;top:0;background:#e8f0eb}#list th:last-child{width:9em}
 #list{table-layout:fixed}#list th{white-space:normal;z-index:1}#list td{vertical-align:top}#list textarea{border:0;background:transparent;resize:none;font-size:var(--ui);field-sizing:content;overflow:hidden;min-height:34px;overflow-wrap:anywhere;line-height:1.5}#list tr:hover{background:#f1f6f2}
 #right{padding:13px 17px}.title input{flex:1;font-size:var(--heading);font-weight:bold;border:none}.manuscript{position:relative;margin:12px 0;border-block:1px solid #e1e9e4}.manuscript textarea,#ink{display:block;width:100%;height:48vh;white-space:pre-wrap;overflow-wrap:break-word;overflow-y:auto;scrollbar-gutter:stable;padding:9px 4px;font:var(--body)/1.7 "Yu Gothic UI",sans-serif;letter-spacing:0;border:none;resize:none}
@@ -151,7 +151,7 @@ header button{height:auto;min-height:28px}header [data-act=project]{max-width:18
 body:has(#story) #jobs:not(:empty){left:12px;right:auto;bottom:110px;max-width:29vw;flex-wrap:wrap}
 @media(max-width:760px){#story{width:calc(100vw - 20px)}body:has(#story) #jobs:not(:empty){max-width:90vw;max-height:90px;bottom:8px}}
 .notes{width:min(720px,54vw);display:flex;flex-direction:column;gap:7px}
-.notes .scroll{flex:1;min-height:0;overflow:auto}
+.notes .scroll{flex:1;min-height:0;overflow:auto}.jot:focus-within{border-color:#217b70;background:#f3f8f5}.jot textarea:focus-visible{outline:0;background:none}#board:focus-visible,main:focus-visible{outline:0}
 .notes .row b{margin-right:auto}
 .jot{display:flex;align-items:start;border-bottom:1px solid #dfe9e5}
 .jot button{padding:4px 7px;background:transparent;border:0}
@@ -181,7 +181,7 @@ body:has(#story) #jobs:not(:empty){left:12px;right:auto;bottom:110px;max-width:2
 .cast input{width:142px}
 #beforeScene{float:right;width:36%;margin:9px 0 6px 9px;padding:6px;background:#f0f6f4;font-size:var(--ui);max-height:44vh;overflow:auto}
 #beforeScene button{font-size:var(--ui);text-align:left;white-space:normal;padding:4px}
-#beforeScene b{display:block;margin-top:6px}
+#beforeScene b{display:flex;align-items:center;justify-content:space-between;margin-top:8px}#beforeScene>button{display:block;width:100%;background:none;padding:2px 6px}#beforeScene>button:hover{background:#dfeee8}
 #right:has(#beforeScene):not(.big){width:min(710px,60vw)}
 #right:has(#beforeScene) .manuscript{overflow:hidden}
 #right.big:has(#beforeScene){display:block}
@@ -672,11 +672,11 @@ function load(mode){
  bind();if(!sample){d.cards=[];u.sel=[];delete u.target;u.notes=true}$('#dlg').close();render();fit(!sample);save();if(!sample)focusNote(0)
 }
 const sparks=[
- ['見たい場面','千代が一晩だけ見る係を代わる'],
- ['気になる人','写真に写っていない宗一'],
- ['もしも','もしも、見る係が目を閉じたら'],
- ['言わせたい台詞','「今夜だけ、私が見ているから」'],
- ['好きな作品の、あそこ','見る係が初めて写真を裏返すところ']
+ ['見たい場面','負けたら引退の試合で、ずっとベンチだった三年生が呼ばれる'],
+ ['気になる人','誰の前でも笑わない、王様の毒見役の少女'],
+ ['もしも','死んだ人から、一度だけ電話がかかってくる町'],
+ ['言わせたい台詞','「もう、待たなくていいよ」と笑って言う'],
+ ['好きな作品の、あそこ','ずっと敵だった二人が、一度だけ背中を預け合うところ']
 ]
 const noteKinds=['未定','場面','伝えたいこと','設定','人物']
 const noteCard=row=>row?.card&&get(row.card)
@@ -709,15 +709,17 @@ function outline(rows){
   return parent||null
  })
 }
+// 最初の子は親と同じ高さに、次の子はその先の枝が終わった下に置く。
 function positions(items,fixed){
- let widths=new Map(),bottom=new Map(),left=new Map(),x=0
- for(let a of items)widths.set(a.level,Math.max(widths.get(a.level)||0,a.w))
- for(let level of [...widths.keys()].sort((a,b)=>a-b)){left.set(level,x);x+=widths.get(level)+110}
+ let stack=[],bottom=0
  return items.map(a=>{
-  let x=left.get(a.level),y=bottom.get(a.level)||0
+  while(stack.length&&stack.at(-1).level>=a.level)stack.pop()
+  let parent=stack.at(-1),x=parent?parent.x+parent.w+90:0,y=parent&&!parent.used?parent.y:bottom
   if(a.fixed){x=a.x;y=a.y}
-  else for(let b of fixed)if(x<b.x+b.w+24&&x+a.w+24>b.x&&y<b.y+b.h+36&&y+a.h+36>b.y)y=b.y+b.h+48
-  bottom.set(a.level,Math.max(bottom.get(a.level)||0,y+a.h+60))
+  else for(let b of fixed)if(x<b.x+b.w+24&&x+a.w+24>b.x&&y<b.y+b.h+22&&y+a.h+22>b.y)y=b.y+b.h+26
+  if(parent)parent.used=true
+  stack.push({level:a.level,w:a.w,x,y})
+  if(!a.fixed)bottom=Math.max(bottom,y+a.h+26)
   return {x,y}
  })
 }
@@ -952,19 +954,28 @@ function transform(){
  g.strokeStyle='#bc5222';g.strokeRect(6+(-u.x/z-a.x)*k,6+(-u.y/z-a.y)*k,b.clientWidth*k/z,b.clientHeight*k/z)}
  save()
 }
-// 線の分岐は、先につないだ方をたどる。並べ替えた順は更新しない。
-// 前からある作品は、開いただけでは並べない。場面の線を変えたときから並べる
+// 自分で並べ替えるまでは、「だから」の前後と書いた順で場面を並べる。盤面の位置は使わない。
+// 前からある作品は、開いただけでは並べない。場面か線を変えたときから並べる
 let openedLinks=null
 function followScenes(){
- let r=d.routes[0],ids=new Set(scenes().map(c=>c.id)),edges=d.edges.filter(e=>!e.kind&&ids.has(e.a)&&ids.has(e.b))
- let links=edges.map(e=>e.a+'>'+e.b).join();openedLinks??=links
- if(r.manual||r.steps.length&&!r.follow)return
- if(!r.follow&&(!edges.length||links===openedLinks))return
- let next=new Map(),ends=new Set(edges.map(e=>e.b))
- for(let e of edges)if(!next.has(e.a))next.set(e.a,e.b)
- let id=edges.find(e=>!ends.has(e.a))?.a||edges[0]?.a
+ let r=d.routes[0],rows=(d.notes||[]).map(row=>row.card),place=c=>rows.includes(c.id)?rows.indexOf(c.id):1e6
+ let left=scenes().map((c,i)=>({c,i})).sort((a,b)=>!!a.c.peak-!!b.c.peak||place(a.c)-place(b.c)||a.i-b.i).map(t=>t.c)
+ let edges=d.edges.filter(so),state=left.map(c=>c.id).join()+'|'+edges.map(e=>e.a+'>'+e.b).join();openedLinks??=state
+ if(r.manual||r.steps.length&&!r.follow||!r.follow&&state===openedLinks)return
+ // 設定や人物を間に挟んだつながりも、場面の前後として読む
+ let before=new Map(left.map(c=>[c.id,new Set()]))
+ for(let c of left){
+  let seen=new Set([c.id]),queue=[c.id]
+  for(let id of queue)for(let e of edges)if(e.b===id&&!seen.has(e.a)){
+   seen.add(e.a)
+   if(before.has(e.a))before.get(c.id).add(e.a);else queue.push(e.a)
+  }
+ }
  r.follow=true;r.steps=[]
- while(id&&!r.steps.includes(id)){r.steps.push(id);id=next.get(id)}
+ while(left.length){
+  let i=Math.max(0,left.findIndex(c=>![...before.get(c.id)].some(id=>left.some(t=>t.id===id))))
+  r.steps.push(left.splice(i,1)[0].id)
+ }
 }
 function uses(a){
  if(!a)return []
@@ -975,9 +986,11 @@ function reviewUses(a){
  if(['設定','情報'].includes(a.type)||a.ref||a.lie)for(let c of uses(a))c.review=true
 }
 const states=['知っている','知らない','思い違い','知っていて隠している']
+// 「橋番の少女は渡ったことがない」のように書いた人物は、主語を名前にする
+const personName=c=>c.title||c.text.match(/^(.{1,14}?)(?:は|が|、|。|$)/)?.[1]||c.text
 const speakers=c=>[...new Set([...(c.cast||[]),...c.body.split('\n').map(line=>line.match(/^([^\s「」。、（）()〔〕]{1,12})[ 　「]/)?.[1]).filter(Boolean)])]
 function people(){
- return [...new Set([...(d.people||[]),...d.cards.filter(c=>c.type==='人物').map(message),...scenes().flatMap(c=>c.cast||[]),...facts().flatMap(c=>(c.known||[]).map(t=>t.person))])].filter(Boolean)
+ return [...new Set([...(d.people||[]),...d.cards.filter(c=>c.type==='人物').map(personName),...scenes().flatMap(c=>c.cast||[]),...facts().flatMap(c=>(c.known||[]).map(t=>t.person))])].filter(Boolean)
 }
 const sequence=()=>['start',...new Set(active().steps.filter(k=>get(k)?.type==='場面'))]
 function through(id,prior=false){
@@ -1065,11 +1078,14 @@ function castBar(c){
 }
 function beforeScene(c){
  let ids=through(c.id,true)
- if(!speakers(c).length)return ''
- return '<small>この場面の人が知っていること</small>'+speakers(c).map((p,i)=>'<b>'+esc(p)+'</b>'+facts().map(a=>{
-  let t=known(a,p,ids),now=a.known?.find(t=>t.at===c.id&&t.person===p)
-  return (t&&t.state!==states[1]?btn('castEdit:'+a.id+':'+i,message(a)+' ・ '+describe(t)):'')+(now?btn('castEdit:'+a.id+':'+i,now.quote&&now.state===states[0]?'この場面で知る ・ '+message(a):'この場面で ・ '+message(a)+' ・ '+describe(now)):'')
- }).join('')+btn('sceneLearn:'+i,'この場面で知る')).join('')
+ return speakers(c).map((p,i)=>{
+  let groups=new Map([[states[3],'隠している'],[states[2],'思い違い'],[states[0],'知っている']].map(([k,v])=>[k,{title:v,items:[]}]))
+  for(let a of facts()){
+   let now=a.known?.find(t=>t.at===c.id&&t.person===p),t=now||known(a,p,ids)
+   groups.get(t?.state)?.items.push(btn('castEdit:'+a.id+':'+i,(now?'● ':'')+(t.state===states[2]&&t.detail||message(a))).replace('<button ','<button title="'+esc(describe(t))+(now?' ・ この場面から':'')+'" '))
+  }
+  return '<b>'+esc(p)+btn('sceneLearn:'+i,'＋').replace('<button ','<button title="この場面で知ることを足す" ')+'</b>'+[...groups.values()].filter(g=>g.items.length).map(g=>'<small>'+g.title+'</small>'+g.items.join('')).join('')
+ }).join('')
 }
 const learnTools=c=>speakers(c).map((p,i)=>btn('speech:'+i,'この台詞で'+p+'が知る')).join('')
 let changing
@@ -1215,12 +1231,24 @@ function wireRouter(cards){
    if(path)return [[x,y],...path,[X,Y]]
   }
  }
- return (a,b)=>{
-  let path=a.y<b.y?between(a,b):between(b,a)?.reverse()
+ // 右の段へは、同じ元から出る線を一本の幹にまとめて横から入れる。
+ function sideways(a,b,named,from){
+  let x=a.x+w(a),X=b.x,y=a.y+Math.min(h(a)/2,18),Y=b.y+Math.min(h(b)/2,18),gap=X-x
+  if(gap<30)return
+  let free=(x,y,X,Y)=>{
+   let l=Math.min(x,X),r=Math.max(x,X),t=Math.min(y,Y),b2=Math.max(y,Y)
+   return !boxes.some(q=>l<q.r&&r>q.l&&t<q.b&&b2>q.t)&&!used.some(q=>q.a!==from&&q.to!==b.id&&(x===X?q.l===q.r&&Math.abs(x-q.l)<4&&t<q.b&&b2>q.t:q.t===q.b&&Math.abs(y-q.t)<4&&l<q.r&&r>q.l))
+  }
+  if(Y>a.y+8&&Y<a.y+h(a)-8&&free(x,Y,X,Y))return [[x,Y],[X,Y]]
+  let near=x+Math.min(45,gap/2),far=X-Math.min(45,gap/2)
+  for(let v of [...(named?[far,near]:[near,far]),x+22,X-22,x+gap/2])if(v>x+8&&v<X-14&&free(x,y,v,y)&&free(v,y,v,Y)&&free(v,Y,X,Y))return [[x,y],[v,y],[v,Y],[X,Y]]
+ }
+ return (a,b,named,kind)=>{
+  let path=sideways(a,b,named,a.id+kind)||(a.y<b.y?between(a,b):between(b,a)?.reverse())
   if(!path)return
   for(let i=1;i<path.length;i++){
    let [x,y]=path[i-1],[X,Y]=path[i]
-   used.push({l:Math.min(x,X),r:Math.max(x,X),t:Math.min(y,Y),b:Math.max(y,Y)})
+   used.push({a:a.id+kind,to:b.id,l:Math.min(x,X),r:Math.max(x,X),t:Math.min(y,Y),b:Math.max(y,Y)})
   }
   return path
  }
@@ -1239,7 +1267,7 @@ function wireCaption(label,x,y,cards,placed){
 function lines(){
  let svg=$('.lines');if(!svg)return
  let offsets=new Map(),placed=[],routeWire=wireRouter(d.cards)
- svg.innerHTML='<defs><marker id="arr" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" viewBox="0 0 8 8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#446b69"/></marker></defs>'+connections().map(e=>{
+ svg.innerHTML='<defs><marker id="arr" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" viewBox="0 0 8 8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#446b69"/></marker></defs>'+connections().map(e=>{
  let a=get(e.a),b=get(e.b),right=a.x<=b.x,x=a.x+(right?w(a):0),y=a.y+h(a)*(e.info?.76:.5),X=b.x+(right?0:w(b)),Y=b.y+h(b)*(e.info?.76:.5),mid=(x+X)/2
  let vertical=Math.abs(a.x-b.x)<W&&Math.abs(a.y-b.y)>h(a)
  if(vertical){x=a.x+w(a)/2;X=b.x+w(b)/2;y=a.y+(a.y<b.y?h(a):0);Y=b.y+(a.y<b.y?0:h(b));mid=(x+X)/2}
@@ -1247,11 +1275,11 @@ function lines(){
  const pair=e.a+':'+e.b,offset=offsets.get(pair)||0
  offsets.set(pair,offset+25)
  if(!vertical){y+=offset;Y+=offset}else{x+=offset;X+=offset;mid+=offset}
- let label=so(e)&&!e.info?e.label&&e.label!=='だから'&&e.kind!=='詳細'?'だから ・ '+e.label:'だから':e.kind==='思わせる'?'思わせる ・ '+e.label:e.why?e.label+' ・ '+e.why:e.label||''
+ let label=so(e)&&!e.info?e.why||(e.label==='だから'||e.kind==='詳細'?'':e.label||''):e.kind==='思わせる'?'思わせる ・ '+e.label:e.why?e.label+' ・ '+e.why:e.label||''
  let labelX=vertical?mid+65:mid
  if(e.growth&&!vertical&&Math.abs(X-x)>600)labelX=x+(right?125:-125)
  let path=vertical?`M${x},${y} L${X},${Y}`:`M${x},${y} C${mid},${y} ${mid},${Y} ${X},${Y}`,sel=u.line===e.id
- let wire=routeWire(a,b),labelY=(y+Y)/2-7+(vertical?offset:0)
+ let wire=routeWire(a,b,!!label&&e.kind!=='見せる',e.kind),labelY=(y+Y)/2-7+(vertical?offset:0)
  if(wire){
   ;[x,y]=wire[0];[X,Y]=wire.at(-1)
   path='M'+wire.join(' L')
@@ -1270,7 +1298,7 @@ function lines(){
   labelY=wireCaption(label,labelX,labelY,d.cards,placed)
   caption=wireText(label,labelX)
  }
- return `<g class="edge" data-edge="${e.id}"><path d="${path}" fill="none" stroke="transparent" stroke-width="22"/><path d="${path}" fill="none" stroke="${sel?'#cd691a':e.kind==='思わせる'?'#b56719':so(e)&&!e.info?'#ac6324':'#446b69'}" stroke-width="${u.view===3&&pathTaken(e)?8:3}" marker-end="url(#arr)" ${e.kind==='思わせる'||e.info||e.kind==='見せる'?'stroke-dasharray="8 6"':so(e)&&!e.info?'stroke-dasharray="3 6"':''}/><text x="${labelX}" y="${labelY+5}" text-anchor="middle">${caption}</text>${sel&&!e.ruleRow?['a','b'].map((p,i)=>`<circle data-end="${p}" cx="${i?X:x}" cy="${i?Y:y}" r="15" stroke="#c46b1b" stroke-width="5" fill="white" style="pointer-events:all"/>`).join(''):''}</g>`
+ return `<g class="edge" data-edge="${e.id}"><path d="${path}" fill="none" stroke="transparent" stroke-width="22"/><path d="${path}" fill="none" stroke="${sel?'#cd691a':e.kind==='思わせる'?'#b56719':so(e)&&!e.info?'#b98a5c':'#446b69'}" stroke-width="${u.view===3&&pathTaken(e)?6:2}" marker-end="url(#arr)" ${e.kind==='思わせる'||e.info||e.kind==='見せる'?'stroke-dasharray="8 6"':''}/><text x="${labelX}" y="${labelY+5}" text-anchor="middle">${caption}</text>${sel&&!e.ruleRow?['a','b'].map((p,i)=>`<circle data-end="${p}" cx="${i?X:x}" cy="${i?Y:y}" r="15" stroke="#c46b1b" stroke-width="5" fill="white" style="pointer-events:all"/>`).join(''):''}</g>`
  }).join('')+referenceLines()
 }
 function pathTaken(e){
@@ -1409,14 +1437,14 @@ document.addEventListener('focusout',e=>{
 })
 function writer(c){
  let f=(k,l,n=0)=>'<label>'+l+field('c:'+c.id+':'+k,cell(c,k),l,n)+'</label>'
- let top='<div class="row title">'+field('c:'+c.id+':title',c.title,'題名')+btn('widen',u.bodyMode==='大きく本文'?'横に戻す':'本文を大きく')+btn('closeBody','本文を閉じる')+'</div>'
+ let top='<div class="row title">'+field('c:'+c.id+':title',c.title,'題名')+btn('widen',u.bodyMode==='大きく本文'?'横に戻す':'大きく')+btn('closeBody','閉じる')+'</div>'
  if(doc(c.ref)?.steps)return top+finding(doc(c.ref))
  if(c.ref)return top+btn('source:'+c.id,'元の箇所へ')+'<div class="paper">'+esc(c.text)+'</div>'+f('interpret','自分はどう読んだか',3)+f('lie','この作品だけの決まり',3)+btn('use','使う場面を選ぶ')+btn('showUses:'+c.id,'使っている場面を見る')
  let tags=(k,l,values)=>'<div class="chips"><small>'+l+'</small>'+values.map((v,i)=>btn('untag:'+k+':'+i,v+' を外す')).join('')+btn('tag:'+k,k==='memory'?'覚えていることを足す':'持ち物を足す')+'</div>'
  return top+phrases(c)+(c.type==='場面'?'<div id="cast">'+castBar(c)+'</div><div id="beforeScene">'+beforeScene(c)+'</div>':'')+(c.type==='場面'?'<div id="lead">'+bodyLead(c)+'</div>':field('c:'+c.id+':text',c.text,'',1).replace('<textarea ','<textarea class="firstLine" '))+'<div class="manuscript"><div id="ink"></div>'+field('c:'+c.id+':body',c.body,'',12)+'</div><div id="tools" hidden>'+'<span id="learnTools">'+(c.type==='場面'?learnTools(c):'')+'</span>'+btn('tell','これで伝える')+btn('link','設定に結ぶ')+btn('lookup','資料を探す')+btn('phrase','AIに頼む')+'</div>'+
  c.links.filter(l=>l.review).map(l=>'<p class="bad">要確認 ・ '+esc(l.quote)+'</p>').join('')+
- (c.type==='場面'?'<div id="told">'+told(c)+'</div><details><summary>…</summary><div class="chips"><small>先に知ってほしいこと</small>'+c.needs.map((n,i)=>btn('condition:'+i,(hiddenFact(n)?'伝えないと決めた ・ ':'')+n.text)).join('')+btn('addNeed','＋')+'</div>'+
- '<details><summary>一文・引き継ぎ</summary>'+f('text','カードの一文',2)+tags('memory','人物の記憶',words(c.memory))+tags('items','持ち物',words(c.items))+(c.review?btn('review','見直した'):'')+'</details></details>':(c.type==='情報'?f('belief','それまでは、こう思わせておく',2)+btn('chooseScene:'+c.id,'思わせる場面')+btn('revealScene:'+c.id,'明かす場面'):'')+(['情報','設定'].includes(c.type)?btn('showUses:'+c.id,'使っている場面を見る'):'')+(c.type==='情報'?btn('hideFact',c.hide?'伝え方を戻す':'伝えないと決める'):''))
+ (c.type==='場面'?'<div id="told">'+told(c)+'</div><details><summary>先に知ってほしいこと、引き継ぎ</summary><div class="chips"><small>先に知ってほしいこと</small>'+c.needs.map((n,i)=>btn('condition:'+i,(hiddenFact(n)?'伝えないと決めた ・ ':'')+n.text)).join('')+btn('addNeed','＋')+'</div>'+
+ f('text','カードの一文',2)+tags('memory','人物の記憶',words(c.memory))+tags('items','持ち物',words(c.items))+(c.review?btn('review','見直した'):'')+'</details>':(c.type==='情報'?f('belief','それまでは、こう思わせておく',2)+btn('chooseScene:'+c.id,'思わせる場面')+btn('revealScene:'+c.id,'明かす場面'):'')+(['情報','設定'].includes(c.type)?btn('showUses:'+c.id,'使っている場面を見る'):'')+(c.type==='情報'?btn('hideFact',c.hide?'伝え方を戻す':'伝えないと決める'):''))
 }
 function told(c){
  return d.edges.filter(e=>['思わせる','伝え方'].includes(e.kind)&&e.b===c.id).map(e=>'<small>'+esc((e.quote?'「'+e.quote+'」':e.label)+' → '+(e.kind==='思わせる'?'思わせる ・ '+get(e.a).belief:message(get(e.a))))+btn('untell:'+e.id,'外す')+'</small>').join('')
@@ -2197,7 +2225,7 @@ function supports(root,{cards,edges}){
    for(let e of edges){
     if(e.b!==c.id||e.kind==='伝え方'&&e.a===parent)continue
     let a=get(e.a)
-    if(a&&(so(e)||e.kind==='伝え方'&&a.type==='情報'))inputs.push([a,e.why||e.label||(so(e)?'だから':'伝え方')])
+    if(a&&(so(e)||e.kind==='伝え方'&&a.type==='情報'))inputs.push([a,e.why||(e.label==='だから'?'':e.label)||(so(e)?'':'伝え方')])
    }
    for(let n of c.needs)if(get(n.fact))inputs.push([get(n.fact),n.why||n.label||n.reason||'先に知ってほしい'])
    if(c.type==='情報'){
@@ -2216,8 +2244,8 @@ function tree(){
  if(!root)return picker
  function branch({card:c,gap,branches}){
   let hole=gap?'<button class="support hole" data-act="gap:'+c.id+'" data-testid="gap:'+c.id+'" title="場面を書く"></button>':''
-  let paths=branches.map(({node,label})=>'<div class="pathRow">'+branch(node)+'<small><span>'+esc(label)+'</span></small></div>').join('')
-  return '<div class="pathRow"><div>'+hole+paths+'</div><b class="support '+(c.type==='情報'?'fact':'')+'">'+esc(name(c))+'</b></div>'
+  let paths=branches.map(({node,label})=>'<div class="pathRow">'+branch(node)+'<small>'+(label?'<span>'+esc(label)+'</span>':'')+'</small></div>').join('')
+  return '<div class="pathRow"><div>'+hole+paths+'</div><b class="support '+(c.type==='情報'?'fact':'')+'" style="border-left-color:'+ink(c.type)+(c.type==='設定'?';background:#eef0fa':c.type==='人物'?';background:#f4eef7':'')+'">'+esc(name(c))+'</b></div>'
  }
  return picker+'<div class="scroll"><div class="paths">'+branch(supports(root,d))+'</div></div>'
 }
@@ -2299,7 +2327,7 @@ function order(){
   }).join('')+'</tr>'
  }
  return '<div class="row">'+btn('routes',r.name+' ▾')+viewers().map((p,i)=>btn('viewer:'+i,p||'受け手',who.includes(p))).join('')+'</div><div class="scroll"><table class="schedule" data-lane="'+r.id+'"><thead><tr><th colspan="'+(who.length>1?2:1)+'">伝えたいこと</th>'+[...plan.steps,...extra].map(heading).join('')+'</tr></thead>'+
- facts().map(a=>'<tbody>'+who.map((p,i)=>row(a,p,i)).join('')+'</tbody>').join('')+'</table></div>'
+ facts().map(a=>'<tbody>'+who.map((p,i)=>row(a,p,i)).join('')+'</tbody>').join('')+'<tfoot><tr><th colspan="'+(who.length>1?2:1)+'">'+field('newFact','','＋ 伝えたいこと')+'</th></tr></tfoot></table></div>'
 }
 function markMenu(a,p,i,action){
  let person=viewers()[p],at=active().steps[i],{mark,prior}=marks(timeline(),a,person)[i]
@@ -2579,7 +2607,7 @@ function ask(extra='',kind){
  box.innerHTML='<div class="row"><strong>AIに頼む</strong>'+btn('close','閉じる')+'</div><div class="choices">'+choices.map(i=>btn('choice:'+i,asks[i],i===kind)).join('')+'</div><input type="hidden" data-field="request" value="'+esc(asks[kind])+'">'+
  field('extra',extra&&!originNeed&&kind!==5?extra:draft.extra||'','自由に書く',3)+'<div class="row"><b>送る物</b></div>'+
  context.map((a,i)=>check('send:'+i,name(a),!draft.omit?.includes(a.id)&&!veiled(get(a.id)))).join('')+
- '<details><summary>…</summary><pre id="prompt"></pre></details><div id="askActions"></div><div id="askError" class="bad"></div>'
+ '<details><summary>頼む文</summary><pre id="prompt"></pre></details><div id="askActions"></div><div id="askError" class="bad"></div>'
  askActions();countContext();fit(true)
  box.querySelector('[data-field=extra]').focus()
 }
@@ -3204,7 +3232,7 @@ function compare(){
  modal('元の作品 と 試し書き','<div class="grid"><b>元の作品</b><b>試し書き</b>'+(left===right?'':'<pre>'+esc(left)+'</pre><pre>'+esc(right)+'</pre>')+[...ids].map(id=>{let a=details(s.base,id),b=details(s.other,id);return a===b?'':'<pre>'+esc(a)+'</pre><pre>'+esc(b)+'</pre>'}).join('')+'</div>'+btn('alt',s.alt?'元の作品に戻る':'試し書きへ'))
 }
 function otherOptions(){
- return preferences()+btn('history','頼んだことの記録')+'<div class="row">作品の書き出しと読み込み '+btn('export','書き出す')+btn('import','読み込む')+'</div>'
+ return preferences()+btn('history','頼んだことの記録')+'<div class="row">作品 '+btn('export','書き出す')+btn('import','読み込む')+'</div>'
 }
 function run(action){
  let [command,arg]=action.split(':')
@@ -3239,7 +3267,7 @@ function run(action){
  if(k!=='import')$('#dlg').close()
  if(!['body','need','link','phrase','lookup'].includes(k))leaveCard(id)
  switch(k){
- case 'notes':ruleId=null;viewer=null;u.notes=!u.notes;if(u.notes){u.view=0;u.left=false};u.full=false;u.right=false;render();if(u.notes)focusNote(d.notes.length-1);return
+ case 'notes':ruleId=null;viewer=null;u.notes=!u.notes;if(u.notes){u.view=0;u.left=false};u.full=false;u.right=false;render();if(u.notes)focusNote(d.notes.length-1);else fit(false);return
  case 'spark':u.spark=i;render();return focusNote(0)
  case 'types':return openMenu(noteKinds.map((v,n)=>btn('classify:'+id+':'+n,v)).join(''),$('[data-act="types:'+id+'"]').getBoundingClientRect())
  case 'routes':return modal('見せる順',d.routes.map(t=>btn('route:'+t.id,t.name,t===r)).join('')+btn('routeNew','新しい順')+btn('loop:'+r.id,'二周目'))
@@ -3337,7 +3365,7 @@ function run(action){
   return
  case 'view':u.needSel=[];u.view=i;u.full=!!i;u.notes=false;if(i===2&&c?.type==='場面')u.target=c.id;break
  case 'expand':u.full=!u.full;break
- case 'docs':u.left=!u.left;if(u.left)u.notes=false;render();fitIdeas();if(u.left&&shelfEmpty())$('[data-field=strTitle]')?.focus();return
+ case 'docs':u.left=!u.left;if(u.left){u.notes=false;if(innerWidth<1600)u.right=false}render();fitIdeas();if(u.left&&shelfEmpty())$('[data-field=strTitle]')?.focus();return
  case 'doc':u.doc=id;u.left=true;u.fix=false;u.quote='';quote=null;break
  case 'source':if(a&&!a.ref)return run('go:'+id);u.doc=a?.ref||id;u.quote=a?.id;u.left=true;u.fix=false;render();$('mark.current')?.scrollIntoView({block:'center'});return
  case 'fix':u.fix=!u.fix;break
@@ -3782,6 +3810,11 @@ document.addEventListener('keydown',e=>{
  if((f==='strTitle'||f==='strScope')&&k==='enter')return run('strFind')
  if(f==='subject'&&k==='enter')return run(online?'researchGo':'copySearch')
 
+ if(f==='newFact'&&k==='enter'&&!e.isComposing&&val('newFact').trim()){
+  e.preventDefault();before('','伝えたいことを足す')
+  let list=d.cards.filter(c=>c.type!=='枠'),a=card(list.length?Math.min(...list.map(c=>c.x)):0,list.length?Math.max(...list.map(c=>c.y+h(c)))+40:0,'',val('newFact').trim(),'情報')
+  d.cards.push(a);render();save();$('[data-field=newFact]').focus();return
+ }
  if(f==='chip'&&k==='enter')return $('#dlg [data-act^="chip:"]').click()
  if($('#dlg').open){if(k==='enter'&&['commands','search'].includes(f))$('#results button')?.click();return}
  if(e.target.closest('textarea,input,select')){

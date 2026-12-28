@@ -67,7 +67,7 @@ section{display:flex;flex-direction:column;gap:9px;padding:10px 13px;overflow:hi
 .schedule thead button[draggable]{cursor:grab;white-space:normal;text-align:left;overflow-wrap:anywhere;width:100%;padding-right:20px}.schedule th:not(:hover,:focus-within) [data-act^="cutStep"]{opacity:0}.schedule [data-act^="cutStep"]{position:absolute;right:0;top:0;padding:4px}
 .schedule tbody tr:first-child>*{border-top:2px solid #9fbbb2}.schedule b,.schedule small,td small,.preview small,.idea small,.proposal small{display:block}
 .schedule td{padding:2px 0}.schedule td button{display:block;border:0;border-radius:0;width:100%;min-height:2.3em;background:transparent;color:#155c54}.schedule td button.truth{background:#bde5d9}.schedule td button.guess,.schedule i{background:repeating-linear-gradient(135deg,#fff1d6 0 5px,#efcb94 5px 7px);color:#734115}
-.schedule i{display:inline-block;border:2px solid;border-radius:50%;width:1em;height:1em;vertical-align:middle}.schedule strong{color:#c53028;font-size:var(--heading)}.schedule .dim{opacity:.42}.schedule button{scroll-margin:10em 0 0 15em}.schedule button:hover,.schedule button:focus-visible{outline:2px solid #24796d;outline-offset:-2px}.schedule.over{outline:2px dashed #24796d}.schedule td span{background:#fff4df;padding:1px 6px;border-radius:4px;margin-left:4px}.before input{width:3em;height:30px;border:1px dashed #a9bfb9;background:none;text-align:center}.before input:focus{width:182px;text-align:left}input[list]::-webkit-calendar-picker-indicator{display:none!important}.support{position:relative}.before.more{position:absolute;z-index:2;left:-4px;top:100%;opacity:0}.before.more input{background:white}.before.more:focus-within,.support:hover>.before.more{opacity:1}.schedule .addScene{min-width:12em;font-weight:400}.schedule .addScene input,.firstPeak input{width:100%}.schedule .addScene input{border:0;background:none}.firstPeak{display:grid;gap:12px;max-width:36em}.schedule tfoot input{width:100%;border:0;background:none}.schedule .lap{background:#edf2ee}
+.schedule i{display:inline-block;border:2px solid;border-radius:50%;width:1em;height:1em;vertical-align:middle}.schedule strong{color:#c53028;font-size:var(--heading)}.schedule .dim{opacity:.42}.schedule button{scroll-margin:10em 0 0 15em}.schedule button:hover,.schedule button:focus-visible{outline:2px solid #24796d;outline-offset:-2px}.schedule.over{outline:2px dashed #24796d}.schedule td span{background:#fff4df;padding:1px 6px;border-radius:4px;margin-left:4px}.before input{width:3em;height:30px;border:1px dashed #a9bfb9;background:none;text-align:center}.before input:focus{width:182px;text-align:left}input[list]::-webkit-calendar-picker-indicator{display:none!important}.support{position:relative}.before.more{position:absolute;z-index:2;left:-4px;top:100%;opacity:0}.before.more input{background:white}.before.more:focus-within,.support:hover>.before.more{opacity:1}.schedule .addScene{min-width:12em;font-weight:400}.schedule .addScene input,.firstPeak input{width:100%}.schedule .addScene input{border:0;background:none}.firstPeak{display:grid;gap:12px;max-width:36em}[data-field=newPerson]{width:9em!important}.schedule tfoot input{width:100%;border:0;background:none}.schedule .lap{background:#edf2ee}
 #list th{position:sticky;top:0;background:#e8f0eb}#list th:last-child{width:9em}
 #list{table-layout:fixed}#list th{white-space:normal;z-index:1}#list td{vertical-align:top}#list textarea{border:0;background:transparent;resize:none;font-size:var(--ui);field-sizing:content;overflow:hidden;min-height:34px;overflow-wrap:anywhere;line-height:1.5}#list tr:hover{background:#f1f6f2}
 #right{padding:13px 17px}.title input{flex:1;font-size:var(--heading);font-weight:bold;border:none}.manuscript{position:relative;margin:12px 0;border-block:1px solid #e1e9e4}.manuscript textarea,#ink{display:block;width:100%;height:48vh;white-space:pre-wrap;overflow-wrap:break-word;overflow-y:auto;scrollbar-gutter:stable;padding:9px 4px;font:var(--body)/1.7 "Yu Gothic UI",sans-serif;letter-spacing:0;border:none;resize:none}
@@ -263,6 +263,7 @@ main:has(#structure) #board .float{max-width:98%;width:max-content}
 .workSheet button.cite:is(:hover,:focus){background:#dae8e1}
 #citationTip{position:fixed;z-index:9999;max-width:min(26em,100vw - 12px);max-height:min(12em,100vh - 12px);overflow:auto;overflow-wrap:anywhere;background:#fffef8;color:#203c35;border:1px solid #83a99e;border-radius:6px;padding:6px 9px;font-size:var(--hint);line-height:1.6;box-shadow:0 2px 8px #18302926}
 #list tr:not(:hover) td :not(:focus)::placeholder{color:transparent}
+header button:hover:not(:disabled){background:#e3ece8!important;color:#174b43!important}
 .shelfAdd{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.shelfAdd button{text-align:left}#ask label{display:flex;align-items:flex-start;gap:8px;margin:6px 0;line-height:1.5}#ask label input{flex:none;margin:2px 0 0!important;min-height:0;height:16px;padding:0}#ask textarea+.row{margin-top:14px}textarea[data-field$=":body"]:focus-visible{outline:0;border-color:#217b70}
 .shelfFields{display:flex;gap:4px;align-items:center}
 .shelfFields input{flex:1;width:0}
@@ -2334,7 +2335,7 @@ function order(){
    return '<td class="'+dim(c)+'"><button class="'+band+'" data-act="'+act+'" data-testid="'+act+'" aria-label="'+esc([p||'受け手',message(a),name(c),mark,missing?'不足':''].join(' '))+'">'+symbol+esc(mark==='隠している'?mark:label)+(band==='guess'&&cells[i-1]?.band!=='guess'?'<span>'+esc((p?known(a,p,through(c.id))?.detail:a.belief)||'')+'</span>':'')+(missing?'<strong>○</strong>':'')+'</button></td>'
   }).join('')+'</tr>'
  }
- return '<div class="row">'+btn('routes',r.name+' ▾')+viewers().map((p,i)=>btn('viewer:'+i,p||'受け手',who.includes(p))).join('')+'</div><div class="scroll"><table class="schedule" data-lane="'+r.id+'"><thead><tr><th colspan="'+(who.length>1?2:1)+'">伝えたいこと</th>'+[...plan.steps,...extra].map(heading).join('')+'<th class="addScene">'+pick('newScene','＋ 場面','undecided')+'</th></tr></thead>'+
+ return '<div class="row">'+btn('routes',r.name+' ▾')+viewers().map((p,i)=>btn('viewer:'+i,p||'受け手',who.includes(p))).join('')+field('newPerson','','＋ 人物')+'</div><div class="scroll"><table class="schedule" data-lane="'+r.id+'"><thead><tr><th colspan="'+(who.length>1?2:1)+'">伝えたいこと</th>'+[...plan.steps,...extra].map(heading).join('')+'<th class="addScene">'+pick('newScene','＋ 場面','undecided')+'</th></tr></thead>'+
  facts().map(a=>'<tbody>'+who.map((p,i)=>row(a,p,i)).join('')+'</tbody>').join('')+'<tfoot><tr><th colspan="'+(who.length>1?2:1)+'">'+pick('newFact','＋ 伝えたいこと','undecided')+'</th></tr></tfoot></table></div>'+choices('undecided',undecided())
 }
 function markMenu(a,p,i,action){
@@ -2342,8 +2343,8 @@ function markMenu(a,p,i,action){
  let detail=person?known(a,person,through(at))?.detail:a.belief
  changing={a,person,at,mark,anchor:$('[data-act="'+action+'"]').getBoundingClientRect(),action}
  let labels=['知る','思い違いする','解ける','隠している']
- stateDialog(person||'受け手',labels.map((v,j)=>j===3&&!person||j===2&&prior!==states[2]||!j&&prior===states[2]?'':btn('setMark:'+j,v,mark===v)).join('')+
- field('thought',mark==='思い違いする'||prior===states[2]||!person?detail:'','何と思っているか')+btn('thought','思い違いを残す'))
+ stateDialog(person||'受け手',labels.map((v,j)=>j===1||j===3&&!person||j===2&&prior!==states[2]||!j&&prior===states[2]?'':btn('setMark:'+j,v,mark===v)).join('')+
+ field('thought',mark==='思い違いする'||prior===states[2]||!person?detail:'','何と思っているか')+btn('thought','思い違いする',mark==='思い違いする')+(mark==='思い違いする'?btn('setMark:1','外す'):''))
 }
 function changeMark(index){
  let {a,person,at,mark,action}=changing,detail=val('thought').trim()
@@ -2372,7 +2373,7 @@ function changeMark(index){
 }
 let routeDrag
 // 図と表の端に書いて足す欄。書いたまま離れても、書いた物は残す
-const adding=f=>['newScene','newPeak','newFact'].includes(f)||!!f?.startsWith('before:')
+const adding=f=>['newScene','newPeak','newFact','newPerson'].includes(f)||!!f?.startsWith('before:')
 function addWritten(f,text){
  before('','カードを足す')
  let all=d.cards.filter(c=>c.type!=='枠'),left=()=>all.length?Math.min(...all.map(c=>c.x)):0,below=gap=>all.length?Math.max(...all.map(c=>c.y+h(c)))+gap:0
@@ -2380,6 +2381,11 @@ function addWritten(f,text){
   let c=get(f.slice(7)),a=written(text,all.filter(a=>a!==c))
   if(!a){let p=vacant({x:c.x-W-110,y:c.y});d.cards.push(a=card(p.x,p.y,'',text,'未定'))}
   connect(a.id,c.id);return f
+ }
+ if(f==='newPerson'){
+  if(!people().includes(text))d.cards.push(card(left(),below(40),'',text,'人物'))
+  if(!viewers().filter(p=>p).length)return f
+  let shown=u.viewers?.filter(p=>viewers().includes(p));u.viewers=[...(shown?.length?shown:['']),text];return f
  }
  let a=written(text,undecided())
  if(f==='newFact'){
@@ -3316,9 +3322,9 @@ function run(action){
  case 'mark':return markMenu(a,+j,+action.split(':')[3],action)
  case 'setMark':return changeMark(i)
  case 'thought':return changeMark(-1)
- case 'gap':return modal('場面',field('newScene','','場面',3)+btn('provide:'+id,'追加'))
+ case 'gap':return modal('場面',field('provideScene','','場面',3)+btn('provide:'+id,'追加'))
  case 'provide':{
-  let text=val('newScene').trim();if(!text)return
+  let text=val('provideScene').trim();if(!text)return
   before('','場面を追加')
   let p=vacant({x:a.x-460,y:a.y}),scene=card(p.x,p.y,'',text)
   d.cards.push(scene);tell(a,scene,'本文');break}
@@ -3809,7 +3815,7 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();let [,id,i]=f.split(':')
   return $('[data-field="attempt:'+id+':'+(+i+1)+'"]')?.focus()
  }
- if(k==='enter'&&['actor','detail','learnText'].includes(f)){
+ if(k==='enter'&&['actor','detail','learnText','thought'].includes(f)){
   e.preventDefault();return run(f==='detail'?$('#dlg [data-act^="detail:"]').dataset.act:f==='learnText'?'learnFact':f)
  }
  if(ctrl&&(k==='z'||k==='y')&&(f?.startsWith('jot:')||edit&&e.target.closest('.card'))){

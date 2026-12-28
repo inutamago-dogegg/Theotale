@@ -9,7 +9,8 @@
 3. [Theotale-Interaction-Trial.md](docs/Theotale-Interaction-Trial.md)　D37〜D46を触って決めるための操作モックの仕様(提案)
 4. [Theotale-Screen.md](docs/Theotale-Screen.md)　画面の仕様(提案)。試作の画面はこれに合わせる
 5. [Theotale-Structure-Clips.md](docs/Theotale-Structure-Clips.md)　実在の作品を構造ごとクリップして使う(D63。手段の一つ)
-6. [walkthrough-1.md](docs/trials/walkthrough-1.md)　一本通して作り、考えが止まった所と直す順番
+6. [Theotale-Product.md](docs/Theotale-Product.md)　製品版の範囲、保存の形、作る順、渡す条件(提案)
+7. [walkthrough-1.md](docs/trials/walkthrough-1.md)　一本通して作り、考えが止まった所と直す順番
 
 ## 進め方
 

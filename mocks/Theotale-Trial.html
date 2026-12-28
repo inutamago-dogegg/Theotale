@@ -23,7 +23,7 @@ section{flex:1;min-width:0}section.split{max-width:49%}
 .grip{width:6px;cursor:ew-resize;background:#dbe5e1}
 .big{position:fixed;inset:9% 15%;width:auto;z-index:6;box-shadow:0 0 0 100vw #14282566;border-radius:12px}
 dialog{border:0;border-radius:12px;width:min(670px,90vw);max-height:85vh;box-shadow:0 14px 64px #14344435}
-dialog::backdrop{background:#14282555}
+dialog::backdrop{background:#14282555}#dlg.localState::backdrop{background:none}
 #board{position:relative;overflow:hidden;flex:1;min-width:0;background-color:#edf2ed;background-image:radial-gradient(#b5c9c0 1px,transparent 1px);touch-action:none;user-select:none}
 #world{position:absolute;transform-origin:0 0;will-change:transform}#board.dense .card{box-shadow:none}#board.dense.tiny .card{border-radius:2px}
 .card,.idea{position:absolute;background:#fffefa;border:1px solid #bfcfc8;border-top:5px solid #37877c;border-radius:12px;padding:9px 12px;box-shadow:0 4px 12px #18393412;cursor:grab}
@@ -60,14 +60,14 @@ footer{background:#f5f5ef;color:#536763}footer select{background:transparent;bor
 .card [data-size]{position:absolute;z-index:2;pointer-events:auto}.card [data-size=e]{right:-5px;top:0;bottom:0;width:10px;cursor:ew-resize}.card [data-size=s]{left:0;right:0;bottom:-5px;height:10px;cursor:ns-resize}.card [data-size=se]{right:-3px;bottom:-3px;width:26px;height:26px;cursor:nwse-resize;opacity:0;border:solid #17675e;border-width:0 4px 4px 0;border-radius:0 0 10px}.card:hover [data-size=se],.selected [data-size=se]{opacity:1}.pin{z-index:3}
 .card{padding:9px 12px 12px;border-top-width:4px}.card b{line-height:1.4}.card small{display:block}.card:has(small){border-color:#ceb48d;font-size:var(--card)}.card img{width:100%;height:110px;object-fit:cover}.tags{flex-wrap:wrap;overflow:visible}.card .tag{margin-top:4px;font-size:var(--card);white-space:normal;text-align:left}.tiny .card:not(.frame){height:auto!important}.step{position:absolute;right:-12px;top:-16px;background:#115e54;color:white;font-size:var(--heading);min-width:40px;border-radius:22px;text-align:center}.missing span{display:block;color:#904222;background:#faeedf;padding:3px;margin:4px 0;border-left:4px solid #bd6844;font-size:var(--card)}.reading{color:#196958}.fiction{color:#a34f2c}.edge.hot path:nth-child(2){stroke:#137164;stroke-width:6}#caption{position:absolute;background:#fff2d2;padding:5px 7px;pointer-events:none;border-radius:6px}
 section{display:flex;flex-direction:column;gap:9px;padding:10px 13px;overflow:hidden}.toolbar{position:static;flex-shrink:0;border-bottom:1px solid #dae4dd}.toolbar b{font-size:var(--card);margin-right:auto}.scroll{min-height:0;flex:1;overflow:auto}.split{flex-basis:49%}
-.paths{width:max-content;min-width:100%;padding:12px}.pathRow{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:6px 0}.pathRow small{width:9em;text-align:center;overflow-wrap:anywhere;border-bottom:1px solid #84a89c}
+.paths{width:max-content;min-width:100%;padding:12px}.pathRow{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:6px 0}.pathRow{position:relative}.pathRow small{position:relative;align-self:stretch;display:grid;place-items:center;width:10em;margin-left:-6px;text-align:center;overflow-wrap:anywhere}.pathRow small::before{content:'';position:absolute;inset:50% 0 auto;border-top:1.5px solid #84a89c}.pathRow small span{position:relative;background:white;padding:2px 5px;max-width:8.4em}.pathRow>div:not(:empty)+.support{position:relative}.pathRow>div:not(:empty)+.support::before{content:'';position:absolute;right:100%;top:50%;width:10px;border-top:1.5px solid #84a89c}.pathRow>div>.pathRow::after{content:'';position:absolute;right:0;top:-6px;bottom:-6px;border-right:1.5px solid #84a89c}.pathRow>div>.pathRow:first-child::after{top:50%}.pathRow>div>.pathRow:last-child::after{bottom:50%}
 .support{width:14em;padding:10px;background:#e1f1ea;border-left:4px solid #408579;border-radius:6px;overflow-wrap:anywhere}.support.fact{background:#fff1d7;border-color:#cc9641}.support.hole{border:2px dashed #b98544;min-height:4em;background:white}
 .schedule{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}.schedule th,.schedule td{width:11em;max-width:14em;vertical-align:middle;border-right:1px solid #dfeae4}
-.schedule tr>:first-child{position:sticky;left:0;background:#f6faf7;z-index:1;width:14em}.schedule thead th{position:sticky;top:0;z-index:2;background:#edf4ef;vertical-align:top}.schedule thead th:first-child{z-index:3}
-.schedule thead button[draggable]{cursor:grab;white-space:normal;text-align:left;overflow-wrap:anywhere;width:100%;padding-right:20px}.schedule [data-act^="cutStep"]{position:absolute;right:0;top:0;padding:4px}
+.schedule tr>:first-child{position:sticky;left:0;background:#f6faf7;z-index:1;width:14em}.schedule thead th{position:sticky;top:0;z-index:2;background:#edf4ef;vertical-align:top}.schedule thead th:first-child{z-index:3}.schedule tbody .who{position:sticky;left:14em;background:#f6faf7;z-index:1;width:5.5em;min-width:5.5em;font-weight:400}
+.schedule thead button[draggable]{cursor:grab;white-space:normal;text-align:left;overflow-wrap:anywhere;width:100%;padding-right:20px}.schedule th:not(:hover,:focus-within) [data-act^="cutStep"]{opacity:0}.schedule [data-act^="cutStep"]{position:absolute;right:0;top:0;padding:4px}
 .schedule tbody tr:first-child>*{border-top:2px solid #9fbbb2}.schedule b,.schedule small,td small,.preview small,.idea small,.proposal small{display:block}
 .schedule td{padding:2px 0}.schedule td button{display:block;border:0;border-radius:0;width:100%;min-height:2.3em;background:transparent;color:#155c54}.schedule td button.truth{background:#bde5d9}.schedule td button.guess,.schedule i{background:repeating-linear-gradient(135deg,#fff1d6 0 5px,#efcb94 5px 7px);color:#734115}
-.schedule i{display:inline-block;border:2px solid;border-radius:50%;width:1em;height:1em;vertical-align:middle}.schedule strong{color:#c53028;font-size:var(--heading)}.schedule .dim{opacity:.42}.schedule button{scroll-margin:10em 0 0 15em}.schedule button:hover,.schedule button:focus-visible{outline:2px solid #24796d;outline-offset:-2px}.schedule.over{outline:2px dashed #24796d}.schedule .lap{background:#edf2ee}
+.schedule i{display:inline-block;border:2px solid;border-radius:50%;width:1em;height:1em;vertical-align:middle}.schedule strong{color:#c53028;font-size:var(--heading)}.schedule .dim{opacity:.42}.schedule button{scroll-margin:10em 0 0 15em}.schedule button:hover,.schedule button:focus-visible{outline:2px solid #24796d;outline-offset:-2px}.schedule.over{outline:2px dashed #24796d}.schedule td span{background:#fff4df;padding:1px 6px;border-radius:4px;margin-left:4px}.schedule .lap{background:#edf2ee}
 #list th{position:sticky;top:0;background:#e8f0eb}#list th:last-child{width:9em}
 #list{table-layout:fixed}#list th{white-space:normal;z-index:1}#list td{vertical-align:top}#list textarea{border:0;background:transparent;resize:none;font-size:var(--ui);field-sizing:content;overflow:hidden;min-height:34px;overflow-wrap:anywhere;line-height:1.5}#list tr:hover{background:#f1f6f2}
 #right{padding:13px 17px}.title input{flex:1;font-size:var(--heading);font-weight:bold;border:none}.manuscript{position:relative;margin:12px 0;border-block:1px solid #e1e9e4}.manuscript textarea,#ink{display:block;width:100%;height:48vh;white-space:pre-wrap;overflow-wrap:break-word;overflow-y:auto;scrollbar-gutter:stable;padding:9px 4px;font:var(--body)/1.7 "Yu Gothic UI",sans-serif;letter-spacing:0;border:none;resize:none}
@@ -2121,7 +2121,7 @@ function tree(){
  if(!root)return picker
  function branch({card:c,gap,branches}){
   let hole=gap?'<button class="support hole" data-act="gap:'+c.id+'" data-testid="gap:'+c.id+'" title="場面を書く"></button>':''
-  let paths=branches.map(({node,label})=>'<div class="pathRow">'+branch(node)+'<small>'+esc(label)+' →</small></div>').join('')
+  let paths=branches.map(({node,label})=>'<div class="pathRow">'+branch(node)+'<small><span>'+esc(label)+'</span></small></div>').join('')
   return '<div class="pathRow"><div>'+hole+paths+'</div><b class="support '+(c.type==='情報'?'fact':'')+'">'+esc(name(c))+'</b></div>'
  }
  return picker+'<div class="scroll"><div class="paths">'+branch(supports(root,d))+'</div></div>'
@@ -2196,14 +2196,14 @@ function order(){
  }
  function row(a,p,index){
   let cells=marks(plan,a,p),person=names.indexOf(p)
-  return '<tr><th>'+(index?'':'<b>'+esc(message(a))+'</b>')+(who.length>1?esc(p||'受け手'):'')+'</th>'+cells.map(({mark,label,band,missing},i)=>{
+  return '<tr>'+(index?'':'<th rowspan="'+who.length+'">'+esc(message(a))+'</th>')+(who.length>1?'<th class="who">'+esc(p||'受け手')+'</th>':'')+cells.map(({mark,label,band,missing},i)=>{
    let c=plan.steps[i];if(c==='loop')return '<td class="lap"></td>'
    let act='mark:'+a.id+':'+person+':'+i
    let symbol=mark==='思い違いする'?'<i></i>':mark==='解ける'?'◎':mark?'●':''
-   return '<td class="'+dim(c)+'"><button class="'+band+'" data-act="'+act+'" data-testid="'+act+'" aria-label="'+esc([p||'受け手',message(a),name(c),mark,missing?'不足':''].join(' '))+'">'+symbol+esc(mark==='隠している'?mark:label)+(missing?'<strong>○</strong>':'')+'</button></td>'
+   return '<td class="'+dim(c)+'"><button class="'+band+'" data-act="'+act+'" data-testid="'+act+'" aria-label="'+esc([p||'受け手',message(a),name(c),mark,missing?'不足':''].join(' '))+'">'+symbol+esc(mark==='隠している'?mark:label)+(band==='guess'&&cells[i-1]?.band!=='guess'?'<span>'+esc((p?known(a,p,through(c.id))?.detail:a.belief)||'')+'</span>':'')+(missing?'<strong>○</strong>':'')+'</button></td>'
   }).join('')+'</tr>'
  }
- return '<div class="row">'+btn('routes',r.name+' ▾')+viewers().map((p,i)=>btn('viewer:'+i,p||'受け手',who.includes(p))).join('')+'</div><div class="scroll"><table class="schedule" data-lane="'+r.id+'"><thead><tr><th>伝えたいこと</th>'+[...plan.steps,...extra].map(heading).join('')+'</tr></thead>'+
+ return '<div class="row">'+btn('routes',r.name+' ▾')+viewers().map((p,i)=>btn('viewer:'+i,p||'受け手',who.includes(p))).join('')+'</div><div class="scroll"><table class="schedule" data-lane="'+r.id+'"><thead><tr><th colspan="'+(who.length>1?2:1)+'">伝えたいこと</th>'+[...plan.steps,...extra].map(heading).join('')+'</tr></thead>'+
  facts().map(a=>'<tbody>'+who.map((p,i)=>row(a,p,i)).join('')+'</tbody>').join('')+'</table></div>'
 }
 function markMenu(a,p,i,action){
@@ -2211,7 +2211,7 @@ function markMenu(a,p,i,action){
  let detail=person?known(a,person,through(at))?.detail:a.belief
  changing={a,person,at,mark,anchor:$('[data-act="'+action+'"]').getBoundingClientRect(),action}
  let labels=['知る','思い違いする','解ける','隠している']
- stateDialog(person||'受け手',labels.map((v,j)=>j===3&&!person?'':btn('setMark:'+j,v,mark===v).replace('<button ',(j===2&&prior!==states[2]||!j&&prior===states[2])?'<button disabled ':'<button ')).join('')+
+ stateDialog(person||'受け手',labels.map((v,j)=>j===3&&!person||j===2&&prior!==states[2]||!j&&prior===states[2]?'':btn('setMark:'+j,v,mark===v)).join('')+
  field('thought',mark==='思い違いする'||prior===states[2]||!person?detail:'','何と思っているか')+btn('thought','思い違いを残す'))
 }
 function changeMark(index){
@@ -3645,7 +3645,7 @@ document.addEventListener('keydown',e=>{
  if(e.target.closest('.schedule td')&&k.startsWith('arrow')){
   e.preventDefault()
   let td=e.target.closest('td'),row=td.parentNode,rows=all('.schedule tbody tr')
-  if(k==='arrowup'||k==='arrowdown')td=rows[rows.indexOf(row)+(k==='arrowup'?-1:1)]?.cells[td.cellIndex]
+  if(k==='arrowup'||k==='arrowdown'){let j=[...row.querySelectorAll('td')].indexOf(td);td=rows[rows.indexOf(row)+(k==='arrowup'?-1:1)]?.querySelectorAll('td')[j]}
   else do{td=k==='arrowleft'?td.previousElementSibling:td.nextElementSibling}while(td&&!td.querySelector('button'))
   td?.querySelector('button')?.focus();return
  }

@@ -21,7 +21,7 @@ Windowsで動きます。リポジトリをダウンロードして使います�
 
 「続けて書く」で一行ずつ書き、Tab で「だから」の先へ、Shift+Tab で一段戻ります。行はそのまま盤面のカードになります。盤面ではカードを選び、Tab で先、Enter で同じ親の隣に書き足せます。種類は後から選べます。
 
-「見せる順」では、場面を並べ替えながら、受け手と人物がいつ何を知り、何を思い違いしているかを一つの表で見られます。「見どころから逆算」は見どころを支える場面をたどり、「一覧」は場面を表で直します。見本『見る係』で試せます。
+「見せる順」では、場面を並べ替えながら、受け手と人物がいつ何を知り、何を思い違いしているかを一つの表で見られます。表の右端に場面を、下端に伝えたいことを書いて足せます。「見どころから逆算」は見どころを支える場面をたどり、カードの左の「＋」に、そうなる理由や前の出来事を書いて足せます。「一覧」は場面を表で直します。見本『見る係』で試せます。
 
 「本文」で文章を書きます。設定・人物・伝えたいことはカードの文が一行目です。抜け道は設定カードの「…」、試し書きと比較は作品名を押して今の作品の「…」から開きます。
 
@@ -51,11 +51,11 @@ AIがなくても、書く、並べる、つなぐ、確かめる、はすべて
 
 ## 開発
 
-作るための準備は要りません。文書を変えたら、Node.jsで `node tools/check-docs.mjs` を動かし、リンク切れなどを確かめます。
+作るための準備は要りません。文書を変えたら、Node.jsで `node tools/check-docs.mjs` を動かし、リンク切れなどを確かめます。試作の画面を変えたら、`node tools/screen-words.cjs` で、理由のない文が画面に残っていないかを確かめます。こちらは Playwright が要ります。
 
 ## 文書
 
-- [要件](docs/Theotale-Requirements.md)、[設計の見直しと、試作で確かめること](docs/Theotale-Design-Review.md)、[試作のモックの仕様](docs/Theotale-Interaction-Trial.md)、[変更の記録](CHANGELOG.md)
+- [要件](docs/Theotale-Requirements.md)、[設計の見直しと、試作で確かめること](docs/Theotale-Design-Review.md)、[試作のモックの仕様](docs/Theotale-Interaction-Trial.md)、[画面の仕様](docs/Theotale-Screen.md)、[製品版の要件](docs/Theotale-Product.md)、[変更の記録](CHANGELOG.md)
 
 不具合の報告と要望は [Issues](https://github.com/inutamago-dogegg/theotale/issues) へどうぞ。プルリクエストは受け付けていません。詳しくは [参加について](CONTRIBUTING.md) と [安全上の問題の知らせ方](SECURITY.md) にあります。
 

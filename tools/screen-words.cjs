@@ -35,7 +35,7 @@ const states=[
  ['設定',1,p=>act(p,'other')],
  ['検索',1,p=>act(p,'search')],
  ['案の違い',1,async p=>{await p.evaluate(()=>{const id=mock.state().cards.find(c=>c.peak).id;mock.run('planNew');mock.run('go:'+id)});await p.locator('.manuscript textarea').fill('千代に、見る係を永遠に渡すと決める。');await act(p,'plans');await act(p,'compare')}],
- ['作品がある時の最初',0,p=>p.evaluate(()=>{books.length=0;projectList()})],
+ ['作品がある時の最初',0,p=>p.evaluate(()=>{const seen=new Set();for(const [k,w] of works)seen.has(w.title)?works.delete(k):seen.add(w.title);books.length=0;projectList()})],
 ]
 function words([all,reply]){
  const saved=JSON.stringify(window.mock?.state()||''),mine=t=>saved.includes(JSON.stringify(t).slice(1,-1))||reply.includes(t.replace(/^✓ /,''))

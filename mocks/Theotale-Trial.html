@@ -2792,7 +2792,7 @@ function readStory(job){
  if(c)selectCard(c);u.view=0;ruleId=null;viewer=null;u.notes=u.full=u.right=u.left=false;edit='';render()
  $('#story')?.remove()
  const page=document.createElement('article');page.id='story';page.job=job
- $('#app').append(page)
+ $('#app').append(page);progressBar()
  if(t.ways){
   showWays(page)
   if(c){

@@ -378,8 +378,12 @@ const home=path.resolve(process.env.THEOTALE_DATA||path.join(process.env.LOCALAP
 // 前の版の作品を写して始める。写しの途中で止まっても、半端な保存先を使わない
 if(process.env.THEOTALE_COPY&&!fs.existsSync(home)&&fs.existsSync(process.env.THEOTALE_COPY)){
  const part=home+'.copying'
- fs.rmSync(part,{recursive:true,force:true})
- fs.cpSync(process.env.THEOTALE_COPY,part,{recursive:true})
+ // 前のTheotaleが保存している最中なら、少し待って写し直す
+ for(let left=5;;left--)try{
+  fs.rmSync(part,{recursive:true,force:true})
+  fs.cpSync(process.env.THEOTALE_COPY,part,{recursive:true})
+  break
+ }catch(e){if(!left)throw e;Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,400)}
  fs.renameSync(part,home)
 }
 const validId=id=>typeof id==='string'&&/^[a-zA-Z0-9-]{1,80}$/.test(id)

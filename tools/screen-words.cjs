@@ -57,7 +57,7 @@ function words([all,reply]){
   await new Promise(r=>setTimeout(r,1200))
   const found=new Map()
   for(const [name,sample,open] of states){
-   const page=await browser.newPage({viewport:{width:1366,height:800}});page.setDefaultTimeout(4000)
+   const page=await browser.newPage({viewport:{width:1366,height:800},deviceScaleFactor:shots?2:1});page.setDefaultTimeout(4000)
    page.on('pageerror',e=>{failed=1;console.log('画面の中のエラー',name,e.message)})
    try{
     await page.goto('http://127.0.0.1:'+port+'/');await page.waitForTimeout(500)

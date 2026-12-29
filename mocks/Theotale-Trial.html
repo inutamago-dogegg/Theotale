@@ -1531,10 +1531,30 @@ function sceneSteps(c){
 function readThrough(){
  let list=active().steps.map(get).filter(Boolean)
  modal(active().name,'<div class="reading">'+list.map((c,i)=>'<article data-act="readScene:'+c.id+'"><small>'+(i+1)+'　'+esc(c.title||(!c.body||c.body.startsWith(c.text)?'':briefName(c.text,30)))+'</small><p class="'+(c.body?'':'unwritten')+'">'+esc(c.body||c.text)+'</p></article>').join('')+'</div>')
- $('#dlg h2').insertAdjacentHTML('afterend',btn('copyThrough','全部コピー'))
+ $('#dlg h2').insertAdjacentHTML('afterend',btn('copyThrough','全部コピー')+btn('saveText','文章で保存')+btn('saveLines','台詞の表で保存'))
+}
+const throughText=()=>active().steps.map(get).filter(Boolean).map(c=>(c.title?c.title+'\n\n':'')+(c.body||c.text)).join('\n\n\n')
+// 一行を、話す人と文に分ける。「千代「行くよ」」「千代　行くよ」「「行くよ」」はどれも台詞
+function scriptLine(line){
+ let quoted=line.match(/^([^\s「」。、（）()〔〕]{0,12})[ 　]*「(.*)」$/)
+ if(quoted)return {who:quoted[1],kind:'台詞',text:quoted[2]}
+ let spaced=line.match(/^([^\s「」。、（）()〔〕]{1,12})[ 　](.+)$/)
+ return spaced?{who:spaced[1],kind:'台詞',text:spaced[2]}:{who:'',kind:'ト書き',text:line}
+}
+function scriptTable(){
+ let rows=[['番号','場面','話す人','種類','文']]
+ for(let [i,c] of active().steps.map(get).filter(Boolean).entries()){
+  let lines=(c.body||c.text).split('\n').map(t=>t.trim()).filter(Boolean)
+  for(let [j,line] of lines.entries()){let t=scriptLine(line);rows.push([(i+1)+'-'+(j+1),c.title||briefName(c.text,30),t.who,t.kind,t.text])}
+ }
+ return '\ufeff'+rows.map(row=>row.map(v=>'"'+v.replaceAll('"','""')+'"').join(',')).join('\r\n')
+}
+function saveFile(name,text,type){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}))
+ a.download=name.replace(/[\\/:*?"<>|]/g,'_');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 async function copyThrough(){
- let text=active().steps.map(get).filter(Boolean).map(c=>(c.title?c.title+'\n\n':'')+(c.body||c.text)).join('\n\n\n')
+ let text=throughText()
  try{await navigator.clipboard.writeText(text);$('[data-act=copyThrough]').textContent='コピー済み'}catch{modal('選んでコピー',field('copy',text,'本文',10));$('#dlg textarea').select()}
 }
 function writer(c){
@@ -3621,7 +3641,7 @@ function run(action){
  if(['send','answer','copyAI'].includes(k))return request(k)
 
  let closingDialog=$('#dlg').open
- if(k!=='import')$('#dlg').close()
+ if(!['import','copyThrough','saveText','saveLines'].includes(k))$('#dlg').close()
  if(!['body','need','link','phrase','lookup'].includes(k))leaveCard(id)
  switch(k){
  case 'notes':ruleId=null;viewer=null;u.notes=!u.notes;if(u.notes){u.view=0;u.left=false;rowsFromCards()};u.full=false;u.right=false;render();if(u.notes)focusNote(d.notes.length-1);else fit(false);return
@@ -3747,6 +3767,8 @@ function run(action){
   return
  }
  case 'listKind':u.listKind=listKinds[i][0];break
+ case 'saveText':return saveFile(workTitle(s.base)+'.txt',throughText(),'text/plain')
+ case 'saveLines':return saveFile(workTitle(s.base)+' 台詞.csv',scriptTable(),'text/csv')
  case 'copyThrough':return copyThrough()
  case 'readThrough':return readThrough()
  case 'readScene':$('#dlg').close();selectCard(a);u.right=true;render();resumeBody(true);return

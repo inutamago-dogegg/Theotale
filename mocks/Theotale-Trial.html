@@ -302,6 +302,7 @@ body>div#app>header{gap:3px;padding:4px 6px}
 #story.ways .wayList>section{display:flex;flex-direction:column;padding-bottom:0;overflow:visible;height:max-content;min-height:100%;background:none}#story .wayList>section>*{flex:none}#story.ways .wayNext{position:sticky;bottom:0;margin:auto -8px 0;padding:10px 8px 12px;background:#fffef9}
 #story.ways{bottom:auto;max-height:calc(100vh - 66px)}
 #story .wayLine button{display:flex;gap:7px;padding:8px 10px;background:#fff;border:1px solid #9fbdb2;box-shadow:0 1px 2px #14282514}#story .wayLine button::before{content:"＋";color:#17675e;font-weight:600}#story .wayLine button:hover{border-color:#17675e;background:#eef7f2}
+#story .decide p{margin:0 0 6px}.answerRow{display:flex;gap:6px;align-items:start}.answerRow textarea{flex:1;min-width:0;field-sizing:content;resize:none;font-size:var(--ui);line-height:1.5;padding:6px 8px;border:1px solid #9fbdb2;border-radius:7px;background:#fff}#story .answerRow button{margin:0;white-space:nowrap}
 #story .wayLine button.on{background:#e0efe8;border-color:#e0efe8;box-shadow:none;color:#1f4d45}#story .wayLine button.on::before{content:"✓"}
 .wayList .waiting h2{color:#5c6f69;font-weight:400;animation:waiting 1.6s ease-in-out infinite alternate}@keyframes waiting{to{opacity:.35}}@media(prefers-reduced-motion:reduce){.wayList .waiting h2{animation:none}}
 .wayUnsure small{white-space:nowrap}.wayUnsure{display:flex;align-items:center;gap:8px;margin:4px 0}
@@ -2690,9 +2691,22 @@ function wayRows(cards,before,own){
  const last=past.findLastIndex(r=>cards.some(c=>c.wayKey===r.key))
  return [...past.slice(Math.max(0,last)),...lines(own.job,own.source,own.count)]
 }
+// 決めることへの自分の答えは、その広げ方の最後の行として扱う
+const answerKey=(id,s)=>'tt-answer-'+id+'-'+s.sourceIndex
+function answered(id,s){
+ const text=(readCache(answerKey(id,s))||'').trim()
+ return text?{...s,lines:[...s.lines,{text}]}:s
+}
+function markAnswer(el){el.nextElementSibling.hidden=!el.value.trim()||el.value.trim()===el.dataset.placed}
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset?.decide){cache(el.dataset.decide,el.value||undefined);markAnswer(el)}})
+document.addEventListener('keydown',e=>{const el=e.target;if(el.dataset?.decide&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();if(!el.nextElementSibling.hidden)el.nextElementSibling.click()}})
 function showWays(page){
  const {id,result:{story:t}}=page.job
  page.className='ways'
+ const answerField=s=>{
+  const text=readCache(answerKey(id,s))||'',placed=d.cards.find(c=>c.wayKey===id+'-'+s.sourceIndex+'-'+s.lines.length)?.text||''
+  return '<div class="answerRow"><textarea rows="1" data-decide="'+answerKey(id,s)+'" data-placed="'+esc(placed)+'" placeholder="自分の答え" aria-label="'+esc(s.決めること)+'">'+esc(text)+'</textarea>'+btn('wayPut:'+t.sources.indexOf(s)+'-'+s.lines.length,'盤面に置く').replace('<button ','<button '+(!text.trim()||text.trim()===placed?'hidden ':''))+'</div>'
+ }
  const body=t.sources.map((s,i)=>{
   const hidden=s.spoiler&&!page.revealed?.has(s.sourceIndex)
   const rows=s.lines.map((l,n)=>{
@@ -2700,14 +2714,17 @@ function showWays(page){
    return '<div class="wayLine '+(l.if?'hypothesis':'')+'">'+btn('wayPut:'+i+'-'+n,l.text,used).replace('<button ','<button title="ここまで盤面に置く" ')+'</div>'
   }).join('')
   return '<section><h2>'+esc(s.heading)+'</h2>'+rows+
+   (s.決めること?'<div class="decide"><small>決めること</small><p>'+esc(s.決めること)+'</p>'+(rows?answerField(s):'')+'</div>':'')+
    (s.title?'<div class="wayWork">'+cover({...s,id},true)+'<div>'+btn('wayWork:'+i,s.title)+'<small>'+esc([s.作者,s.year].filter(Boolean).join(' ・ '))+(webURL(s.official)?' '+outLink(s.official,'公式サイト'):'')+'</small>'+(s.checked||activeJob(page.job)||page.job.pasted?'':'<div class="wayUnsure">'+unsure+btn('retry:'+id,'確かめ直す')+'</div>'):'<div><div>')+
    (hidden?btn('wayReveal:'+i,'核心に触れる内容'):[s.借りた手,s.だから人は].filter(Boolean).map(v=>'<p>'+esc(v)+'</p>').join(''))+'</div></div>'+
-   (s.決めること?'<p class="decide"><small>決めること</small>'+esc(s.決めること)+'</p>':'')+
    (rows?'<div class="wayNext">'+btn('wayNext:'+i,'この先を広げる')+btn('wayStory:'+i,'あらすじにする')+'</div>':'')+'</section>'
  }).join('')+(activeJob(page.job)?(t.waiting||[]).map(()=>'<section class="waiting"><h2>調べています</h2></section>').join(''):'')
+ const writing=document.activeElement?.dataset?.decide,caret=writing&&document.activeElement.selectionStart
  const old=page.querySelector('.wayList'),left=old?.scrollLeft,top=old?.scrollTop
  page.innerHTML='<div class="row wayHead"><b>広げ方</b><span>'+esc(briefName(name(get(page.job.input.origin)||{text:''})||'',40))+'</span>'+storyVersions(page.job)+'</div><div class="wayList">'+(body||(!t.removed?(t.raw.includes('【結末】')?'<details><summary>核心に触れる内容</summary><p>'+esc(t.raw)+'</p></details>':'<p>'+esc(t.raw)+'</p>'):''))+'</div>'
  page.lastElementChild.scrollTo(left||0,top||0)
+ const back=writing&&page.querySelector('[data-decide="'+writing+'"]')
+ if(back){back.focus({preventScroll:true});back.setSelectionRange(caret,caret)}
 }
 function openWay(s,jobId){
  const match=[...stock.values()].find(a=>!a.snapshot&&a.title.replace(/[『』]|【結末】/g,'').trim()===s.title&&(!a.author||!s.作者||a.author===s.作者))
@@ -2726,18 +2743,20 @@ function wayAction(k,arg){
   }).catch(e=>warn(e.message))
  }
  const page=$('#story'),{id,input:x,result:{story:t}}=page.job
- const [i,n]=arg.split('-').map(Number),s=t.sources[i]
+ const [i,n]=arg.split('-').map(Number),s=answered(id,t.sources[i])
  if(k==='wayWork')return openWay(s,id)
  if(k==='wayReveal'){(page.revealed??=new Set()).add(s.sourceIndex);return showWays(page)}
  if(k==='wayPut'){
   const lines=wayRows(d.cards,x.before||[],{job:id,source:s,count:n+1})
   const plan=planWay(d.cards.map(c=>({id:c.id,wayKey:c.wayKey,x:c.x,y:c.y,width:w(c),height:h(c)})),get(x.anchor)?x.anchor:x.origin,lines.map(l=>l.key),W)
-  if(plan.every(c=>c.id))return
+  const answering=n===t.sources[i].lines.length
+  if(plan.every(c=>c.id)&&!answering)return
   before('','だから')
   let prev=plan[0].id?null:get(x.anchor)||get(x.origin)
   for(const [j,p] of plan.entries()){
    let c=p.id?get(p.id):{...card(p.x,p.y,'',lines[j].text.replace(/^だから[、,， ]*/,''),'未定'),wayKey:p.wayKey,wayJob:lines[j].job,waySource:lines[j].source.title?copy(lines[j].source):undefined}
    if(!p.id)d.cards.push(c)
+   else if(answering&&j===plan.length-1)c.text=lines[j].text
    // 箇条書き行から広げた分は、同じ行の下にも並べる
    let rows=d.notes||[],at=prev&&!p.id?rows.findIndex(row=>row.card===prev.id):-1
    if(at>=0){

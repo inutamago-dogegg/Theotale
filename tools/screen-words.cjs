@@ -9,7 +9,8 @@ const fact=p=>p.locator('[data-card]').filter({hasText:'伝えたいこと'}).fi
 const scene=p=>p.locator('[data-card]').filter({hasText:'場面'}).first().click({position:{x:60,y:14}})
 // 広げ方の返事の見本。作品も作者も架空
 const ways=[['橋を渡る人が、先に許しをもらいに行く',['だから、許す相手がもういない魚売りだけは、市へ行けない'],'灯りを売る町','架空太郎','配る人にだけ、それを使わせない','許してもらえなかった約束は、だれとのものか'],['忘れた約束を、紙が先に覚えている',['もし、約束を書いた紙が橋に残るなら、町の人は必ず書いて結ぶ'],'雪の帳場','見本花子','記録を付ける人だけが、記録に載らない','白い紙を最初に見つけるのはだれか'],['橋を渡らない人が、重い約束を持つ',['だから、橋番の家の子は、生まれた時から渡ることを許されない'],'鍵のない蔵','例野次郎','信用される役目が、その人から自由を奪う','弟が忘れると困る約束は何か']]
-const waysReply=ways.map(([head,lines,title,by,move,ask],i)=>'## 広げ方'+(i+1)+'：'+head+'\n'+lines.map(l=>'- '+l).join('\n')+'\n### 『'+title+'』\n作者：'+by+'\n年：2001\n媒体：小説\n公式サイト：https://example.com/\n借りた手：'+move+'\n分析: だから人は：続きを確かめたくなる\n決めること：'+ask).join('\n')
+const after=['配る人の手元ばかり見てしまう','載らない一人を帳場の中に探す','役目を降りる方法を先に考える'],year=[1998,2007,2015]
+const waysReply=ways.map(([head,lines,title,by,move,ask],i)=>'## 広げ方'+(i+1)+'：'+head+'\n'+lines.map(l=>'- '+l).join('\n')+'\n### 『'+title+'』\n作者：'+by+'\n年：'+year[i]+'\n媒体：小説\n公式サイト：https://example.com/\n借りた手：'+move+'\n分析: だから人は：'+after[i]+'\n決めること：'+ask).join('\n')
 // 名前、見本を使うか、開く操作
 const states=[
  ['最初',0,async()=>{}],

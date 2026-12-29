@@ -57,7 +57,7 @@ body{background:#f6f7f3;color:#203d40}button{border-color:transparent;background
 footer{background:#f5f5ef;color:#536763}
 .covers button{background:white;border:1px solid #cadad4;font-size:var(--card);padding:7px 7px 12px;margin:9px 0 17px}.covers button:hover{color:#16695d;border-color:#16695d}.covers img,.blank{width:100%;height:170px;display:grid;place-items:center;border-radius:6px;object-fit:cover;margin-bottom:9px}.blank{font-size:var(--heading);color:#519082;background:radial-gradient(#b9cfc4 1px,transparent 1px) 0 0/16px 16px,#ecf2ed}dialog{padding:19px}
 .card b,.card .summary{-webkit-line-clamp:none;white-space:pre-wrap}.card.long:not(.peak) b,.card.long:not(.peak) .summary{font-size:var(--body);line-height:1.65;font-weight:500}.card textarea{field-sizing:content;width:100%;min-height:1.6em;line-height:1.6}
-.card [data-size]{position:absolute;z-index:2;pointer-events:auto}.card [data-size=e]{right:-5px;top:0;bottom:0;width:10px;cursor:ew-resize}.card [data-size=s]{left:0;right:0;bottom:-5px;height:10px;cursor:ns-resize}.card [data-size=se]{right:-3px;bottom:-3px;width:26px;height:26px;cursor:nwse-resize;opacity:0;border:solid #17675e;border-width:0 4px 4px 0;border-radius:0 0 10px}.card:hover [data-size=se],.selected [data-size=se]{opacity:1}.pin{z-index:3}
+.card [data-size]{position:absolute;z-index:2;pointer-events:auto}.card [data-size=e]{right:-5px;top:0;bottom:0;width:10px;cursor:ew-resize}.card [data-size=s]{left:0;right:0;bottom:-5px;height:10px;cursor:ns-resize}.card [data-size=se]{right:-3px;bottom:-3px;width:16px;height:16px;cursor:nwse-resize;opacity:0;border:solid #6aa899;border-width:0 2px 2px 0;border-radius:0 0 10px}.card:hover [data-size=se],.selected [data-size=se]{opacity:1}.pin{z-index:3}
 .card{padding:9px 12px 12px;border-top-width:4px}.card b{line-height:1.4}.card small{display:block}.card:has(small){border-color:#ceb48d;font-size:var(--card)}.card img{width:100%;height:110px;object-fit:cover}.tags{flex-wrap:wrap;overflow:visible}.card .tag{margin-top:4px;font-size:var(--card);white-space:normal;text-align:left}.tiny .card:not(.frame){height:auto!important}.step{position:absolute;right:-12px;top:-16px;background:#115e54;color:white;font-size:var(--heading);min-width:40px;border-radius:22px;text-align:center}.missing span{display:block;color:#904222;background:#faeedf;padding:3px;margin:4px 0;border-left:4px solid #bd6844;font-size:var(--card)}.reading{color:#196958}.fiction{color:#a34f2c}.edge.hot path:nth-child(2){stroke:#137164;stroke-width:3}#caption{position:absolute;background:#fff2d2;padding:5px 7px;pointer-events:none;border-radius:6px}
 section{display:flex;flex-direction:column;gap:9px;padding:10px 13px;overflow:hidden}.toolbar{position:static;flex-shrink:0;border-bottom:1px solid #dae4dd}.toolbar b{font-size:var(--card);margin-right:auto}.scroll{min-height:0;flex:1;overflow:auto}.split{flex-basis:49%}
 .paths{width:max-content;min-width:100%;padding:12px}.pathRow{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:6px 0}.pathRow{position:relative}.pathRow small{position:relative;align-self:stretch;display:grid;place-items:center;width:10em;margin-left:-6px;text-align:center;overflow-wrap:anywhere}.pathRow small:empty{width:3.5em}.pathRow small::before{content:'';position:absolute;inset:50% 0 auto;border-top:1.5px solid #84a89c}.pathRow small span{position:relative;background:white;padding:2px 5px;max-width:8.4em}.pathRow>div:not(:empty)+.support{position:relative}.pathRow>div:not(:empty)+.support::before{content:'';position:absolute;right:100%;top:50%;width:10px;border-top:1.5px solid #84a89c}.pathRow>div>.pathRow::after{content:'';position:absolute;right:0;top:-6px;bottom:-6px;border-right:1.5px solid #84a89c}.pathRow>div>.pathRow:first-child::after{top:50%}.pathRow>div>.pathRow:last-child::after{bottom:50%}
@@ -271,6 +271,11 @@ body:has(#ask) header [data-act=ai]{color:#14675e;background:#eaf3ee;box-shadow:
 dialog:has(.planTable){width:min(1080px,92vw)}.planUse{margin-top:12px;border-top:1px solid #e6edea;padding-top:10px}.card small.planMark{color:#6c4c9a;font-weight:600}
 .who button{background:white;border:1px solid #cbd7d1}.row>.who button.on{background:#e3f1eb;color:#14675e;border-color:#6aa899}.row>.who{display:flex;gap:4px}
 .fold{position:absolute;right:-12px;top:-12px;z-index:3;min-height:0;height:24px;min-width:24px;padding:0 6px;border-radius:12px;background:white;border:1px solid #6aa899;color:#14675e;font-size:var(--ui);line-height:1;opacity:0}.card:hover .fold,.fold:focus-visible,.fold.shut{opacity:1}.fold{transform:scale(var(--fold));transform-origin:100% 50%}.fold.shut{background:#14675e;color:white}.selected~.selected .pin,.card:has(~.selected).selected .pin{display:none}.cardTools span{padding:4px 8px;align-self:center;font-size:var(--ui);color:#536d6b}
+.head{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}.schedule td button.truth:empty{background:#e3f3ed}.schedule td button.guess:empty{background:#fdeed6}
+.jot>small{flex:none;padding:8px 6px 0;color:#6b827c}#told button{background:none;padding:0 6px;min-height:22px}.addKnown{color:#17675e}#beforeScene>.addKnown{margin-top:4px}#beforeScene small{display:block;margin:6px 0 1px 6px}#beforeScene b{border-top:1px solid #d5e2dd;padding-top:8px}#beforeScene b:first-child{border-top:0}
+#list:not(.others) th:first-child{width:42%}#list:not(.others) th:nth-child(2){width:18%}#list:not(.others) th:last-child{width:6.5em}#results span{font-weight:400}
+#undoBar button{display:grid;place-items:center}.wayWork a{color:#14675e}body:has(#story.ways) .float{display:none}
+.wayWork .workCover:not(:has(img)){display:none}
 .menuList{display:grid;gap:4px;margin-top:8px}.menuList button{text-align:left;padding:8px 10px}dialog:has(.menuList){width:min(380px,90vw)}
 .pref{padding:7px 0;border-bottom:1px solid #e6edea}.pref>span{width:9em}dialog:has(.pref){width:min(520px,90vw)}
 #dlg #results button{display:flex;gap:10px;align-items:baseline;width:100%;margin:0;padding:7px 6px;background:none;border-radius:0;border-bottom:1px solid #e6edea}#dlg #results button:hover{background:#eaf3ee}#results small{flex:none;width:6.5em}
@@ -713,7 +718,7 @@ function notebook(){
  (empty?'<div class="sparks">'+sparks.map(([t],i)=>btn('spark:'+i,t,i===(u.spark||0))).join('')+'</div>':'')+
  '<div class="scroll">'+rows.map((row,i)=>{
   let k=typeName(noteCard(row)?.type||row.kind)
-  return '<div class="jot" style="margin-left:'+depth(row)*1.3+'em"><button data-testid="types:'+i+'" data-act="types:'+i+'" title="種類" aria-label="'+esc(k)+'" style="color:'+ink(k)+'">●</button>'+field('jot:'+i,noteText(row),empty&&!i?sparks[u.spark||0][1]:'',1)+'</div>'
+  return '<div class="jot" style="margin-left:'+depth(row)*1.3+'em"><button data-testid="types:'+i+'" data-act="types:'+i+'" title="種類" aria-label="'+esc(k)+'" style="color:'+ink(k)+'">●</button>'+field('jot:'+i,noteText(row),empty&&!i?sparks[u.spark||0][1]:'',1)+(k==='未定'?'':'<small>'+esc(k)+'</small>')+'</div>'
  }).join('')+'</div></aside>'
 }
 // 盤面で作ったカードも行にする。前の出来事が一つだけの場面は、その下に入れる
@@ -1124,7 +1129,7 @@ function beforeScene(c){
    let now=a.known?.find(t=>t.at===c.id&&t.person===p),t=now||known(a,p,ids)
    groups.get(t?.state)?.items.push(btn('castEdit:'+a.id+':'+i,(now?'● ':'')+(t.state===states[2]&&t.detail||message(a))).replace('<button ','<button title="'+esc(describe(t))+(now?' ・ この場面から':'')+'" '))
   }
-  return '<b>'+esc(p)+btn('sceneLearn:'+i,'＋').replace('<button ','<button title="この場面で知ることを足す" ')+'</b>'+[...groups.values()].filter(g=>g.items.length).map(g=>'<small>'+g.title+'</small>'+g.items.join('')).join('')
+  return '<b>'+esc(p)+'</b>'+[...groups.values()].filter(g=>g.items.length).map(g=>'<small>'+g.title+'</small>'+g.items.join('')).join('')+btn('sceneLearn:'+i,'＋ この場面で知ること').replace('<button ','<button class="addKnown" ')
  }).join('')
 }
 const learnTools=c=>speakers(c).map((p,i)=>btn('speech:'+i,'この台詞で'+p+'が知る')).join('')
@@ -1358,7 +1363,7 @@ function pathTaken(e){
 function cardTools(c){
  if(c.type==='枠'||edit||cur()!==c)return ''
  if(u.sel.length>1)return '<div class="cardTools"><span>'+u.sel.length+'枚</span>'+btn('types:card','種類')+btn('frame','囲む')+btn('duplicate','複製')+btn('delete','削除')+'</div>'
- return '<div class="cardTools">'+(c.review?btn('review','見直した'):'')+btn('body','本文')+(['場面','未定'].includes(c.type)?btn('markPeak','見どころ',c.peak):'')+btn('types:card','種類')+btn('ai','AIに頼む')+btn('cardMore','…')+'</div>'
+ return '<div class="cardTools">'+(c.review?btn('review','見直した'):'')+btn('body','本文')+(['場面','未定'].includes(c.type)?btn('markPeak',(c.peak?'★':'☆')+' 見どころ',c.peak):'')+btn('types:card','種類')+btn('ai','AIに頼む')+btn('cardMore','…')+'</div>'
 }
 function tile(c){
  let steps=u.view===3?route().steps.flatMap((t,i)=>t.id===c.id?[i+1]:[]):[]
@@ -1526,7 +1531,7 @@ function sceneSteps(c){
  let list=active().steps.filter(id=>get(id)),i=list.indexOf(c.id)
  if(i<0||list.length<2)return ''
  let step=(id,mark,label)=>id?btn('go:'+id,mark).replace('<button ','<button title="'+label+'" aria-label="'+label+'" '):'<button disabled>'+mark+'</button>'
- return '<span class="steps">'+step(list[i-1],'‹','前の場面 (Alt+↑)')+'<small>'+(i+1)+' / '+list.length+'</small>'+step(list[i+1],'›','次の場面 (Alt+↓)')+'</span>'
+ return '<span class="steps">'+step(list[i-1],'‹','前の場面 (Alt+↑)')+'<small>場面 '+(i+1)+' / '+list.length+'</small>'+step(list[i+1],'›','次の場面 (Alt+↓)')+'</span>'
 }
 function readThrough(){
  let list=active().steps.map(get).filter(Boolean)
@@ -1559,17 +1564,17 @@ async function copyThrough(){
 }
 function writer(c){
  let f=(k,l,n=0)=>'<label>'+l+field('c:'+c.id+':'+k,cell(c,k),l,n)+'</label>'
- let top='<div class="row title">'+field('c:'+c.id+':title',c.title,'題名')+sceneSteps(c)+btn('widen',u.bodyMode==='大きく本文'?'横に戻す':'大きく')+btn('closeBody','閉じる')+'</div>'
+ let top='<div class="row title">'+field('c:'+c.id+':title',c.title,'題名')+sceneSteps(c)+btn('widen',u.bodyMode==='大きく本文'?'横に戻す':'広げる')+btn('closeBody','閉じる')+'</div>'
  if(doc(c.ref)?.steps)return top+finding(doc(c.ref))
  if(c.ref)return top+btn('source:'+c.id,'元の箇所へ')+'<div class="paper">'+esc(c.text)+'</div>'+f('interpret','自分はどう読んだか',3)+f('lie','この作品だけの決まり',3)+btn('use','使う場面を選ぶ')+btn('showUses:'+c.id,'使っている場面を見る')
  let tags=(k,l,values)=>'<div class="chips"><small>'+l+'</small>'+values.map((v,i)=>btn('untag:'+k+':'+i,v+' を外す')).join('')+btn('tag:'+k,k==='memory'?'覚えていることを足す':'持ち物を足す')+'</div>'
  return top+phrases(c)+(c.type==='場面'?'<div id="cast">'+castBar(c)+'</div><div id="beforeScene">'+beforeScene(c)+'</div>':'')+(c.type==='場面'?'<div id="lead">'+bodyLead(c)+'</div>':field('c:'+c.id+':text',c.text,'',1).replace('<textarea ','<textarea class="firstLine" '))+'<div class="manuscript"><div id="ink"></div>'+field('c:'+c.id+':body',c.body,'',12)+'</div><div id="tools" hidden>'+'<span id="learnTools">'+(c.type==='場面'?learnTools(c):'')+'</span>'+btn('tell','これで伝える')+btn('link','設定に結ぶ')+btn('lookup','資料を探す')+btn('phrase','AIに頼む')+'</div>'+
  c.links.filter(l=>l.review).map(l=>'<p class="bad">要確認 ・ '+esc(l.quote)+'</p>').join('')+
- (c.type==='場面'?'<div id="told">'+told(c)+'</div><details><summary>この場面の前提</summary><div class="chips"><small>先に知ってほしいこと</small>'+c.needs.map((n,i)=>btn('condition:'+i,(hiddenFact(n)?'伝えないと決めた ・ ':'')+n.text)).join('')+btn('addNeed','＋')+'</div>'+
+ (c.type==='場面'?'<div id="told">'+told(c)+'</div><details><summary>前提、記憶、持ち物</summary><div class="chips"><small>先に知ってほしいこと</small>'+c.needs.map((n,i)=>btn('condition:'+i,(hiddenFact(n)?'伝えないと決めた ・ ':'')+n.text)).join('')+btn('addNeed','＋')+'</div>'+
  f('text','カードの一文',2)+tags('memory','人物の記憶',words(c.memory))+tags('items','持ち物',words(c.items))+(c.review?btn('review','見直した'):'')+'</details>':(c.type==='情報'?f('belief','それまでは、こう思わせておく',2)+btn('chooseScene:'+c.id,'思わせる場面')+btn('revealScene:'+c.id,'明かす場面'):'')+(['情報','設定'].includes(c.type)?btn('showUses:'+c.id,'使っている場面を見る'):'')+(c.type==='情報'?btn('hideFact',c.hide?'伝え方を戻す':'伝えないと決める'):''))
 }
 function told(c){
- return d.edges.filter(e=>['思わせる','伝え方'].includes(e.kind)&&e.b===c.id).map(e=>'<small>'+esc((e.quote?'「'+e.quote+'」':e.label)+(e.kind==='思わせる'?'で思わせる　'+(get(e.a).belief||''):'で伝える　'+message(get(e.a))))+btn('untell:'+e.id,'外す')+'</small>').join('')
+ return d.edges.filter(e=>['思わせる','伝え方'].includes(e.kind)&&e.b===c.id).map(e=>'<small>'+esc((e.quote?'「'+e.quote+'」':e.label)+(e.kind==='思わせる'?'で思わせる　'+(get(e.a).belief||''):'で伝える　'+message(get(e.a))))+btn('untell:'+e.id,'×').replace('<button ','<button title="この場面では伝えない" aria-label="この場面では伝えない" ')+'</small>').join('')
 }
 function paintBody(){
  let ink=$('#ink'),el=$('.manuscript textarea'),c=cur();if(!ink||!el||!c)return
@@ -2464,20 +2469,20 @@ function order(){
   let loop=c==='loop',free=i>=r.steps.length,date=dates.indexOf(c)
   let act=free?'append:'+c.id:loop?'carry:'+r.id:'',attr=free?'data-free="'+c.id+'"':'data-step="'+i+'"'
   return '<th class="'+(free?'dim':dim(c))+'"><button draggable="true" '+attr+' data-testid="heading:'+i+'" '+(act?'data-act="'+act+'"':'')+'>'+
-   (loop?'二周目':(free?'＋ ':++number+'　')+esc(name(c)))+'</button>'+
+   (loop?'二周目':'<span class="head" title="'+esc(name(c))+'">'+(free?'＋ ':++number+'　')+esc(name(c))+'</span>')+'</button>'+
    (dates.length>1&&date>=0?'<small>起きた順 '+(date+1)+'</small>':'')+
    (free?'':btn('cutStep:'+r.id+':'+i,'×').replace('<button ','<button title="順から外す" '))+'</th>'
  }
  function row(a,p,index){
-  let cells=marks(plan,a,p),person=names.indexOf(p)
+  let cells=marks(plan,a,p),person=names.indexOf(p),before=who.slice(0,index).map(q=>marks(plan,a,q).map(({band},i)=>band==='guess'?(q?known(a,q,through(plan.steps[i].id))?.detail:a.belief)||'':null))
   return '<tr>'+(index?'':'<th rowspan="'+who.length+'">'+esc(message(a))+'</th>')+(who.length>1?'<th class="who">'+esc(p||'受け手')+'</th>':'')+cells.map(({mark,label,band,missing},i)=>{
    let c=plan.steps[i];if(c==='loop')return '<td class="lap"></td>'
    let act='mark:'+a.id+':'+person+':'+i
-   let how=p?'':label&&label+'で',said={知る:how+'知る',解ける:how+(p?'思い違いが解ける':'分かる'),隠している:'隠している'}[mark]||''
-   return '<td class="'+dim(c)+'"><button class="'+band+'" data-act="'+act+'" data-testid="'+act+'" aria-label="'+esc([p||'受け手',message(a),name(c),mark,missing?'不足':''].join(' '))+'">'+esc(said)+(band==='guess'&&cells[i-1]?.band!=='guess'?'<span>'+esc((v=>v?'「'+v+'」と思う':'思い違い')(p?known(a,p,through(c.id))?.detail:a.belief))+'</span>':'')+(missing?'<strong>まだ伝えていない</strong>':'')+'</button></td>'
+   let how=p?'':label&&label+'で',said={知る:how+'知る',解ける:how+'思い違いが解ける',隠している:'隠している'}[mark]||''
+   return '<td class="'+dim(c)+'"><button class="'+band+'" data-act="'+act+'" data-testid="'+act+'" aria-label="'+esc([p||'受け手',message(a),name(c),mark,missing?'不足':''].join(' '))+'">'+esc(said)+(band==='guess'&&cells[i-1]?.band!=='guess'?'<span>'+esc((v=>v&&!before.some(q=>q[i]===v)?'「'+v+'」と思う':v?'同じ思い違い':'思い違い')(p?known(a,p,through(c.id))?.detail:a.belief))+'</span>':'')+(missing?'<strong>まだ伝えていない</strong>':'')+'</button></td>'
   }).join('')+'</tr>'
  }
- return '<div class="row">'+btn('routes',r.name+' ▾')+'<span class="who">'+viewers().map((p,i)=>btn('viewer:'+i,p||'受け手',who.includes(p))).join('')+'</span>'+field('newPerson','','＋ 人物')+'</div><div class="scroll"><table class="schedule" data-lane="'+r.id+'"><thead><tr><th colspan="'+(who.length>1?2:1)+'">伝えたいこと</th>'+[...plan.steps,...extra].map(heading).join('')+'<th class="addScene">'+pick('newScene','＋ 場面','undecided')+'</th></tr></thead>'+
+ return '<div class="row">'+btn('routes',r.name+' ▾')+'<span class="who">'+viewers().map((p,i)=>btn('viewer:'+i,(who.includes(p)?'✓ ':'')+(p||'受け手'),who.includes(p))).join('')+'</span>'+field('newPerson','','＋ 人物')+'</div><div class="scroll"><table class="schedule" data-lane="'+r.id+'"><thead><tr><th colspan="'+(who.length>1?2:1)+'">伝えたいこと</th>'+[...plan.steps,...extra].map(heading).join('')+'<th class="addScene">'+pick('newScene','＋ 場面','undecided')+'</th></tr></thead>'+
  facts().map(a=>'<tbody>'+who.map((p,i)=>row(a,p,i)).join('')+'</tbody>').join('')+'<tfoot><tr><th colspan="'+(who.length>1?2:1)+'">'+pick('newFact','＋ 伝えたいこと','undecided')+'</th></tr></tfoot></table></div>'+choices('undecided',undecided())
 }
 function markMenu(a,p,i,action){
@@ -2719,7 +2724,7 @@ function showWays(page){
    (s.title?'<div class="wayWork">'+cover(s,true)+'<div>'+btn('wayWork:'+i,s.title)+'<small>'+esc([s.作者,s.year].filter(Boolean).join(' ・ '))+(webURL(s.official)?' '+outLink(s.official,'公式サイト'):'')+'</small>':'<div><div>')+
    (hidden?btn('wayReveal:'+i,'核心に触れる内容'):[s.借りた手,s.だから人は].filter(Boolean).map(v=>'<p>'+esc(v)+'</p>').join(''))+'</div></div>'+
    (s.決めること?'<p class="decide"><small>決めること</small>'+esc(s.決めること)+'</p>':'')+
-   (rows?'<div class="wayNext">'+btn('wayNext:'+i,'この先を広げる')+btn('wayStory:'+i,'一つの物語にする')+'</div>':'')+'</section>'
+   (rows?'<div class="wayNext">'+btn('wayNext:'+i,'この先を広げる')+btn('wayStory:'+i,'あらすじにする')+'</div>':'')+'</section>'
  }).join('')
  const old=page.querySelector('.wayList'),left=old?.scrollLeft,top=old?.scrollTop
  page.innerHTML='<div class="row">'+storyVersions(page.job)+'</div><div class="wayList">'+(body||(!t.removed?(t.raw.includes('【結末】')?'<details><summary>核心に触れる内容</summary><p>'+esc(t.raw)+'</p></details>':'<p>'+esc(t.raw)+'</p>'):''))+'</div>'
@@ -3528,7 +3533,7 @@ function results(q,cmd){
 const otherName=()=>s.otherName||'別の案 1'
 function planMenu(){
  modal('案','<div class="menuList">'+btn('plan:base','元の案',!s.alt)+(s.other?btn('plan:other',otherName(),!!s.alt):'')+(s.shelved||[]).map((a,i)=>btn('plan:'+i,a.name)).join('')+btn('planNew','＋ 別の案')+'</div>'+
- (s.other?'<div class="row planUse">'+btn('compare','違いを見る')+(s.alt?btn('planTake','元の案と入れ替える')+btn('planName','名前を変える')+btn('planDrop','捨てる'):'')+'</div>':''))
+ (s.other?'<div class="row planUse">'+btn('compare','違いを見る')+(s.alt?btn('planTake','元の案にする')+btn('planName','名前を変える')+btn('planDrop','捨てる'):'')+'</div>':''))
 }
 function planAction(k,id){
  const shelf=()=>{if(s.other)(s.shelved??=[]).push({name:otherName(),work:s.other})}
@@ -3606,9 +3611,10 @@ function compare(){
  if(told.length)rows+='<tr class="planCard"><th colspan="3">受け手が知る場面</th></tr>'+told.map(id=>row((now.told[id]||was.told[id]).name,was.told[id]?.at||'',now.told[id]?.at||'')).join('')
  if(was.order!==now.order)rows+='<tr class="planCard"><th colspan="3">見せる順</th></tr><tr><th></th><td class="paperText">'+esc(was.order)+'</td><td class="paperText">'+esc(now.order)+'</td></tr>'
  modal('案の違い',rows?'<table class="planTable"><thead><tr><th></th><th>元の案</th><th>'+esc(otherName())+'</th></tr></thead><tbody>'+rows+'</tbody></table>':'<p>同じ内容</p>')
+ $('#dlg').insertAdjacentHTML('beforeend','<div class="row planUse">'+btn('plan:base','元の案で続ける')+btn('plan:other',otherName()+'で続ける')+btn('planTake',otherName()+'を元の案にする')+'</div>')
 }
 function otherOptions(){
- return preferences()+'<div class="row pref"><span>AIに送った記録</span>'+btn('history','開く')+'</div><div class="row pref"><span>作品</span>'+btn('export','書き出す')+btn('import','読み込む')+'</div>'
+ return preferences()+'<div class="row pref"><span>AIに送った記録</span>'+btn('history','開く')+'</div>'
 }
 function run(action){
  let [command,arg]=action.split(':')
@@ -3647,7 +3653,7 @@ function run(action){
  case 'notes':ruleId=null;viewer=null;u.notes=!u.notes;if(u.notes){u.view=0;u.left=false;rowsFromCards()};u.full=false;u.right=false;render();if(u.notes)focusNote(d.notes.length-1);else fit(false);return
  case 'spark':u.spark=i;render();return focusNote(0)
  case 'types':return openMenu(noteKinds.map((v,n)=>btn('classify:'+id+':'+n,v)).join(''),$('[data-act="types:'+id+'"]').getBoundingClientRect())
- case 'routes':return modal('見せる順','<div class="menuList">'+d.routes.map(t=>btn('route:'+t.id,t.name,t===r)).join('')+btn('routeNew','＋ 別の順')+btn('loop:'+r.id,'＋ 二周目')+'</div>')
+ case 'routes':return modal('見せる順','<div class="menuList">'+d.routes.map(t=>btn('route:'+t.id,t.name,t===r)).join('')+btn('routeNew','＋ 別の順')+btn('loop:'+r.id,'＋ 二周目')+'</div><div class="row planUse">'+btn('routeName','名前を変える')+'</div>')
  case 'viewer':{
   let p=viewers()[i],list=selectedPeople()
   u.viewers=list.includes(p)?list.filter(t=>t!==p):[...list,p];break}
@@ -3789,6 +3795,8 @@ function run(action){
  case 'lookup':u.query=selection.quote;u.left=true;break
  case 'routeNew':before('','見せる順を追加');r=routeNew('見せる順 '+(d.routes.length+1));d.routes.push(r);u.route=r.id;break
  case 'route':u.route=id;break
+ case 'routeName':return modal('順の名前',field('routeTitle',r.name,'名前')+btn('routeNamed','残す'))
+ case 'routeNamed':{let t=val('routeTitle').trim();if(t){before('','順の名前を変える');r.name=t}break}
  case 'loop':if(!r.steps.includes('loop')){before('','二周目を追加');r.manual=true;r.steps.push('loop')}
  case 'carry':{
  let items=new Set()
@@ -3818,7 +3826,7 @@ function run(action){
  case 'map':u.map=!u.map;break
  case 'wheel':return modal('ホイール',select('ui:wheel',u.wheel,['自動','マウス','トラックパッド']))
  case 'markPeak':before('','見どころを変更');c.peak=!c.peak;break
- case 'cardMore':return openMenu((c.type==='設定'?btn('rule:'+c.id,'抜け道'):'')+(c.type==='場面'?btn('clip:'+c.id,'資料を留める'):'')+(s.alt?'':btn('planNew','別の案で変える'))+btn('duplicate','複製')+btn('delete','削除'),$('[data-act=cardMore]').getBoundingClientRect())
+ case 'cardMore':return openMenu((c.type==='設定'?btn('rule:'+c.id,'抜け道'):'')+(c.type==='場面'?btn('clip:'+c.id,'資料を留める'):'')+(s.alt?'':btn('planNew','別の案を作って変える'))+btn('duplicate','複製')+btn('delete','削除'),$('[data-act=cardMore]').getBoundingClientRect())
  case 'fold':before('',a.folded?'先を開く':'先をたたむ');a.folded=!a.folded;if(!a.folded)delete a.folded;break
  case 'foldAll':{before('','先をまとめてたたむ');let open=d.cards.some(c=>c.folded);for(let c of d.cards)if(open)delete c.folded;else if(nextOf(c).length&&!d.edges.some(e=>e.kind==='因果'&&e.b===c.id))c.folded=true;u.sel=[];render();return fit(false)}
  case 'zoomMenu':return openMenu(btn('fit','全部を画面に収める　Shift+1')+btn('focus','選んだカードへ寄る　Shift+2')+btn('actual','100%で見る')+(d.edges.some(e=>e.kind==='因果')?btn('foldAll',d.cards.some(c=>c.folded)?'たたんだ先を全部開く':'先をまとめてたたむ'):'')+btn('map',u.map?'小さな地図をしまう':'小さな地図を出す')+btn('wheel','ホイール'),$('#zoom').getBoundingClientRect())

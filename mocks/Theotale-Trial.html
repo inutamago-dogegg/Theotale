@@ -301,6 +301,7 @@ body>div#app>header{gap:3px;padding:4px 6px}
 #story.ways{bottom:auto;max-height:calc(100vh - 66px)}
 #story .wayLine button{display:flex;gap:7px;padding:8px 10px;background:#fff;border:1px solid #9fbdb2;box-shadow:0 1px 2px #14282514}#story .wayLine button::before{content:"＋";color:#17675e;font-weight:600}#story .wayLine button:hover{border-color:#17675e;background:#eef7f2}
 #story .wayLine button.on{background:#e0efe8;border-color:#e0efe8;box-shadow:none;color:#1f4d45}#story .wayLine button.on::before{content:"✓"}
+.wayList .waiting h2{color:#5c6f69;font-weight:400;animation:waiting 1.6s ease-in-out infinite alternate}@keyframes waiting{to{opacity:.35}}@media(prefers-reduced-motion:reduce){.wayList .waiting h2{animation:none}}
 #story .hypothesis button{color:#783d12;border-color:#dfb27c}
 #askActions{margin:8px 0 14px}
 #ask .choices button::before{content:"○";margin-right:7px;color:#6b827c}#ask .choices button.on{background:#e0efe8;color:#14473f;font-weight:600}#ask .choices button.on::before{content:"◉";color:#17675e}#ask [data-act=send],#ask #askActions>[data-act=other]{width:100%;padding:10px;font-weight:600}
@@ -2637,7 +2638,7 @@ function refreshStories(previous){
   page.firstElementChild.innerHTML=storyVersions(page.job)
  }
  const j=historyJobs.find(t=>t.id===id),old=previous.find(t=>t.id===id)
- if(j&&j.status!==old?.status)api('job',{id}).then(job=>{
+ if(j&&(j.status!==old?.status||j.got!==old?.got))api('job',{id}).then(job=>{
   if(page.isConnected){page.job=job;job.result.story.ways?showWays(page):showFacts(page)}
  }).catch(e=>warn(e.message))
  const ready=historyJobs.find(t=>t.id===awaitingStory&&t.ready)
@@ -2700,7 +2701,7 @@ function showWays(page){
    (hidden?btn('wayReveal:'+i,'核心に触れる内容'):[s.借りた手,s.だから人は].filter(Boolean).map(v=>'<p>'+esc(v)+'</p>').join(''))+'</div></div>'+
    (s.決めること?'<p class="decide"><small>決めること</small>'+esc(s.決めること)+'</p>':'')+
    (rows?'<div class="wayNext">'+btn('wayNext:'+i,'この先を広げる')+btn('wayStory:'+i,'あらすじにする')+'</div>':'')+'</section>'
- }).join('')
+ }).join('')+(activeJob(page.job)?(t.waiting||[]).map(()=>'<section class="waiting"><h2>調べています</h2></section>').join(''):'')
  const old=page.querySelector('.wayList'),left=old?.scrollLeft,top=old?.scrollTop
  page.innerHTML='<div class="row wayHead"><b>広げ方</b><span>'+esc(briefName(name(get(page.job.input.origin)||{text:''})||'',40))+'</span>'+storyVersions(page.job)+'</div><div class="wayList">'+(body||(!t.removed?(t.raw.includes('【結末】')?'<details><summary>核心に触れる内容</summary><p>'+esc(t.raw)+'</p></details>':'<p>'+esc(t.raw)+'</p>'):''))+'</div>'
  page.lastElementChild.scrollTo(left||0,top||0)

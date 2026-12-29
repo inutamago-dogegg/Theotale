@@ -19,6 +19,7 @@ const states=[
  ['一覧',1,p=>act(p,'view:1')],
  ['見どころから逆算',1,p=>act(p,'view:2')],
  ['見せる順',1,p=>act(p,'view:3')],
+ ['通しで読む',1,async p=>{await act(p,'view:3');await act(p,'readThrough')}],
  ['見せる順の名前',1,async p=>{await act(p,'view:3');await act(p,'routes')}],
  ['続けて書く',1,async p=>{await act(p,'view:0');await act(p,'notes')}],
  ['AIに頼む',1,async p=>{await act(p,'view:0');await scene(p);await act(p,'ai')}],

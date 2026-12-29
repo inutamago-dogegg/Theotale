@@ -270,6 +270,7 @@ body:has(#ask) header [data-act=ai]{color:#14675e;background:#eaf3ee;box-shadow:
 .planTable{margin-top:10px}.planTable th,.planTable td{vertical-align:top;padding:7px 8px;white-space:pre-wrap;line-height:1.6}.planTable tbody tr:not(.planCard) th{font-weight:400;color:#536d6b;width:9em}.planTable td{width:calc(50% - 4em)}.planTable mark{background:#ffe39a}.planTable .planCard th{border-top:2px solid #9fbbb2;background:#f4f8f5}.planCard small{margin-right:8px}.planCard button{white-space:normal;text-align:left;font-weight:600}.planTable thead th{position:sticky;top:-10px;background:white}
 dialog:has(.planTable){width:min(1080px,92vw)}.planUse{margin-top:12px;border-top:1px solid #e6edea;padding-top:10px}.card small.planMark{color:#6c4c9a;font-weight:600}
 .who button{background:white;border:1px solid #cbd7d1}.row>.who button.on{background:#e3f1eb;color:#14675e;border-color:#6aa899}.row>.who{display:flex;gap:4px}
+.fold{position:absolute;right:-12px;top:-12px;z-index:3;min-height:0;height:24px;min-width:24px;padding:0 6px;border-radius:12px;background:white;border:1px solid #6aa899;color:#14675e;font-size:var(--ui);line-height:1;opacity:0}.card:hover .fold,.fold:focus-visible,.fold.shut{opacity:1}.fold{transform:scale(var(--fold));transform-origin:100% 50%}.fold.shut{background:#14675e;color:white}.selected~.selected .pin,.card:has(~.selected).selected .pin{display:none}.cardTools span{padding:4px 8px;align-self:center;font-size:var(--ui);color:#536d6b}
 .menuList{display:grid;gap:4px;margin-top:8px}.menuList button{text-align:left;padding:8px 10px}dialog:has(.menuList){width:min(380px,90vw)}
 .pref{padding:7px 0;border-bottom:1px solid #e6edea}.pref>span{width:9em}dialog:has(.pref){width:min(520px,90vw)}
 #dlg #results button{display:flex;gap:10px;align-items:baseline;width:100%;margin:0;padding:7px 6px;background:none;border-radius:0;border-bottom:1px solid #e6edea}#dlg #results button:hover{background:#eaf3ee}#results small{flex:none;width:6.5em}
@@ -763,10 +764,10 @@ function arrangeNotes(){
  let items=[],fixed=[]
  for(let row of d.notes||[]){
   let c=noteCard(row)
-  if(c)items.push({c,level:depth(row),w:w(c),h:h(c),fixed:c.manual,x:c.x,y:c.y})
+  if(c&&!tucked.has(c.id))items.push({c,level:depth(row),w:w(c),h:h(c),fixed:c.manual,x:c.x,y:c.y})
  }
  let moving=new Set(items.filter(a=>!a.fixed).map(a=>a.c))
- for(let c of d.cards)if(!moving.has(c)&&c.type!=='枠')fixed.push({x:c.x,y:c.y,w:w(c),h:h(c)})
+ for(let c of shown())if(!moving.has(c)&&c.type!=='枠')fixed.push({x:c.x,y:c.y,w:w(c),h:h(c)})
  fixed.sort((a,b)=>a.y-b.y)
  positions(items,fixed).forEach((p,i)=>{
   let c=items[i].c
@@ -942,14 +943,14 @@ function rightOf(scene,width,height){
  return {x,y}
 }
 function vacant({x,y},width=W){
- for(let c of d.cards.slice().sort((a,b)=>a.y-b.y))if(c.type!=='枠'&&x<c.x+w(c)+24&&x+width+24>c.x&&y<c.y+h(c)+24&&y+H+24>c.y)y=c.y+h(c)+36
+ for(let c of shown().sort((a,b)=>a.y-b.y))if(c.type!=='枠'&&x<c.x+w(c)+24&&x+width+24>c.x&&y<c.y+h(c)+24&&y+H+24>c.y)y=c.y+h(c)+36
  return {x,y}
 }
 function center(){let b=board()?rect():{x:0,y:0,width:800,height:600};return {x:(b.width/2-u.x)/u.z-W/2,y:(b.height/2-u.y)/u.z-H/2}}
 function screenOf(id){let c=get(id),b=rect();return new DOMRect(b.x+u.x+c.x*u.z,b.y+u.y+c.y*u.z,w(c)*u.z,h(c)*u.z).toJSON()}
 function fit(sel){
  if(!board()){u.full=false;render()}
- let list=sel?u.sel.map(get).filter(Boolean):[...d.cards]
+ let list=sel?u.sel.map(get).filter(Boolean):shown()
  if(!sel)for(const el of all('.refGroup')){
   list.push({x:el.offsetLeft,y:el.offsetTop,w:Math.max(el.offsetWidth,el.scrollWidth+4),h:Math.max(el.offsetHeight,el.scrollHeight+4)})
  }
@@ -975,18 +976,20 @@ function transform(){
 
  let tools=$('.cardTools')
  if(tools){
-  let el=tools.parentElement,c=get(el.dataset.card),height=tools.offsetHeight+13,width=tools.offsetWidth
+  let el=tools.parentElement,c=get(el.dataset.card),k=Math.min(4,Math.max(1,.9/z)),height=tools.offsetHeight*k+13,width=tools.offsetWidth*k
+  tools.style.transform='scale('+k+')';tools.style.transformOrigin='0 0'
   let free=(x,y)=>u.x+x*z>=0&&u.x+(x+width)*z<=b.clientWidth&&u.y+y*z>=0&&u.y+(y+height)*z<=b.clientHeight&&
    !d.cards.some(a=>a!==c&&a.type!=='枠'&&x<a.x+w(a)&&x+width>a.x&&y<a.y+h(a)&&y+height>a.y)
   let [x,y]=[[c.x,c.y-height],[c.x,c.y+h(c)+11],[c.x+w(c)+12,c.y],[c.x-width-12,c.y]].find(p=>free(...p))||[c.x,c.y-height]
   tools.style.left=x-c.x+'px';tools.style.top=y-c.y+'px'
  }
  $('#world').style.transform=`translate(${u.x}px,${u.y}px) scale(${z})`
+ b.style.setProperty('--fold',Math.min(3,Math.max(1,.9/z)))
  b.style.backgroundPosition=u.x+'px '+u.y+'px';b.style.backgroundSize=Math.max(10,26*z)+'px '+Math.max(10,26*z)+'px'
  b.classList.toggle('mini',z<1);let wasTiny=b.classList.contains('tiny');b.classList.toggle('tiny',z<.5);if(wasTiny!==z<.5)keepHeights();$('#zoom').textContent=Math.round(z*100)+'% ▾'
  let m=$('#map')
- if(m&&d.cards.length){let a=bounds(d.cards),g=m.getContext('2d'),k=Math.min(158/a.w,98/a.h)
- g.clearRect(0,0,170,110);g.fillStyle='#43867e';for(let c of d.cards)g.fillRect(6+(c.x-a.x)*k,6+(c.y-a.y)*k,w(c)*k,h(c)*k)
+ if(m&&d.cards.length){let a=bounds(shown()),g=m.getContext('2d'),k=Math.min(158/a.w,98/a.h)
+ g.clearRect(0,0,170,110);g.fillStyle='#43867e';for(let c of shown())g.fillRect(6+(c.x-a.x)*k,6+(c.y-a.y)*k,w(c)*k,h(c)*k)
  g.strokeStyle='#bc5222';g.strokeRect(6+(-u.x/z-a.x)*k,6+(-u.y/z-a.y)*k,b.clientWidth*k/z,b.clientHeight*k/z)}
  save()
 }
@@ -1313,8 +1316,8 @@ function wireCaption(label,x,y,cards,placed){
 }
 function lines(){
  let svg=$('.lines');if(!svg)return
- let offsets=new Map(),placed=[],routeWire=wireRouter(d.cards)
- svg.innerHTML='<defs><marker id="arr" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" viewBox="0 0 8 8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#446b69"/></marker></defs>'+connections().map(e=>{
+ let offsets=new Map(),placed=[],routeWire=wireRouter(shown())
+ svg.innerHTML='<defs><marker id="arr" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" viewBox="0 0 8 8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#446b69"/></marker></defs>'+connections().filter(e=>!tucked.has(e.a)&&!tucked.has(e.b)).map(e=>{
  let a=get(e.a),b=get(e.b),right=a.x<=b.x,x=a.x+(right?w(a):0),y=a.y+h(a)*(e.info?.76:.5),X=b.x+(right?0:w(b)),Y=b.y+h(b)*(e.info?.76:.5),mid=(x+X)/2
  let vertical=Math.abs(a.x-b.x)<W&&Math.abs(a.y-b.y)>h(a)
  if(vertical){x=a.x+w(a)/2;X=b.x+w(b)/2;y=a.y+(a.y<b.y?h(a):0);Y=b.y+(a.y<b.y?0:h(b));mid=(x+X)/2}
@@ -1342,7 +1345,7 @@ function lines(){
  }
  let caption=''
  if(label&&e.kind!=='見せる'){
-  labelY=wireCaption(label,labelX,labelY,d.cards,placed)
+  labelY=wireCaption(label,labelX,labelY,shown(),placed)
   caption=wireText(label,labelX)
  }
  return `<g class="edge" data-edge="${e.id}"><path d="${path}" fill="none" stroke="transparent" stroke-width="22"/><path d="${path}" fill="none" stroke="${sel?'#cd691a':e.kind==='思わせる'?'#b56719':so(e)&&!e.info?'#b98a5c':'#446b69'}" stroke-width="${u.view===3&&pathTaken(e)?6:2}" marker-end="url(#arr)" ${e.kind==='思わせる'||e.info||e.kind==='見せる'?'stroke-dasharray="8 6"':''}/><text x="${labelX}" y="${labelY+5}" text-anchor="middle">${caption}</text>${sel&&!e.ruleRow?['a','b'].map((p,i)=>`<circle data-end="${p}" cx="${i?X:x}" cy="${i?Y:y}" r="15" stroke="#c46b1b" stroke-width="5" fill="white" style="pointer-events:all"/>`).join(''):''}</g>`
@@ -1353,7 +1356,8 @@ function pathTaken(e){
  return a.includes(e.a)&&a.indexOf(e.a)<a.indexOf(e.b)
 }
 function cardTools(c){
- if(c.type==='枠'||edit||cur()!==c||u.sel.length!==1)return ''
+ if(c.type==='枠'||edit||cur()!==c)return ''
+ if(u.sel.length>1)return '<div class="cardTools"><span>'+u.sel.length+'枚</span>'+btn('types:card','種類')+btn('frame','囲む')+btn('duplicate','複製')+btn('delete','削除')+'</div>'
  return '<div class="cardTools">'+(c.review?btn('review','見直した'):'')+btn('body','本文')+(['場面','未定'].includes(c.type)?btn('markPeak','見どころ',c.peak):'')+btn('types:card','種類')+btn('ai','AIに頼む')+btn('cardMore','…')+'</div>'
 }
 function tile(c){
@@ -1367,19 +1371,49 @@ function tile(c){
  (c.type==='場面'&&speakers(c).length?'<small>'+esc(speakers(c).join('、'))+'</small>':'')+
  (c.review?'<small class="bad">見直す</small>':'')+(planMark(c)?'<small class="planMark">'+planMark(c)+'</small>':'')+
  (c.type==='情報'&&d.cards.some(t=>t.type==='場面')&&!d.edges.some(e=>e.kind==='伝え方'&&e.a===c.id)?'<span class="gapDot" title="まだ伝わっていない"></span>':''))+
- cardTools(c)+
+ cardTools(c)+foldButton(c)+
  (c.waySource&&!d.edges.some(e=>e.b===c.id&&get(e.a)?.waySource?.title===c.waySource.title)?btn('wayCard:'+c.id,'📎 '+c.waySource.title):'')+
  (c.sourceClip?btn('strSource:'+c.id,'📎 '+c.sourceClip.title):'')+
  '<div class="readStory">'+storyButton(c.id)+'</div>'+
  (frame||edit===c.id?'':['left','right','top','bottom'].map(p=>'<button class="pin" tabindex="-1" data-pin="'+p+'" title="つなぐ" aria-label="つなぐ"></button>').join(''))+(edit===c.id?'':'<i data-size="e"></i><i data-size="s"></i><i data-size="se" title="大きさ"></i>')+'</div>'
 }
+// たたんだカードの先だけを盤面から外す。ほかの所からもつながるカードは残す
+let tucked=new Map()
+const shown=()=>d.cards.filter(c=>!tucked.has(c.id))
+const nextOf=c=>d.edges.filter(e=>e.kind==='因果'&&e.a===c.id&&e.b!==c.id&&get(e.b)).map(e=>e.b)
+function tuck(){
+ tucked=new Map()
+ if(!d.cards.some(c=>c.folded))return
+ let from=new Map(),to=new Map()
+ for(let e of d.edges)if(e.kind==='因果'&&e.a!==e.b){(from.get(e.b)||from.set(e.b,[]).get(e.b)).push(e.a);(to.get(e.a)||to.set(e.a,[]).get(e.a)).push(e.b)}
+ for(let root of d.cards.filter(c=>c.folded)){
+  let queue=[root.id]
+  while(queue.length)for(let id of to.get(queue.shift())||[]){
+   if(id===root.id||tucked.has(id)||!(from.get(id)||[]).every(k=>k===root.id||tucked.has(k)||get(k)?.folded))continue
+   tucked.set(id,root.id);queue.push(id)
+  }
+ }
+ for(let a of d.cards)if(a.type==='情報'&&!tucked.has(a.id)){
+  let near=d.edges.filter(e=>e.a===a.id||e.b===a.id).map(e=>e.a===a.id?e.b:e.a)
+  if(near.length&&near.every(k=>tucked.has(k)))tucked.set(a.id,tucked.get(near[0]))
+ }
+}
+function untuck(id){
+ for(let n=0;tucked.has(id)&&n<99;n++){let root=get(tucked.get(id));if(!root)return;delete root.folded;tuck()}
+}
+function foldButton(c){
+ if(c.type==='枠'||edit||!nextOf(c).length)return ''
+ let n=[...tucked.values()].filter(id=>id===c.id).length
+ return '<button class="fold'+(c.folded?' shut':'')+'" data-act="fold:'+c.id+'" data-testid="fold:'+c.id+'" title="'+(c.folded?'先を開く':'先をたたむ')+'">'+(c.folded?'＋'+n:'−')+'</button>'
+}
 function draw(){
  if(!board())return
- board().classList.toggle('dense',d.cards.length>100)
- $('#world').innerHTML=d.cards.filter(c=>c.type==='枠').map(tile).join('')+'<svg class="lines"></svg>'+(d.references||[]).map(referenceHTML).join('')+d.cards.filter(c=>c.type!=='枠').map(tile).join('')+proposals()
+ tuck();for(let id of u.sel)if(tucked.has(id))untuck(id)
+ board().classList.toggle('dense',shown().length>100)
+ $('#world').innerHTML=shown().filter(c=>c.type==='枠').map(tile).join('')+'<svg class="lines"></svg>'+(d.references||[]).map(referenceHTML).join('')+shown().filter(c=>c.type!=='枠').map(tile).join('')+proposals()
  for(let el of all('.card:not(.frame)'))heights.set(el.dataset.card,el.offsetHeight)
  if(d.notes?.length)arrangeNotes()
- denseCards=d.cards.length>100?all('.card').map(el=>[get(el.dataset.card),el]):[]
+ denseCards=shown().length>100?all('.card').map(el=>[get(el.dataset.card),el]):[]
  lines();transform();resizeFlows()
 }
 function inline(c){if(veiled(c))return reveal(doc(c.ref));if(c.ref&&doc(c.ref))return run('source:'+c.id);selectCard(c);edit=c.id;draw();let el=$('[data-field="c:'+c.id+':text"]');el?.focus();el?.select()}
@@ -2265,7 +2299,7 @@ function orderedScenes(){
  return [...[...ids].map(get).filter(c=>c?.type==='場面'),...scenes().filter(c=>!ids.has(c.id))]
 }
 const listKinds=[['場面','場面'],['設定','設定'],['人物','人物'],['情報','伝えたいこと'],['未定','未定']]
-const listKind=()=>d.cards.some(c=>c.type===u.listKind)?u.listKind:'場面'
+const listKind=()=>d.cards.some(c=>c.type===u.listKind)?u.listKind:listKinds.find(([k])=>d.cards.some(c=>c.type===k))?.[0]||'場面'
 // 先へたどって最初に着く場面。人物は、出ている場面
 function reached(a){
  if(a.type==='人物')return scenes().filter(c=>speakers(c).includes(personName(a)))
@@ -3635,9 +3669,9 @@ function run(action){
  case 'classify':{
   let v=noteKinds[+j]
   let row=id==='card'?{}:d.notes[id],a=id==='card'?c:noteCard(row),kind=v==='伝えたいこと'?'情報':v
-  if((a?.type||row.kind||noteKinds[0])===kind)return
+  if((id!=='card'||u.sel.length<2)&&(a?.type||row.kind||noteKinds[0])===kind)return
 
-  before('','種類を変更');if(a)a.type=kind;else row.kind=kind
+  before('','種類を変更');if(id==='card')for(let t of u.sel.map(get))if(t&&t.type!=='枠')t.type=kind;if(a)a.type=kind;else row.kind=kind
   render();if(id!=='card')focusNote(+id);return
  }
  case 'factOpen':u.view=0;u.notes=false;return run('go:'+id)
@@ -3763,7 +3797,9 @@ function run(action){
  case 'wheel':return modal('ホイール',select('ui:wheel',u.wheel,['自動','マウス','トラックパッド']))
  case 'markPeak':before('','見どころを変更');c.peak=!c.peak;break
  case 'cardMore':return openMenu((c.type==='設定'?btn('rule:'+c.id,'抜け道'):'')+(c.type==='場面'?btn('clip:'+c.id,'資料を留める'):'')+(s.alt?'':btn('planNew','別の案で変える'))+btn('duplicate','複製')+btn('delete','削除'),$('[data-act=cardMore]').getBoundingClientRect())
- case 'zoomMenu':return openMenu(btn('fit','全部を画面に収める　Shift+1')+btn('focus','選んだカードへ寄る　Shift+2')+btn('actual','100%で見る')+btn('map',u.map?'小さな地図をしまう':'小さな地図を出す')+btn('wheel','ホイール'),$('#zoom').getBoundingClientRect())
+ case 'fold':before('',a.folded?'先を開く':'先をたたむ');a.folded=!a.folded;if(!a.folded)delete a.folded;break
+ case 'foldAll':{before('','先をまとめてたたむ');let open=d.cards.some(c=>c.folded);for(let c of d.cards)if(open)delete c.folded;else if(nextOf(c).length&&!d.edges.some(e=>e.kind==='因果'&&e.b===c.id))c.folded=true;u.sel=[];render();return fit(false)}
+ case 'zoomMenu':return openMenu(btn('fit','全部を画面に収める　Shift+1')+btn('focus','選んだカードへ寄る　Shift+2')+btn('actual','100%で見る')+(d.edges.some(e=>e.kind==='因果')?btn('foldAll',d.cards.some(c=>c.folded)?'たたんだ先を全部開く':'先をまとめてたたむ'):'')+btn('map',u.map?'小さな地図をしまう':'小さな地図を出す')+btn('wheel','ホイール'),$('#zoom').getBoundingClientRect())
  case 'actual':{let b=rect();zoom(b.x+b.width/2,b.y+b.height/2,1/u.z);save();return}
 
  case 'new':case 'add':before('','カードを追加');u.full=false;render();{let beside=!p&&k==='new'&&c?.type==='場面'&&c;c=create(id||'場面',p||(beside?rightOf(beside):vacant(center())));if(beside.jotted){c.w=beside.w;c.jotted=true}}render();if(!p)fit(true);return inline(c)
@@ -3962,7 +3998,7 @@ document.addEventListener('pointerdown',e=>{
  let t=e.target,x=e.clientX,y=e.clientY
  if(!t.closest('#menu'))$('#menu').hidden=true
  if(t.dataset.resize){drag={resize:t.dataset.resize,x,width:$('#'+t.dataset.resize).offsetWidth};return}
- if(!t.closest('#board')||!e.button&&!space&&t.closest('.refGroup')||t.closest('[data-act^="str"],a,input,textarea,.cardTools,.readStory,.idea,.takeAll,.float,#map'))return
+ if(!t.closest('#board')||!e.button&&!space&&t.closest('.refGroup')||t.closest('[data-act^="str"],a,input,textarea,.cardTools,.fold,.readStory,.idea,.takeAll,.float,#map'))return
  if(document.activeElement!==document.body)document.activeElement.blur()
  if(e.pointerType==='touch'){touches.set(e.pointerId,{x,y});if(touches.size===2){pinch=touchPair();drag=null;return}}
  e.preventDefault();suppress=false
@@ -4009,7 +4045,7 @@ function move(x,y){
  g.box={x:Math.min(a.x,g.start.x),y:Math.min(a.y,g.start.y),w:Math.abs(a.x-g.start.x),h:Math.abs(a.y-g.start.y)}
  let box=g.box
  g.chosen=new Set(g.initial)
- for(let c of d.cards)if(c.x<=box.x+box.w&&c.x+w(c)>=box.x&&c.y<=box.y+box.h&&c.y+h(c)>=box.y)g.chosen.add(c.id)
+ for(let c of shown())if(c.x<=box.x+box.w&&c.x+w(c)>=box.x&&c.y<=box.y+box.h&&c.y+h(c)>=box.y)g.chosen.add(c.id)
  for(let el of all('.card'))el.classList.toggle('selected',g.chosen.has(el.dataset.card))
  svg.innerHTML=`<rect x="${Math.min(X,from)}" y="${Math.min(Y,to)}" width="${Math.abs(X-from)}" height="${Math.abs(Y-to)}" fill="#19887320" stroke="#198873"/>`
  }else if(g.kind==='move'){

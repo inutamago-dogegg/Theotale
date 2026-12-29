@@ -265,6 +265,7 @@ main:has(#structure) #board .float{max-width:98%;width:max-content}
 #list tr:not(:hover) td :not(:focus)::placeholder{color:transparent}
 body:has(#ask) header [data-act=ai]{color:#14675e;background:#eaf3ee;box-shadow:inset 0 -3px #14675e}
 .steps{display:flex;align-items:center;gap:4px;white-space:nowrap}.reading{max-width:38em;margin:auto}.reading article{cursor:pointer;padding:10px 12px;border-radius:6px}.reading article:hover{background:#f1f6f3}.reading p{color:#1f3834;white-space:pre-wrap;line-height:1.9;font-size:var(--body);margin:6px 0 14px}.reading .unwritten{color:#7c8b86}
+#list:not(.others) td:last-child{padding-top:11px}#list.others th:last-child{width:50%}header .on:hover{background:#eaf3ee;color:#14675e}.listKinds{gap:4px;margin:0 0 8px}#list.others td:last-child button{margin:2px 4px 2px 0}
 .shelfAdd{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.shelfAdd button{text-align:left}#ask label{display:flex;align-items:flex-start;gap:8px;margin:6px 0;line-height:1.5}#ask label input{flex:none;margin:2px 0 0!important;min-height:0;height:16px;padding:0}#ask textarea+.row{margin-top:14px}textarea[data-field$=":body"]:focus-visible{outline:0;border-color:#217b70}
 .shelfFields{display:flex;gap:4px;align-items:center}
 .shelfFields input{flex:1;width:0}
@@ -2209,10 +2210,31 @@ function orderedScenes(){
  let ids=new Set(active().steps)
  return [...[...ids].map(get).filter(c=>c?.type==='場面'),...scenes().filter(c=>!ids.has(c.id))]
 }
+const listKinds=[['場面','場面'],['設定','設定'],['人物','人物'],['情報','伝えたいこと'],['未定','未定']]
+const listKind=()=>d.cards.some(c=>c.type===u.listKind)?u.listKind:'場面'
+// 先へたどって最初に着く場面。人物は、出ている場面
+function reached(a){
+ if(a.type==='人物')return scenes().filter(c=>speakers(c).includes(personName(a)))
+ let found=new Set(uses(a)),seen=new Set([a.id]),queue=[a.id]
+ for(let id of queue)for(let e of d.edges)if(e.a===id&&so(e)&&!seen.has(e.b)){
+  seen.add(e.b);let c=get(e.b)
+  if(c?.type==='場面')found.add(c);else if(c)queue.push(c.id)
+ }
+ return orderedScenes().filter(c=>found.has(c))
+}
 function table(){
- return field('filter',u.filter,'絞り込み')+'<div class="scroll"><table id="list"><thead><tr><th>場面</th><th>出ている人</th><th>伝えること</th><th>本文の文字数</th></tr></thead><tbody>'+rows()+'</tbody></table></div>'
+ let kind=listKind(),kinds=listKinds.map(([k,l],i)=>[k,l,i,d.cards.filter(c=>c.type===k).length]).filter(t=>t[3]||!t[2])
+ let tabs=kinds.length>1?'<div class="row listKinds">'+kinds.map(([k,l,i,n])=>btn('listKind:'+i,l+' '+n,k===kind)).join('')+'</div>':''
+ if(kind!=='場面')return tabs+field('filter',u.filter,'絞り込み')+'<div class="scroll"><table id="list" class="others"><thead><tr><th>'+listKinds.find(t=>t[0]===kind)[1]+'</th><th>'+(kind==='人物'?'出ている場面':'つながる場面')+'</th></tr></thead><tbody>'+rows()+'</tbody></table></div>'
+ return tabs+field('filter',u.filter,'絞り込み')+'<div class="scroll"><table id="list"><thead><tr><th>場面</th><th>出ている人</th><th>伝えること</th><th>本文の文字数</th></tr></thead><tbody>'+rows()+'</tbody></table></div>'
 }
 function rows(){
+ let kind=listKind()
+ if(kind!=='場面')return d.cards.filter(c=>c.type===kind).map(c=>{
+  let list=reached(c),title=c.text||!c.title?'text':'title'
+  if(![c[title],...list.map(name)].join('\n').includes(u.filter||''))return ''
+  return '<tr><td>'+field('c:'+c.id+':'+title,c[title],'',1)+'</td><td>'+list.map(t=>namedButton('go:'+t.id,briefName(name(t),16),name(t))).join('')+'</td></tr>'
+ }).join('')
  return orderedScenes().map(c=>{
   let title=c.peak||!c.title?'text':'title',cast=(c.cast||[]).join('、'),show=c.show.join('\n'),count=[...c.body].length
   if(![c[title],cast,show,count].join('\n').includes(u.filter||''))return ''
@@ -3446,6 +3468,7 @@ function run(action){
   }
   return
  }
+ case 'listKind':u.listKind=listKinds[i][0];break
  case 'readThrough':return readThrough()
  case 'readScene':$('#dlg').close();selectCard(a);u.right=true;render();resumeBody(true);return
  case 'go':selectCard(a);u.right=true;u.full=false;render();fit(true);resumeBody(true);return

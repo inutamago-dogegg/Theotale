@@ -55,7 +55,7 @@ function words([all,reply]){
 ;(async()=>{
  const data=fs.mkdtempSync(path.join(os.tmpdir(),'theotale-words-'))
  fs.mkdirSync(path.join(data,'local'));fs.copyFileSync(path.join(__dirname,'test-story.json'),path.join(data,'local/samples.json'))
- const server=spawn(process.execPath,[path.join(root,'mocks/Theotale-Trial-Agent.cjs')],{env:{...process.env,THEOTALE_PORT:port,THEOTALE_DATA:data},stdio:'ignore'})
+ const server=spawn(process.execPath,[path.join(root,'mocks/Theotale-Trial-Agent.cjs')],{env:{...process.env,THEOTALE_PORT:port,THEOTALE_DATA:data,THEOTALE_CODEX:path.join(data,'none'),THEOTALE_AGY:path.join(data,'none')},stdio:'ignore'})
  const browser=await chromium.launch(process.platform==='win32'?{channel:'msedge'}:{})
  let failed=0
  try{

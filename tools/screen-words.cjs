@@ -30,6 +30,7 @@ const states=[
  ['資料',1,p=>act(p,'docs')],
  ['設定',1,p=>act(p,'other')],
  ['検索',1,p=>act(p,'search')],
+ ['案の違い',1,async p=>{await p.evaluate(()=>{const id=mock.state().cards.find(c=>c.peak).id;mock.run('planNew');mock.run('go:'+id)});await p.locator('.manuscript textarea').fill('千代に、見る係を永遠に渡すと決める。');await act(p,'plans');await act(p,'compare')}],
 ]
 function words([all,reply]){
  const saved=JSON.stringify(window.mock?.state()||''),mine=t=>saved.includes(JSON.stringify(t).slice(1,-1))||reply.includes(t.replace(/^✓ /,''))
@@ -40,7 +41,7 @@ function words([all,reply]){
   // 作者が書いた物と、選んだ値は数えない
   if(e.closest('script,style,option,datalist,textarea,svg,[data-card],.support,.schedule,.mirror,table,#prompt')||!seen(e))continue
   const own=[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').replace(/\s+/g,' ').trim()
-  if(sentence(own,e)&&!e.closest('#told'))out.add(own)
+  if(sentence(own,e)&&!e.closest('#told,.planTable td'))out.add(own)
   if(e.placeholder&&!e.value&&sentence(e.placeholder,e))out.add(e.placeholder)
  }
  for(const e of document.querySelectorAll('textarea'))if(seen(e)&&e.placeholder&&!e.value&&sentence(e.placeholder,e))out.add(e.placeholder)

@@ -302,6 +302,7 @@ body>div#app>header{gap:3px;padding:4px 6px}
 #story .wayLine button{display:flex;gap:7px;padding:8px 10px;background:#fff;border:1px solid #9fbdb2;box-shadow:0 1px 2px #14282514}#story .wayLine button::before{content:"＋";color:#17675e;font-weight:600}#story .wayLine button:hover{border-color:#17675e;background:#eef7f2}
 #story .wayLine button.on{background:#e0efe8;border-color:#e0efe8;box-shadow:none;color:#1f4d45}#story .wayLine button.on::before{content:"✓"}
 .wayList .waiting h2{color:#5c6f69;font-weight:400;animation:waiting 1.6s ease-in-out infinite alternate}@keyframes waiting{to{opacity:.35}}@media(prefers-reduced-motion:reduce){.wayList .waiting h2{animation:none}}
+.wayUnsure small{white-space:nowrap}.wayUnsure{display:flex;align-items:center;gap:8px;margin:4px 0}
 #story .hypothesis button{color:#783d12;border-color:#dfb27c}
 #askActions{margin:8px 0 14px}
 #ask .choices button::before{content:"○";margin-right:7px;color:#6b827c}#ask .choices button.on{background:#e0efe8;color:#14473f;font-weight:600}#ask .choices button.on::before{content:"◉";color:#17675e}#ask [data-act=send],#ask #askActions>[data-act=other]{width:100%;padding:10px;font-weight:600}
@@ -2697,7 +2698,7 @@ function showWays(page){
    return '<div class="wayLine '+(l.if?'hypothesis':'')+'">'+btn('wayPut:'+i+'-'+n,l.text,used).replace('<button ','<button title="ここまで盤面に置く" ')+'</div>'
   }).join('')
   return '<section><h2>'+esc(s.heading)+'</h2>'+rows+
-   (s.title?'<div class="wayWork">'+cover({...s,id},true)+'<div>'+btn('wayWork:'+i,s.title)+'<small>'+esc([s.作者,s.year].filter(Boolean).join(' ・ '))+(webURL(s.official)?' '+outLink(s.official,'公式サイト'):'')+'</small>':'<div><div>')+
+   (s.title?'<div class="wayWork">'+cover({...s,id},true)+'<div>'+btn('wayWork:'+i,s.title)+'<small>'+esc([s.作者,s.year].filter(Boolean).join(' ・ '))+(webURL(s.official)?' '+outLink(s.official,'公式サイト'):'')+'</small>'+(s.checked||activeJob(page.job)||page.job.pasted?'':'<div class="wayUnsure">'+unsure+btn('retry:'+id,'確かめ直す')+'</div>'):'<div><div>')+
    (hidden?btn('wayReveal:'+i,'核心に触れる内容'):[s.借りた手,s.だから人は].filter(Boolean).map(v=>'<p>'+esc(v)+'</p>').join(''))+'</div></div>'+
    (s.決めること?'<p class="decide"><small>決めること</small>'+esc(s.決めること)+'</p>':'')+
    (rows?'<div class="wayNext">'+btn('wayNext:'+i,'この先を広げる')+btn('wayStory:'+i,'あらすじにする')+'</div>':'')+'</section>'
@@ -3121,7 +3122,7 @@ async function request(action){
   if(input?.story){
    let id=uid(),story=input.ways&&typeof parseWays==='function'?parseWays(response):{raw:response,steps:response.split(/\r?\n/).map(t=>t.trim()).filter(Boolean),questions:[],paths:[],sources:[]}
    ;(u.replies??=[]).push(response);save()
-   return readStory({id,input:{...input,origin,work:workId},result:{story}})
+   return readStory({id,pasted:true,input:{...input,origin,work:workId},result:{story}})
   }
   if(input?.attempts){
    before('','抜け道の返事を保存')

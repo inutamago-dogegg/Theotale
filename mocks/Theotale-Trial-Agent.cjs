@@ -747,7 +747,7 @@ async function execute(j){
    text.catch(()=>{})
    const early=writer(j)==='Gemini'?ask('Gemini',text):null
    early?.catch(()=>{})
-   const only='\n\n今回は三つでなく、次の向きの広げ方を一つだけ返す。\n向き：'+turn
+   const only='\n\n今回は三つでなく、次の向きの広げ方を一つだけ返す。\n向き：'+turn+(i<2?'\n「もし」で決まりを足さず、思いつきの文だけから始める':'')
    try{
     const refs=clean(await ask('Codex','次の依頼のうち、参考作品の検索だけを行う。この向きに手が効く作品を一つ選び、実際に開いたページのURLと事実、分析を分けて返す。候補は三つまでで決める。創作はしない。題材の近さではなく、手が効いた作品を選び、その手を一文で言う。\n'+prompt+only,{search:true,collect:true,timeout:900000}))
     if(!refs)throw Error()
@@ -763,9 +763,12 @@ async function execute(j){
     story.waiting=story.waiting.filter(n=>n!==i)
     update(story.sources.length+'つ目が届きました')
     const opened=new Set(),one={sources:[source]}
-    const checked=await ask('Codex',factRequest(one),{search:true,collect:true,timeout:480000,opened})
-    if(stopped())return
-    applyChecks(one,checked,opened)
+    // 照合だけが止まっても、届いた案は残す
+    for(let n=0;n<2&&one.sources.some(s=>!s.checked);n++){
+     try{applyChecks(one,await ask('Codex',factRequest(one),{search:true,collect:true,timeout:300000,opened}),opened)}
+     catch(e){log('-','照合 '+(e.message==='timeout'?'時間切れ':'失敗'))}
+     if(stopped())return
+    }
     const seen={},done=one.sources[0]
     if(done?.official&&!await checkedLink(done.official,seen)&&[404,410].includes(seen.status))delete done.official
     if(stopped())return
@@ -782,7 +785,6 @@ async function execute(j){
    provider=e.provider||provider;throw e
   }
   j.result={story}
-  if(!story.sources.every(s=>s.checked))return finish('まだ確かめていません。もう一度頼めます。')
   progress(j,'返事が届きました','done')
  }
  try{
@@ -844,7 +846,7 @@ async function execute(j){
          if(stopped())return
          settleShelf(j)
         }
-        if(!complete)return finish('まだ確かめていません。もう一度頼めます。')
+        if(!complete&&!input.ways)return finish('まだ確かめていません。もう一度頼めます。')
         const revised=out.match(/^読み直したあらすじ[：:][ \t　]*(.+)$/m)?.[1]?.trim().replace(/\s*¶\s*/g,'\n\n')
         if(revised&&j.result.story.summary)j.result.story.summary=revised
        }
@@ -954,7 +956,7 @@ const server=http.createServer(async(req,res)=>{
      else stops.get(x.id)?.()
      return send(true)
     case '/retry':
-     if(!job||!['interrupted','error','cancelled'].includes(job.status))throw Error()
+     if(!job||!(['interrupted','error','cancelled'].includes(job.status)||job.status==='done'&&job.input.ways&&job.result?.story?.sources.some(s=>!s.checked)))throw Error()
      enqueue({...job,input:x.writer==='Codex'?{...job.input,writer:'Codex'}:job.input,
       ...(x.writer==='Codex'?{writePrompt:undefined,searchPrompt:undefined}:{}),
       retryPrompt:undefined,end:undefined,started:undefined,history:[...job.history],items:[...job.items]});return send(job.id)

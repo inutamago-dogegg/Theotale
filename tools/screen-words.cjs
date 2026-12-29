@@ -24,7 +24,7 @@ const states=[
  ['見せる順',1,p=>act(p,'view:3')],
  ['通しで読む',1,async p=>{await act(p,'view:3');await act(p,'readThrough')}],
  ['見せる順の名前',1,async p=>{await act(p,'view:3');await act(p,'routes')}],
- ['続けて書く',1,async p=>{await act(p,'view:0');await act(p,'notes')}],
+ ['箇条書き',1,async p=>{await act(p,'view:0');await act(p,'notes')}],
  ['AIに頼む',1,async p=>{await act(p,'view:0');await scene(p);await act(p,'ai')}],
  ['広げ方',1,async p=>{await act(p,'view:0');await scene(p);await act(p,'ai');await p.locator('#ask button',{hasText:'根拠に広げる'}).click();await p.locator('#ask summary',{hasText:'返事を貼り付ける'}).click();await p.locator('[data-field=answer]').fill(waysReply);await act(p,'answer')}],
  ['資料',1,p=>act(p,'docs')],
@@ -40,7 +40,7 @@ function words([all,reply]){
   // 作者が書いた物と、選んだ値は数えない
   if(e.closest('script,style,option,datalist,textarea,svg,[data-card],.support,.schedule,.mirror,table,#prompt')||!seen(e))continue
   const own=[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').replace(/\s+/g,' ').trim()
-  if(sentence(own,e)&&!own.includes(' → '))out.add(own)
+  if(sentence(own,e)&&!e.closest('#told'))out.add(own)
   if(e.placeholder&&!e.value&&sentence(e.placeholder,e))out.add(e.placeholder)
  }
  for(const e of document.querySelectorAll('textarea'))if(seen(e)&&e.placeholder&&!e.value&&sentence(e.placeholder,e))out.add(e.placeholder)

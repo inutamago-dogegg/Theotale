@@ -303,6 +303,8 @@ body>div#app>header{gap:3px;padding:4px 6px}
 #story .wayLine button.on{background:#e0efe8;border-color:#e0efe8;box-shadow:none;color:#1f4d45}#story .wayLine button.on::before{content:"✓"}
 #story .hypothesis button{color:#783d12;border-color:#dfb27c}
 #askActions{margin:8px 0 14px}
+#ask .choices button::before{content:"○";margin-right:7px;color:#6b827c}#ask .choices button.on{background:#e0efe8;color:#14473f;font-weight:600}#ask .choices button.on::before{content:"◉";color:#17675e}#ask [data-act=send],#ask #askActions>[data-act=other]{width:100%;padding:10px;font-weight:600}
+.wayHead{margin-bottom:10px}.wayHead span{flex:1;min-width:0;color:#4c625b}.project details>summary{list-style:none;padding:6px 10px;border-radius:6px;font-weight:700}.project details>summary:hover{background:#e6efea}#dlg .row>[data-act=import]{margin-left:0}
 #dlg.firstPage{width:100vw;max-width:none;height:100vh;max-height:none;margin:0;border-radius:0;padding:max(24px,14vh) max(24px,calc(50vw - 400px)) 24px;background:#fffef9}
 .first{display:flex;gap:8px;margin:8px 0 26px}.first input{flex:1;min-width:0;padding:12px 14px;font-size:var(--heading)}.first button{white-space:nowrap;padding-inline:16px}
 </style>
@@ -552,8 +554,8 @@ function projectList(){
  flush()
  let list=[...works.values()].sort((a,b)=>b.date-a.date)
  modal('新しい作品','<div class="sparks">'+sparks.map(([t],i)=>btn('firstSpark:'+i,t,i===firstSpark)).join('')+'</div><div class="first">'+field('first',readCache('tt-first')||'',sparks[firstSpark][1])+btn('begin','書き始める',true)+'</div>'+
- '<div class="row"><h3>'+(list.length?'作品':'')+'</h3>'+btn('import','保存した作品を開く')+(online?'':btn('connectLocal','起動したTheotaleと合わせる'))+'</div>'+list.map(w=>'<div class="project">'+(w.deleted?esc(w.title)+btn('restoreWork:'+w.id,'捨てた作品を戻す'):
- '<button data-act="switch:'+w.id+'">'+(w.state?thumbnail(w.state.alt&&w.state.other||w.state.base):'<span data-thumb="'+w.id+'"></span>')+'<b>'+esc(w.title)+'</b><small>'+esc(new Date(w.date).toLocaleString('ja-JP'))+'</small>'+esc(w.peak)+'</button><details><summary>…</summary>'+(s&&w.id===workId?btn('planNew','別の案を作る')+btn('commands','やりたいことを入力'):'')+btn('rename:'+w.id,'題を変える')+btn('export:'+w.id,'ファイルに保存')+btn('trashWork:'+w.id,'捨てる')+'</details>')+'</div>').join('')+(books.length?'<div class="row"><h3>見本</h3></div><div class="grid covers">'+covers().replaceAll('resetSample:','load:sample')+'</div>':''))
+ '<div class="row"><h3>'+(list.length?'作品':'')+'</h3>'+btn('import','ファイルから開く')+(online?'':btn('connectLocal','起動したTheotaleと合わせる'))+'</div>'+list.map(w=>'<div class="project">'+(w.deleted?esc(w.title)+btn('restoreWork:'+w.id,'捨てた作品を戻す'):
+ '<button data-act="switch:'+w.id+'">'+(w.state?thumbnail(w.state.alt&&w.state.other||w.state.base):'<span data-thumb="'+w.id+'"></span>')+'<b>'+esc(w.title)+'</b><small>'+esc(new Date(w.date).toLocaleString('ja-JP',{dateStyle:'medium',timeStyle:'short'}))+'</small>'+(w.peak===w.title?'':esc(w.peak))+'</button><details><summary>…</summary>'+(s&&w.id===workId?btn('planNew','別の案を作る')+btn('commands','やりたいことを入力'):'')+btn('rename:'+w.id,'題を変える')+btn('export:'+w.id,'ファイルに保存')+btn('trashWork:'+w.id,'捨てる')+'</details>')+'</div>').join('')+(books.length?'<div class="row"><h3>見本</h3></div><div class="grid covers">'+covers().replaceAll('resetSample:','load:sample')+'</div>':''))
  $('#dlg').classList.toggle('firstPage',!s)
  for(let el of all('[data-thumb]'))api('get',{id:el.dataset.thumb}).then(w=>{if(el.isConnected&&w?.state)el.outerHTML=thumbnail(w.state.alt&&w.state.other||w.state.base)}).catch(()=>{})
  if(!s){$('#dlg [data-act=close]')?.remove();$('#dlg').oncancel=e=>{if(!s)e.preventDefault()}}
@@ -1532,7 +1534,7 @@ function writer(c){
  if(doc(c.ref)?.steps)return top+finding(doc(c.ref))
  if(c.ref)return top+btn('source:'+c.id,'元の箇所へ')+'<div class="paper">'+esc(c.text)+'</div>'+f('interpret','自分はどう読んだか',3)+f('lie','この作品だけの決まり',3)+btn('use','使う場面を選ぶ')+btn('showUses:'+c.id,'使っている場面を見る')
  let tags=(k,l,values)=>'<div class="chips"><small>'+l+'</small>'+values.map((v,i)=>btn('untag:'+k+':'+i,v+' を外す')).join('')+btn('tag:'+k,k==='memory'?'覚えていることを足す':'持ち物を足す')+'</div>'
- return top+phrases(c)+(c.type==='場面'?'<div class="row castRow"><div id="cast">'+castBar(c)+'</div>'+btn('toggleKnown','知っていること',showKnown)+'</div>':'')+(c.type==='場面'?'<div id="lead">'+bodyLead(c)+'</div>':field('c:'+c.id+':text',c.text,'',1).replace('<textarea ','<textarea class="firstLine" '))+'<div class="writing"><div class="manuscript"><div id="ink"></div>'+field('c:'+c.id+':body',c.body,'',12)+'</div>'+(c.type==='場面'?'<div id="beforeScene"'+(showKnown?'':' hidden')+'>'+beforeScene(c)+'</div>':'')+'</div><div id="tools" hidden>'+'<span id="learnTools">'+(c.type==='場面'?learnTools(c):'')+'</span>'+btn('tell','これで伝える')+btn('link','設定に結ぶ')+btn('lookup','資料を探す')+btn('phrase','AIに頼む')+'</div>'+
+ return top+phrases(c)+(c.type==='場面'?'<div class="row castRow"><div id="cast">'+castBar(c)+'</div>'+btn('toggleKnown','人物が知っていること',showKnown)+'</div>':'')+(c.type==='場面'?'<div id="lead">'+bodyLead(c)+'</div>':field('c:'+c.id+':text',c.text,'',1).replace('<textarea ','<textarea class="firstLine" '))+'<div class="writing"><div class="manuscript"><div id="ink"></div>'+field('c:'+c.id+':body',c.body,'',12)+'</div>'+(c.type==='場面'?'<div id="beforeScene"'+(showKnown?'':' hidden')+'>'+beforeScene(c)+'</div>':'')+'</div><div id="tools" hidden>'+'<span id="learnTools">'+(c.type==='場面'?learnTools(c):'')+'</span>'+btn('tell','これで伝える')+btn('link','設定に結ぶ')+btn('lookup','資料を探す')+btn('phrase','AIに頼む')+'</div>'+
  c.links.filter(l=>l.review).map(l=>'<p class="bad">要確認 ・ '+esc(l.quote)+'</p>').join('')+
  (c.type==='場面'?'<div id="told">'+told(c)+'</div><details><summary>前提、記憶、持ち物</summary><div class="chips"><small>先に知ってほしいこと</small>'+c.needs.map((n,i)=>btn('condition:'+i,(hiddenFact(n)?'伝えないと決めた ・ ':'')+n.text)).join('')+btn('addNeed','＋')+'</div>'+
  f('text','カードの一文',2)+tags('memory','人物の記憶',words(c.memory))+tags('items','持ち物',words(c.items))+(c.review?btn('review','見直した'):'')+'</details>':(c.type==='情報'?f('belief','それまでは、こう思わせておく',2)+btn('chooseScene:'+c.id,'思わせる場面')+btn('revealScene:'+c.id,'明かす場面'):'')+(['情報','設定'].includes(c.type)?btn('showUses:'+c.id,'使っている場面を見る'):'')+(c.type==='情報'?btn('hideFact',c.hide?'伝え方を戻す':'伝えないと決める'):''))
@@ -2690,7 +2692,7 @@ function showWays(page){
   const hidden=s.spoiler&&!page.revealed?.has(s.sourceIndex)
   const rows=s.lines.map((l,n)=>{
    const used=d.cards.some(c=>c.wayKey===id+'-'+s.sourceIndex+'-'+n)
-   return '<div class="wayLine '+(l.if?'hypothesis':'')+'">'+btn('wayPut:'+i+'-'+n,l.text,used)+'</div>'
+   return '<div class="wayLine '+(l.if?'hypothesis':'')+'">'+btn('wayPut:'+i+'-'+n,l.text,used).replace('<button ','<button title="ここまで盤面に置く" ')+'</div>'
   }).join('')
   return '<section><h2>'+esc(s.heading)+'</h2>'+rows+
    (s.title?'<div class="wayWork">'+cover({...s,id},true)+'<div>'+btn('wayWork:'+i,s.title)+'<small>'+esc([s.作者,s.year].filter(Boolean).join(' ・ '))+(webURL(s.official)?' '+outLink(s.official,'公式サイト'):'')+'</small>':'<div><div>')+
@@ -2699,7 +2701,7 @@ function showWays(page){
    (rows?'<div class="wayNext">'+btn('wayNext:'+i,'この先を広げる')+btn('wayStory:'+i,'あらすじにする')+'</div>':'')+'</section>'
  }).join('')
  const old=page.querySelector('.wayList'),left=old?.scrollLeft,top=old?.scrollTop
- page.innerHTML='<div class="row">'+storyVersions(page.job)+'</div><div class="wayList">'+(body||(!t.removed?(t.raw.includes('【結末】')?'<details><summary>核心に触れる内容</summary><p>'+esc(t.raw)+'</p></details>':'<p>'+esc(t.raw)+'</p>'):''))+'</div>'
+ page.innerHTML='<div class="row wayHead"><b>広げ方</b><span>'+esc(briefName(name(get(page.job.input.origin)||{text:''})||'',40))+'</span>'+storyVersions(page.job)+'</div><div class="wayList">'+(body||(!t.removed?(t.raw.includes('【結末】')?'<details><summary>核心に触れる内容</summary><p>'+esc(t.raw)+'</p></details>':'<p>'+esc(t.raw)+'</p>'):''))+'</div>'
  page.lastElementChild.scrollTo(left||0,top||0)
 }
 function openWay(s,jobId){
@@ -2866,7 +2868,7 @@ function askActions(){
  let el=$('#askActions')
  if(!el||el.dataset.ready===String(available()))return
  el.dataset.ready=String(available())
- el.innerHTML=available()?btn('send','頼む',true):(connected?btn('other',selectedWriter+'につなぐ',true):'')+btn('copyAI','送る文をコピー')+'<details><summary>返事を貼り付ける</summary>'+field('answer',u.askDrafts[$('#ask').origin].answer||'','返事',4)+btn('answer','返事を見る')+'</details>'
+ el.innerHTML=available()?btn('send','頼む',true):(connected?btn('other',selectedWriter+'につなぐ',true):'')+'<details><summary>'+(connected?'ほかのAIに自分で頼む':'自分のAIに頼む')+'</summary>'+btn('copyAI','送る文をコピー')+field('answer',u.askDrafts[$('#ask').origin].answer||'','返事',4)+btn('answer','返事を見る')+'</details>'
 }
 function countContext(){
  let box=$('#ask'),draft=u.askDrafts[box.origin]
@@ -3494,7 +3496,7 @@ function duplicate(data,offset=30){
  d.cards.push(...a.cards);for(let e of a.edges)d.edges.push({...e,id:uid(),a:ids.get(e.a),b:ids.get(e.b)});u.sel=a.cards.map(c=>c.id)
 }
 let at
-const commands={get research(){return nearTitle()},other:'設定',planNew:'別の案を作る',plans:'案を切り替える',compare:'案の違いを見る',map:'小さな地図',wheel:'ホイール',new:'場面を作る',docs:'資料',body:'本文を開く',widen:'本文を大きく・横に戻す',fit:'全部を画面に収める',focus:'選んだカードへ寄る',frame:'選んだカードを囲んでまとめる',notes:'箇条書き',ai:'AIに頼む',search:'作品内を検索',undo:'元に戻す',redo:'やり直す',import:'保存した作品を開く',...Object.fromEntries(views.slice(0,4).map((v,i)=>['view:'+i,i?v:'盤面']))}
+const commands={get research(){return nearTitle()},other:'設定',planNew:'別の案を作る',plans:'案を切り替える',compare:'案の違いを見る',map:'小さな地図',wheel:'ホイール',new:'場面を作る',docs:'資料',body:'本文を開く',widen:'本文を大きく・横に戻す',fit:'全部を画面に収める',focus:'選んだカードへ寄る',frame:'選んだカードを囲んでまとめる',notes:'箇条書き',ai:'AIに頼む',search:'作品内を検索',undo:'元に戻す',redo:'やり直す',import:'ファイルから開く',...Object.fromEntries(views.slice(0,4).map((v,i)=>['view:'+i,i?v:'盤面']))}
 function results(q,cmd){
  if(cmd)return Object.entries(commands).filter(([k,v])=>v.includes(q)).map(([k,v])=>btn(k,v)).join('')
  let hits=[]
@@ -3513,7 +3515,7 @@ function results(q,cmd){
 const otherName=()=>s.otherName||'別の案 1'
 function planMenu(){
  modal('案','<div class="menuList">'+btn('plan:base','元の案',!s.alt)+(s.other?btn('plan:other',otherName(),!!s.alt):'')+(s.shelved||[]).map((a,i)=>btn('plan:'+i,a.name)).join('')+btn('planNew','＋ 別の案')+'</div>'+
- (s.other?'<div class="row planUse">'+btn('compare','違いを見る')+(s.alt?btn('planTake','元の案にする')+btn('planName','名前を変える')+btn('planDrop','捨てる'):'')+'</div>':''))
+ (s.other?'<div class="row planUse">'+btn('compare','違いを見る')+(s.alt?btn('planTake','元の案と入れ替える')+btn('planName','名前を変える')+btn('planDrop','捨てる'):'')+'</div>':''))
 }
 function planAction(k,id){
  const shelf=()=>{if(s.other)(s.shelved??=[]).push({name:otherName(),work:s.other})}
@@ -3591,7 +3593,7 @@ function compare(){
  if(told.length)rows+='<tr class="planCard"><th colspan="3">受け手が知る場面</th></tr>'+told.map(id=>row((now.told[id]||was.told[id]).name,was.told[id]?.at||'',now.told[id]?.at||'')).join('')
  if(was.order!==now.order)rows+='<tr class="planCard"><th colspan="3">見せる順</th></tr><tr><th></th><td class="paperText">'+esc(was.order)+'</td><td class="paperText">'+esc(now.order)+'</td></tr>'
  modal('案の違い',rows?'<table class="planTable"><thead><tr><th></th><th>元の案</th><th>'+esc(otherName())+'</th></tr></thead><tbody>'+rows+'</tbody></table>':'<p>同じ内容</p>')
- $('#dlg').insertAdjacentHTML('beforeend','<div class="row planUse">'+btn('plan:base','元の案で続ける')+btn('plan:other',otherName()+'で続ける')+btn('planTake',otherName()+'を元の案にする')+'</div>')
+ $('#dlg').insertAdjacentHTML('beforeend','<div class="row planUse">'+btn('plan:base','元の案で続ける')+btn('plan:other',otherName()+'で続ける')+btn('planTake','元の案と入れ替える')+'</div>')
 }
 function otherOptions(){
  return preferences()+'<div class="row pref"><span>AIに送った記録</span>'+btn('history','開く')+'</div>'

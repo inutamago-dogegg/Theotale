@@ -1450,6 +1450,11 @@ function sceneSteps(c){
 function readThrough(){
  let list=active().steps.map(get).filter(Boolean)
  modal(active().name,'<div class="reading">'+list.map((c,i)=>'<article data-act="readScene:'+c.id+'"><small>'+(i+1)+'　'+esc(c.title||(!c.body||c.body.startsWith(c.text)?'':briefName(c.text,30)))+'</small><p class="'+(c.body?'':'unwritten')+'">'+esc(c.body||c.text)+'</p></article>').join('')+'</div>')
+ $('#dlg h2').insertAdjacentHTML('afterend',btn('copyThrough','全部コピー'))
+}
+async function copyThrough(){
+ let text=active().steps.map(get).filter(Boolean).map(c=>(c.title?c.title+'\n\n':'')+(c.body||c.text)).join('\n\n\n')
+ try{await navigator.clipboard.writeText(text);$('[data-act=copyThrough]').textContent='コピー済み'}catch{modal('選んでコピー',field('copy',text,'本文',10));$('#dlg textarea').select()}
 }
 function writer(c){
  let f=(k,l,n=0)=>'<label>'+l+field('c:'+c.id+':'+k,cell(c,k),l,n)+'</label>'
@@ -3469,6 +3474,7 @@ function run(action){
   return
  }
  case 'listKind':u.listKind=listKinds[i][0];break
+ case 'copyThrough':return copyThrough()
  case 'readThrough':return readThrough()
  case 'readScene':$('#dlg').close();selectCard(a);u.right=true;render();resumeBody(true);return
  case 'go':selectCard(a);u.right=true;u.full=false;render();fit(true);resumeBody(true);return

@@ -302,7 +302,7 @@ body>div#app>header{gap:3px;padding:4px 6px}
 .wayList>section{flex:1 0 min(310px,95%);min-width:0;padding:0 8px 32px;border-left:1px solid #cad8cf}
 .wayList button{margin:4px 0;line-height:1.6}
 #story .wayList h2{font-size:16px;line-height:1.5;margin:0 0 6px;padding:0;min-height:3em}#story .wayLine{margin:0 0 6px;padding:0}#story .wayLine button{display:block;width:100%;text-align:left;margin:0}.wayWork{display:flex;gap:10px;margin:14px 0 0;padding-top:12px;border-top:1px solid #dfe8e2}.wayWork>div{flex:1;min-width:0}.wayWork button{font-weight:600;margin:0}.wayWork small{display:block;margin:2px 0 6px}.wayWork .row{gap:0}#story .wayWork p{margin:3px 0;font-size:var(--ui);line-height:1.6}#story .wayList .decide{margin:14px 0 8px;font-size:var(--ui);line-height:1.6}.decide small{display:block;color:#5c6f69}#story .wayNext{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}#story .wayNext button{width:auto}
-.wayList .hypothesis button{color:#783d12;background:#ffebca}
+.wayList .hypothesis button:not(.on){color:#783d12;background:#ffebca}
 </style>
 <div id="warning" role="alert"></div><div id="jobs"></div><div id="app"></div><dialog id="dlg"></dialog><div id="toast"></div><div id="menu" hidden></div>
 <script>
@@ -1623,6 +1623,7 @@ function jobButtons(j){
 }
 function progressBar(){
  let running=historyJobs.filter(activeJob),j=running.find(j=>j.status==='running')||running[0]||historyJobs.reduce((last,t)=>!last||noticeTime(t)>=noticeTime(last)?t:last,null)
+ if(!running.length&&j&&$('#story')?.job.id===j.id)cache('tt-dismiss-'+j.id,noticeTime(j))
  let bar=$('#jobs');if(!j||!running.length&&readCache('tt-dismiss-'+j.id)===noticeTime(j)){bar.innerHTML='';bar.dataset.html='';return}
  let seconds=Math.max(0,Math.floor(((j.end||Date.now())-(j.started||j.created))/1000))
  let place=jobPlace(j),showName=j.kind==='story'||activeJob(j)||j.research||!(j.status==='done'||j.ready||j.items.length)
@@ -2711,6 +2712,13 @@ function planWay(cards,origin,keys,width){
   return prev={wayKey:key,x,y,width}
  })
 }
+// 置く行。前の返事から広げた時は、盤面に残る最後の行の続きから始める
+function wayRows(cards,before,own){
+ const lines=(job,source,count)=>source.lines.slice(0,count).map((l,j)=>({key:job+'-'+source.sourceIndex+'-'+j,text:l.text,job,source}))
+ const past=before.flatMap(b=>lines(b.job,b.source))
+ const last=past.findLastIndex(r=>cards.some(c=>c.wayKey===r.key))
+ return [...past.slice(Math.max(0,last)),...lines(own.job,own.source,own.count)]
+}
 function showWays(page){
  const {id,result:{story:t}}=page.job
  page.className='ways'
@@ -2751,13 +2759,13 @@ function wayAction(k,arg){
  if(k==='wayWork')return openWay(s,id)
  if(k==='wayReveal'){(page.revealed??=new Set()).add(s.sourceIndex);return showWays(page)}
  if(k==='wayPut'){
-  const keys=s.lines.slice(0,n+1).map((_,j)=>id+'-'+s.sourceIndex+'-'+j)
-  const plan=planWay(d.cards.map(c=>({id:c.id,wayKey:c.wayKey,x:c.x,y:c.y,width:w(c),height:h(c)})),get(x.anchor)?x.anchor:x.origin,keys,W)
+  const lines=wayRows(d.cards,x.before||[],{job:id,source:s,count:n+1})
+  const plan=planWay(d.cards.map(c=>({id:c.id,wayKey:c.wayKey,x:c.x,y:c.y,width:w(c),height:h(c)})),get(x.anchor)?x.anchor:x.origin,lines.map(l=>l.key),W)
   if(plan.every(c=>c.id))return
   before('','だから')
-  let prev=get(x.anchor)||get(x.origin)
+  let prev=plan[0].id?null:get(x.anchor)||get(x.origin)
   for(const [j,p] of plan.entries()){
-   let c=p.id?get(p.id):{...card(p.x,p.y,'',s.lines[j].text.replace(/^だから[、,， ]*/,''),'未定'),wayKey:p.wayKey,wayJob:id,waySource:s.title?copy(s):undefined}
+   let c=p.id?get(p.id):{...card(p.x,p.y,'',lines[j].text.replace(/^だから[、,， ]*/,''),'未定'),wayKey:p.wayKey,wayJob:lines[j].job,waySource:lines[j].source.title?copy(lines[j].source):undefined}
    if(!p.id)d.cards.push(c)
    // 箇条書き行から広げた分は、同じ行の下にも並べる
    let rows=d.notes||[],at=prev&&!p.id?rows.findIndex(row=>row.card===prev.id):-1
@@ -2774,8 +2782,7 @@ function wayAction(k,arg){
   u.z=Math.max(.1,Math.min(1,(space-36)/w(prev)));u.x=16-prev.x*u.z;u.y=90-prev.y*u.z;transform();save();return
  }
  const fixed=[...x.fixed||[],...s.lines.map(l=>l.text)]
- const anchor=d.cards.find(c=>c.wayKey===id+'-'+s.sourceIndex+'-'+(s.lines.length-1))?.id
- return submit('ideas',{...storyRequest(x.request,x.data,x.origin,x.extra,fixed,k==='wayNext'),origin:x.origin,anchor}).catch(e=>warn(e.message))
+ return submit('ideas',{...storyRequest(x.request,x.data,x.origin,x.extra,fixed,k==='wayNext'),origin:x.origin,anchor:x.anchor,before:[...x.before||[],{job:id,source:s}]}).catch(e=>warn(e.message))
 }
 function readStory(job){
  const {input:x,result:{story:t}}=job,c=get(x.origin)

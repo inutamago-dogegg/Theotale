@@ -13,13 +13,15 @@ const after=['配る人の手元ばかり見てしまう','載らない一人を
 const waysReply=ways.map(([head,lines,title,by,move,ask],i)=>'## 広げ方'+(i+1)+'：'+head+'\n'+lines.map(l=>'- '+l).join('\n')+'\n### 『'+title+'』\n作者：'+by+'\n年：'+year[i]+'\n媒体：小説\n公式サイト：https://example.com/\n借りた手：'+move+'\n分析: だから人は：'+after[i]+'\n決めること：'+ask).join('\n')
 // 名前、見本を使うか、開く操作
 const states=[
- ['最初',0,async()=>{}],
- ['新しい作品',0,p=>p.locator('button:has-text("新しい作品")').first().click()],
+ ['最初',0,p=>p.evaluate(()=>{books.length=0;projectList()})],
+ ['新しい作品',0,async p=>{await p.locator('[data-field=first]').fill('負けたら引退の試合で、三年生が呼ばれる');await act(p,'begin')}],
  ['盤面',1,p=>act(p,'view:0')],
  ['盤面でカードを選ぶ',1,async p=>{await act(p,'view:0');await scene(p)}],
  ['カードの「…」',1,async p=>{await act(p,'view:0');await scene(p);await act(p,'cardMore')}],
  ['伝えたいことの「…」',1,async p=>{await act(p,'view:0');await fact(p);await act(p,'cardMore')}],
  ['本文',1,async p=>{await act(p,'view:0');await scene(p);await act(p,'body')}],
+ ['本文 知っていること',1,async p=>{await act(p,'view:0');await scene(p);await act(p,'body');await act(p,'toggleKnown')}],
+ ['本文 広げる',1,async p=>{await act(p,'view:0');await scene(p);await act(p,'body');await act(p,'widen')}],
  ['一覧',1,p=>act(p,'view:1')],
  ['見どころから逆算',1,p=>act(p,'view:2')],
  ['見せる順',1,p=>act(p,'view:3')],
@@ -27,11 +29,13 @@ const states=[
  ['見せる順の名前',1,async p=>{await act(p,'view:3');await act(p,'routes')}],
  ['箇条書き',1,async p=>{await act(p,'view:0');await act(p,'notes')}],
  ['AIに頼む',1,async p=>{await act(p,'view:0');await scene(p);await act(p,'ai')}],
+ ['AIに頼む つながっている時',1,async p=>{await act(p,'view:0');await scene(p);await act(p,'ai');await p.evaluate(()=>{connected=true;availability[selectedWriter]='このまま頼めます';askActions()})}],
  ['広げ方',1,async p=>{await act(p,'view:0');await scene(p);await act(p,'ai');await p.locator('#ask button',{hasText:'根拠に広げる'}).click();await p.locator('#ask summary',{hasText:'返事を貼り付ける'}).click();await p.locator('[data-field=answer]').fill(waysReply);await act(p,'answer')}],
  ['資料',1,p=>act(p,'docs')],
  ['設定',1,p=>act(p,'other')],
  ['検索',1,p=>act(p,'search')],
  ['案の違い',1,async p=>{await p.evaluate(()=>{const id=mock.state().cards.find(c=>c.peak).id;mock.run('planNew');mock.run('go:'+id)});await p.locator('.manuscript textarea').fill('千代に、見る係を永遠に渡すと決める。');await act(p,'plans');await act(p,'compare')}],
+ ['作品がある時の最初',0,p=>p.evaluate(()=>{books.length=0;projectList()})],
 ]
 function words([all,reply]){
  const saved=JSON.stringify(window.mock?.state()||''),mine=t=>saved.includes(JSON.stringify(t).slice(1,-1))||reply.includes(t.replace(/^✓ /,''))
@@ -40,7 +44,7 @@ function words([all,reply]){
  const seen=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>1&&r.height>1&&s.visibility!=='hidden'&&s.display!=='none'&&s.opacity!=='0'}
  for(const e of document.querySelectorAll('body *')){
   // 作者が書いた物と、選んだ値は数えない
-  if(e.closest('script,style,option,datalist,textarea,svg,[data-card],.support,.schedule,.mirror,table,#prompt')||!seen(e))continue
+  if(e.closest('.project>button,script,style,option,datalist,textarea,svg,[data-card],.support,.schedule,.mirror,table,#prompt')||!seen(e))continue
   const own=[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').replace(/\s+/g,' ').trim()
   if(sentence(own,e)&&!e.closest('#told,.planTable td'))out.add(own)
   if(e.placeholder&&!e.value&&sentence(e.placeholder,e))out.add(e.placeholder)
@@ -50,6 +54,7 @@ function words([all,reply]){
 }
 ;(async()=>{
  const data=fs.mkdtempSync(path.join(os.tmpdir(),'theotale-words-'))
+ fs.mkdirSync(path.join(data,'local'));fs.copyFileSync(path.join(__dirname,'test-story.json'),path.join(data,'local/samples.json'))
  const server=spawn(process.execPath,[path.join(root,'mocks/Theotale-Trial-Agent.cjs')],{env:{...process.env,THEOTALE_PORT:port,THEOTALE_DATA:data},stdio:'ignore'})
  const browser=await chromium.launch(process.platform==='win32'?{channel:'msedge'}:{})
  let failed=0
@@ -61,7 +66,7 @@ function words([all,reply]){
    page.on('pageerror',e=>{failed=1;console.log('画面の中のエラー',name,e.message)})
    try{
     await page.goto('http://127.0.0.1:'+port+'/');await page.waitForTimeout(500)
-    if(sample){await page.locator('button:has-text("見る係")').first().click();await page.waitForTimeout(500)}
+    if(sample){await page.locator('[data-act="load:sample0"]').first().click();await page.waitForTimeout(500)}
     await open(page);await page.waitForTimeout(350)
     if(shots){fs.mkdirSync(shots,{recursive:true});await page.screenshot({path:path.join(shots,name.replace(/[「」…]/g,'')+'.png')})}
     await page.evaluate(()=>document.querySelectorAll('details').forEach(d=>d.open=true))

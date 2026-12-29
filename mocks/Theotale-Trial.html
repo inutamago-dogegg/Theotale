@@ -119,10 +119,8 @@ section{display:flex;flex-direction:column;gap:9px;padding:10px 13px;overflow:hi
 .mini .card>small.bad{display:block}.fact small.bad{color:#a43816}
 #undoBar{display:flex;flex:none}#undoBar button{width:36px;padding:0;font-size:0}#undoBar button::before{content:'↶';font-size:var(--heading);line-height:1}#undoBar [data-act=redo]::before{content:'↷'}
 button:disabled,button:disabled:hover{background:#f3f4f3;color:#737b77;cursor:default}
-#right.big{inset:8px 10% 48px;display:flex;flex-direction:column}
-#right.big>*{flex:none}
-#right.big .manuscript{flex:1 0 55%;min-height:220px;margin:4px 0}
-.big .manuscript textarea,.big #ink{height:100%;position:absolute;inset:0}
+#right.big{inset:8px 10% 48px}#right{display:flex;flex-direction:column}#right>*{flex:none}#right>.writing{flex:1 0 260px;display:flex;gap:10px;margin:4px 0 8px}.writing .manuscript{flex:1;min-width:0;margin:0}
+#right .manuscript textarea,#right #ink{height:100%;position:absolute;inset:0}.castRow #cast{flex:1;min-width:0}
 #right .title input{min-width:100px}
 .card b,.card .summary,.tiny .card:not(.peak) .summary{display:block;overflow:visible}
 .card,.flow,#ask,td,th,pre{overflow-wrap:anywhere;white-space:normal}
@@ -179,13 +177,10 @@ aside .row>b:first-child{margin-right:auto}
 .card.used{outline:5px solid #cf7829}
 .cast{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
 .cast input{width:142px}
-#beforeScene{float:right;width:36%;margin:9px 0 6px 9px;padding:6px;background:#f0f6f4;font-size:var(--ui);max-height:44vh;overflow:auto}
+#beforeScene{width:36%;padding:6px;background:#f0f6f4;font-size:var(--ui);overflow:auto}#beforeScene[hidden]{display:none}
 #beforeScene button{font-size:var(--ui);text-align:left;white-space:normal;padding:4px}
 #beforeScene b{display:flex;align-items:center;justify-content:space-between;margin-top:8px}#beforeScene>button{display:block;width:100%;background:none;padding:2px 6px}#beforeScene>button:hover{background:#dfeee8}
 #right:has(#beforeScene):not(.big){width:min(710px,60vw)}
-#right:has(#beforeScene) .manuscript{overflow:hidden}
-#right.big:has(#beforeScene){display:block}
-#right.big:has(#beforeScene) .manuscript{height:60vh}
 header{flex-wrap:nowrap}
 @media(max-width:1400px){header{gap:4px;padding-inline:7px}header button[data-act^="view:"]{padding-inline:4px}}
 header button{padding-inline:5px;white-space:nowrap;flex:none}
@@ -275,7 +270,7 @@ dialog:has(.planTable){width:min(1080px,92vw)}.planUse{margin-top:12px;border-to
 .jot>small{flex:none;padding:8px 6px 0;color:#6b827c}#told button{background:none;padding:0 6px;min-height:22px}.addKnown{color:#17675e}#beforeScene>.addKnown{margin-top:4px}#beforeScene small{display:block;margin:6px 0 1px 6px}#beforeScene b{border-top:1px solid #d5e2dd;padding-top:8px}#beforeScene b:first-child{border-top:0}
 #list:not(.others) th:first-child{width:42%}#list:not(.others) th:nth-child(2){width:18%}#list:not(.others) th:last-child{width:6.5em}#results span{font-weight:400}
 #undoBar button{display:grid;place-items:center}.wayWork a{color:#14675e}body:has(#story.ways) .float{display:none}
-.wayWork .workCover:not(:has(img)){display:none}
+
 .menuList{display:grid;gap:4px;margin-top:8px}.menuList button{text-align:left;padding:8px 10px}dialog:has(.menuList){width:min(380px,90vw)}
 .pref{padding:7px 0;border-bottom:1px solid #e6edea}.pref>span{width:9em}dialog:has(.pref){width:min(520px,90vw)}
 #dlg #results button{display:flex;gap:10px;align-items:baseline;width:100%;margin:0;padding:7px 6px;background:none;border-radius:0;border-bottom:1px solid #e6edea}#dlg #results button:hover{background:#eaf3ee}#results small{flex:none;width:6.5em}
@@ -302,8 +297,14 @@ body>div#app>header{gap:3px;padding:4px 6px}
 .wayList>section{flex:1 0 min(310px,95%);min-width:0;padding:0 8px 32px;border-left:1px solid #cad8cf}
 .wayList button{margin:4px 0;line-height:1.6}
 #story .wayList h2{font-size:16px;line-height:1.5;margin:0 0 6px;padding:0;min-height:3em}#story .wayLine{margin:0 0 6px;padding:0}#story .wayLine button{display:block;width:100%;text-align:left;margin:0}.wayWork{display:flex;gap:10px;margin:14px 0 0;padding-top:12px;border-top:1px solid #dfe8e2}.wayWork>div{flex:1;min-width:0}.wayWork button{font-weight:600;margin:0}.wayWork small{display:block;margin:2px 0 6px}.wayWork .row{gap:0}#story .wayWork p{margin:3px 0;font-size:var(--ui);line-height:1.6}#story .wayList .decide{margin:14px 0 8px;font-size:var(--ui);line-height:1.6}.decide small{display:block;color:#5c6f69}#story .wayNext{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}#story .wayNext button{width:auto}
-.wayList .hypothesis button:not(.on){color:#783d12;background:#ffebca}
 #story.ways .wayList>section{display:flex;flex-direction:column;padding-bottom:0;overflow:visible;height:max-content;min-height:100%;background:none}#story .wayList>section>*{flex:none}#story.ways .wayNext{position:sticky;bottom:0;margin:auto -8px 0;padding:10px 8px 12px;background:#fffef9}
+#story.ways{bottom:auto;max-height:calc(100% - 24px)}
+#story .wayLine button{display:flex;gap:7px;padding:8px 10px;background:#fff;border:1px solid #9fbdb2;box-shadow:0 1px 2px #14282514}#story .wayLine button::before{content:"＋";color:#17675e;font-weight:600}#story .wayLine button:hover{border-color:#17675e;background:#eef7f2}
+#story .wayLine button.on{background:#e0efe8;border-color:#e0efe8;box-shadow:none;color:#1f4d45}#story .wayLine button.on::before{content:"✓"}
+#story .hypothesis button{color:#783d12;border-color:#dfb27c}
+#askActions{margin:8px 0 14px}
+#dlg.firstPage{width:100vw;max-width:none;height:100vh;max-height:none;margin:0;border-radius:0;padding:max(24px,14vh) max(24px,calc(50vw - 400px)) 24px;background:#fffef9}
+.first{display:flex;gap:8px;margin:8px 0 26px}.first input{flex:1;min-width:0;padding:12px 14px;font-size:var(--heading)}.first button{white-space:nowrap;padding-inline:16px}
 </style>
 <div id="warning" role="alert"></div><div id="jobs"></div><div id="app"></div><dialog id="dlg"></dialog><div id="toast"></div><div id="menu" hidden></div>
 <script>
@@ -320,45 +321,7 @@ const check=(id,label,v)=>`<label><input type=checkbox data-field="${esc(id)}" $
 const words=s=>[...new Set((s||'').split(/[、,\n]/).map(t=>t.trim()).filter(Boolean))]
 const views=['盤面','一覧','見どころから逆算','見せる順']
 // 見本。手元の保存先に local/samples.json があれば、起動時に後ろへ足す。
-const books=[
- {
-  "title": "見る係",
-  "art": "◉",
-  "theme": "弟のために残った年月を、誰が終わらせるのか",
-  "peak": "千代に、一晩だけ見る係を代わってもらうかを決める。",
-  "themeMethod": "行動",
-  "seq": [0,1,2,3],
-  "reveal": 1,
-  "early": "撮り直しを先に明かす",
-  "effect": "宗一が歩けると分かる驚きが消える。",
-  "rows": [
-   [
-    "宗一は歩ける",
-    "見続けている間、写真に写ったものは動けない。ダムの上で弁当を待つ宗一が、ここから動けないと話す。",
-    "台詞",
-    "ダムから降ろしてあげたくなる"
-   ],
-   [
-    "写真は十年前に撮り直してあった",
-    "初めての夜、見る係が渡された写真に、宗一は写っていない。",
-    "小道具",
-    "宗一がもう歩けると分かる"
-   ],
-   [
-    "千代だけが知らない",
-    "当番の帳面に、町の全員の名前がある。写真を見るのがつらい千代の名前だけがない。",
-    "小道具",
-    "知らせるかどうかを選ぶことになる"
-   ],
-   [
-    "宗一は千代に言い出せずにいる",
-    "夜明けのダムで、弁当をいつもより三歩遠くに置く。宗一は歩かず、取ってくれるかと頼む。",
-    "行動",
-    "宗一が自分からは話さないと分かる"
-   ]
-  ]
- }
-]
+const books=[]
 function thumbnail({cards,edges}){
  if(!cards.length)return ''
  let map=new Map(cards.map(c=>[c.id,c])),x=Math.min(...cards.map(c=>c.x)),y=Math.min(...cards.map(c=>c.y))
@@ -375,6 +338,7 @@ const routeNew=name=>({id:uid(),name,steps:[],carry:[]})
 function initial(book){
  let routes=[routeNew('見せる順 1')],cards=[],edges=[]
  if(!book)return {cards:[card(0,0)],edges,routes,events:[],docs:[]}
+ if(book.base)return copy(book.base)
  let peak={...card(1320,180,'',book.peak,'場面','gate'),peak:true,w:420,body:book.body||book.peak}
  cards.push(peak)
  function tell(a,b,label){edges.push({id:uid(),a:a.id,b:b.id,kind:'伝え方',label})}
@@ -392,21 +356,7 @@ function initial(book){
   let reveal=book.reveal==='peak'?'gate':order[book.reveal]||order.at(-1)
   routes.push({...routeNew(book.early),steps:[reveal,...routes[0].steps.filter(id=>id!==reveal)],effect:book.effect})
  }
- if(book===books[0]){
-  let [gate,walk,dam,photo,night,alone,ledger,silent,dawn]=cards
-  let names=['宗一','千代','主人公']
-  names.forEach((p,i)=>cards.push(card(470*i,-180,'',p,'人物')))
-  dam.cast=dawn.cast=['宗一','主人公'];night.cast=ledger.cast=['主人公'];gate.cast=['千代','主人公']
-  walk.belief='宗一はダムから動けない'
-  edges[0].kind='思わせる'
-  tell(walk,night,'小道具')
-  const entry=(person,state,detail='',at='start')=>({person,at,state:states[state],detail})
-  const secret=()=>[entry('宗一',3,'千代、主人公'),entry('宗一',3,'千代、主人公',dam.id),entry('宗一',3,'千代',night.id)]
-  walk.known=[...secret(),entry('千代',2,walk.belief),entry('主人公',2,walk.belief,dam.id),entry('主人公',0,'',night.id)]
-  photo.known=[...secret(),entry('主人公',0,'',night.id)]
-  alone.known=[entry('宗一',0),entry('主人公',0,'',ledger.id)]
-  silent.known=[entry('宗一',0),entry('主人公',0,'',dawn.id)]
- }
+
  return {title:book.title,cards,edges,routes,events:[],docs:[]}
 }
 
@@ -588,12 +538,23 @@ async function combine(){
   incoming=null;await sync();projectList()
  }catch(e){warn(e.message)}
 }
+let firstSpark=0
+function begin(){
+ let text=val('first').trim()
+ load('empty');cache('tt-first',undefined)
+ if(!text)return
+ let el=$('[data-field="jot:0"]');el.value=text
+ el.dispatchEvent(new Event('input',{bubbles:true}));splitNote($('[data-field="jot:0"]'),0,'\n')
+}
+document.addEventListener('input',e=>{if(e.target.dataset?.field==='first')cache('tt-first',e.target.value||undefined)})
+document.addEventListener('keydown',e=>{if(e.target.dataset?.field==='first'&&e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();begin()}})
 function projectList(){
  flush()
  let list=[...works.values()].sort((a,b)=>b.date-a.date)
- modal('作品',btn('load:empty','新しい作品',true)+btn('import','保存した作品を開く')+(online?'':btn('connectLocal','起動したTheotaleと合わせる'))+
- list.map(w=>'<div class="project">'+(w.deleted?esc(w.title)+btn('restoreWork:'+w.id,'捨てた作品を戻す'):
- '<button data-act="switch:'+w.id+'">'+(w.state?thumbnail(w.state.alt&&w.state.other||w.state.base):'<span data-thumb="'+w.id+'"></span>')+'<b>'+esc(w.title)+'</b><small>'+esc(new Date(w.date).toLocaleString('ja-JP'))+'</small>'+esc(w.peak)+'</button><details><summary>…</summary>'+(s&&w.id===workId?btn('planNew','別の案を作る')+btn('commands','やりたいことを入力'):'')+btn('rename:'+w.id,'題を変える')+btn('export:'+w.id,'ファイルに保存')+btn('trashWork:'+w.id,'捨てる')+'</details>')+'</div>').join('')+'<div class="row"><h3>見本</h3></div><div class="grid covers">'+covers().replaceAll('resetSample:','load:sample')+'</div>')
+ modal('新しい作品','<div class="sparks">'+sparks.map(([t],i)=>btn('firstSpark:'+i,t,i===firstSpark)).join('')+'</div><div class="first">'+field('first',readCache('tt-first')||'',sparks[firstSpark][1])+btn('begin','書き始める',true)+'</div>'+
+ '<div class="row"><h3>'+(list.length?'作品':'')+'</h3>'+btn('import','保存した作品を開く')+(online?'':btn('connectLocal','起動したTheotaleと合わせる'))+'</div>'+list.map(w=>'<div class="project">'+(w.deleted?esc(w.title)+btn('restoreWork:'+w.id,'捨てた作品を戻す'):
+ '<button data-act="switch:'+w.id+'">'+(w.state?thumbnail(w.state.alt&&w.state.other||w.state.base):'<span data-thumb="'+w.id+'"></span>')+'<b>'+esc(w.title)+'</b><small>'+esc(new Date(w.date).toLocaleString('ja-JP'))+'</small>'+esc(w.peak)+'</button><details><summary>…</summary>'+(s&&w.id===workId?btn('planNew','別の案を作る')+btn('commands','やりたいことを入力'):'')+btn('rename:'+w.id,'題を変える')+btn('export:'+w.id,'ファイルに保存')+btn('trashWork:'+w.id,'捨てる')+'</details>')+'</div>').join('')+(books.length?'<div class="row"><h3>見本</h3></div><div class="grid covers">'+covers().replaceAll('resetSample:','load:sample')+'</div>':''))
+ $('#dlg').classList.toggle('firstPage',!s)
  for(let el of all('[data-thumb]'))api('get',{id:el.dataset.thumb}).then(w=>{if(el.isConnected&&w?.state)el.outerHTML=thumbnail(w.state.alt&&w.state.other||w.state.base)}).catch(()=>{})
  if(!s){$('#dlg [data-act=close]')?.remove();$('#dlg').oncancel=e=>{if(!s)e.preventDefault()}}
 }
@@ -695,7 +656,8 @@ function restore(a,b){
 function load(mode){
  flush();resetView();workId=uid()
  let sample=mode!=='empty',index=sample?Number(mode.slice(6))||0:0,base=initial(sample&&books[index])
- s={mode:sample?'sample':'empty',index,base,ui:{sel:[sample?'gate':base.cards[0].id],target:sample?'gate':base.cards[0].id,view:0,x:0,y:0,z:1,step:0,...(sample&&!index?{viewers:['','宗一','千代','主人公']}:{}),...prefs()}}
+ let first=(base.cards.find(c=>c.peak)||base.cards[0]).id
+ s={mode:sample?'sample':'empty',index,base,ui:{sel:[first],target:first,view:0,x:0,y:0,z:1,step:0,...(books[index]?.viewers&&sample?{viewers:[...books[index].viewers]}:{}),...prefs()}}
  bind();if(!sample){d.cards=[];u.sel=[];delete u.target;u.notes=true}$('#dlg').close();render();fit(!sample);save();if(!sample)focusNote(0)
 }
 const sparks=[
@@ -1563,13 +1525,14 @@ async function copyThrough(){
  let text=throughText()
  try{await navigator.clipboard.writeText(text);$('[data-act=copyThrough]').textContent='コピー済み'}catch{modal('選んでコピー',field('copy',text,'本文',10));$('#dlg textarea').select()}
 }
+let showKnown=readCache('tt-known')===true
 function writer(c){
  let f=(k,l,n=0)=>'<label>'+l+field('c:'+c.id+':'+k,cell(c,k),l,n)+'</label>'
  let top='<div class="row title">'+field('c:'+c.id+':title',c.title,'題名')+sceneSteps(c)+btn('widen',u.bodyMode==='大きく本文'?'横に戻す':'広げる')+btn('closeBody','閉じる')+'</div>'
  if(doc(c.ref)?.steps)return top+finding(doc(c.ref))
  if(c.ref)return top+btn('source:'+c.id,'元の箇所へ')+'<div class="paper">'+esc(c.text)+'</div>'+f('interpret','自分はどう読んだか',3)+f('lie','この作品だけの決まり',3)+btn('use','使う場面を選ぶ')+btn('showUses:'+c.id,'使っている場面を見る')
  let tags=(k,l,values)=>'<div class="chips"><small>'+l+'</small>'+values.map((v,i)=>btn('untag:'+k+':'+i,v+' を外す')).join('')+btn('tag:'+k,k==='memory'?'覚えていることを足す':'持ち物を足す')+'</div>'
- return top+phrases(c)+(c.type==='場面'?'<div id="cast">'+castBar(c)+'</div><div id="beforeScene">'+beforeScene(c)+'</div>':'')+(c.type==='場面'?'<div id="lead">'+bodyLead(c)+'</div>':field('c:'+c.id+':text',c.text,'',1).replace('<textarea ','<textarea class="firstLine" '))+'<div class="manuscript"><div id="ink"></div>'+field('c:'+c.id+':body',c.body,'',12)+'</div><div id="tools" hidden>'+'<span id="learnTools">'+(c.type==='場面'?learnTools(c):'')+'</span>'+btn('tell','これで伝える')+btn('link','設定に結ぶ')+btn('lookup','資料を探す')+btn('phrase','AIに頼む')+'</div>'+
+ return top+phrases(c)+(c.type==='場面'?'<div class="row castRow"><div id="cast">'+castBar(c)+'</div>'+btn('toggleKnown','知っていること',showKnown)+'</div>':'')+(c.type==='場面'?'<div id="lead">'+bodyLead(c)+'</div>':field('c:'+c.id+':text',c.text,'',1).replace('<textarea ','<textarea class="firstLine" '))+'<div class="writing"><div class="manuscript"><div id="ink"></div>'+field('c:'+c.id+':body',c.body,'',12)+'</div>'+(c.type==='場面'?'<div id="beforeScene"'+(showKnown?'':' hidden')+'>'+beforeScene(c)+'</div>':'')+'</div><div id="tools" hidden>'+'<span id="learnTools">'+(c.type==='場面'?learnTools(c):'')+'</span>'+btn('tell','これで伝える')+btn('link','設定に結ぶ')+btn('lookup','資料を探す')+btn('phrase','AIに頼む')+'</div>'+
  c.links.filter(l=>l.review).map(l=>'<p class="bad">要確認 ・ '+esc(l.quote)+'</p>').join('')+
  (c.type==='場面'?'<div id="told">'+told(c)+'</div><details><summary>前提、記憶、持ち物</summary><div class="chips"><small>先に知ってほしいこと</small>'+c.needs.map((n,i)=>btn('condition:'+i,(hiddenFact(n)?'伝えないと決めた ・ ':'')+n.text)).join('')+btn('addNeed','＋')+'</div>'+
  f('text','カードの一文',2)+tags('memory','人物の記憶',words(c.memory))+tags('items','持ち物',words(c.items))+(c.review?btn('review','見直した'):'')+'</details>':(c.type==='情報'?f('belief','それまでは、こう思わせておく',2)+btn('chooseScene:'+c.id,'思わせる場面')+btn('revealScene:'+c.id,'明かす場面'):'')+(['情報','設定'].includes(c.type)?btn('showUses:'+c.id,'使っている場面を見る'):'')+(c.type==='情報'?btn('hideFact',c.hide?'伝え方を戻す':'伝えないと決める'):''))
@@ -2581,7 +2544,7 @@ document.addEventListener('dragover',e=>{let lane=e.target.closest('[data-lane]'
 document.addEventListener('dragleave',e=>e.target.closest('[data-lane]')?.classList.remove('over'))
 document.addEventListener('drop',e=>{let lane=e.target.closest('[data-lane]');if(lane&&routeDrag){e.preventDefault();insertStep(lane.dataset.lane,dropIndex(lane,e.clientX),routeDrag);routeDrag=null}})
 function isPad(e){return u.wheel==='トラックパッド'||u.wheel==='自動'&&!e.deltaMode&&(e.deltaX||Math.abs(e.deltaY)<45||!Number.isInteger(e.deltaY))}
-function modal(title,html){let el=$('#dlg');if(el.classList.contains('localState')){el.classList.remove('localState');el.style.left=el.style.top=''}el.innerHTML='<div class="row"><h2 style="flex:1">'+esc(title)+'</h2>'+btn('close','閉じる')+'</div>'+html;if(!el.open)el.showModal();el.querySelector('input:not([type=checkbox]),textarea')?.focus()}
+function modal(title,html){let el=$('#dlg');el.classList.remove('firstPage');if(el.classList.contains('localState')){el.classList.remove('localState');el.style.left=el.style.top=''}el.innerHTML='<div class="row"><h2 style="flex:1">'+esc(title)+'</h2>'+btn('close','閉じる')+'</div>'+html;if(!el.open)el.showModal();el.querySelector('input:not([type=checkbox]),textarea')?.focus()}
 function condition(i){
  let n=cur().needs[i]||{}
  modal('この場面の前に知っていてほしい',field('what',n.text,'伝えたいこと')+field('reason',n.reason,'理由',2)+check('flip','思い込みがひっくり返ること',n.flip)+check('hide','伝えないと決めた',n.hide)+btn('setNeed:'+i,'残す')+(i>=0?btn('ask:'+i,'AIに頼む')+btn('removeNeed:'+i,'外す'):''))
@@ -2727,7 +2690,7 @@ function showWays(page){
   const hidden=s.spoiler&&!page.revealed?.has(s.sourceIndex)
   const rows=s.lines.map((l,n)=>{
    const used=d.cards.some(c=>c.wayKey===id+'-'+s.sourceIndex+'-'+n)
-   return '<div class="wayLine '+(l.if?'hypothesis':'')+'">'+btn('wayPut:'+i+'-'+n,(used?'✓ ':'')+l.text,used)+'</div>'
+   return '<div class="wayLine '+(l.if?'hypothesis':'')+'">'+btn('wayPut:'+i+'-'+n,l.text,used)+'</div>'
   }).join('')
   return '<section><h2>'+esc(s.heading)+'</h2>'+rows+
    (s.title?'<div class="wayWork">'+cover({...s,id},true)+'<div>'+btn('wayWork:'+i,s.title)+'<small>'+esc([s.作者,s.year].filter(Boolean).join(' ・ '))+(webURL(s.official)?' '+outLink(s.official,'公式サイト'):'')+'</small>':'<div><div>')+
@@ -2893,9 +2856,9 @@ function ask(extra='',kind){
  let box=document.createElement('aside');box.id='ask';box.origin=c.id;box.context=context;box.need=originNeed;box.selection=phrase
  $('main').append(box)
  box.innerHTML='<div class="row"><strong>AIに頼む</strong>'+btn('close','閉じる')+'</div><p class="about">'+esc(briefName(name(c),40))+'</p><div class="choices">'+choices.map(i=>btn('choice:'+i,asks[i],i===kind)).join('')+'</div><input type="hidden" data-field="request" value="'+esc(asks[kind])+'">'+
- field('extra',extra&&!originNeed&&kind!==5?extra:draft.extra||'','自由に書く',3)+'<div class="row"><b>送る物</b></div>'+
+ field('extra',extra&&!originNeed&&kind!==5?extra:draft.extra||'','自由に書く',3)+'<div id="askActions"></div><div id="askError" class="bad"></div><div class="row"><b>送る物</b></div>'+
  context.map((a,i)=>check('send:'+i,name(a),!draft.omit?.includes(a.id)&&!veiled(get(a.id)))).join('')+
- '<details><summary>実際に送る文</summary><pre id="prompt"></pre></details><div id="askActions"></div><div id="askError" class="bad"></div>'
+ '<details><summary>実際に送る文</summary><pre id="prompt"></pre></details>'
  askActions();countContext();fit(true)
  box.querySelector('[data-field=extra]').focus()
 }
@@ -2903,7 +2866,7 @@ function askActions(){
  let el=$('#askActions')
  if(!el||el.dataset.ready===String(available()))return
  el.dataset.ready=String(available())
- el.innerHTML=available()?btn('send','頼む',true):btn('copyAI','送る文をコピー')+'<details><summary>返事を貼り付ける</summary>'+field('answer',u.askDrafts[$('#ask').origin].answer||'','返事',4)+btn('answer','返事を見る')+'</details>'
+ el.innerHTML=available()?btn('send','頼む',true):(connected?btn('other',selectedWriter+'につなぐ',true):'')+btn('copyAI','送る文をコピー')+'<details><summary>返事を貼り付ける</summary>'+field('answer',u.askDrafts[$('#ask').origin].answer||'','返事',4)+btn('answer','返事を見る')+'</details>'
 }
 function countContext(){
  let box=$('#ask'),draft=u.askDrafts[box.origin]
@@ -2937,7 +2900,7 @@ const askGuides=[
 1. 起点の場面で受け手に何を思わせたいかを一文で言う。そう思うには、受け手が前もって何を知り、何を信じ、何を望んでいなければならないかを挙げる。
 2. 渡された資料にもうある物は除き、足りない物だけを選ぶ。
 3. その足りない物を、別の用事をしている場面の中で渡す。受け手がその時は別の意味に取り、起点の場面で初めて本当の重さに気づくのがよい。
-どの場面も、起点が無くても見ていられる用事と困り事を持つ。後のための説明だけの場面にしない。最後の線は必ず起点へつなぐ。`,
+どの場面も、起点が無くても見ていられる用事と困り事を持つ。後のための説明だけの場面にしない。どの案も、起点の人がその行動を選ぶ訳になる出来事を一枚入れる。町や仕組みの話だけで終えない。最後の線は必ず起点へつなぐ。`,
 `起点のカードを本当のこととして、この先に起きることを三案出す。
 手順(書き出さない)：
 1. 起点のせいで何が変わるかを、起点に出てくる人、その回りの人、その場にいない人、の三つから考える。
@@ -2959,7 +2922,8 @@ const askChecks=`三案に共通の決まり：
 - 新しい人物、秘密、過去、道具を足さずに済まないか先に試す。どうしても足す時は一案に一つまで。
 - 一枚は、だれが何をするかが目に見える一文。「葛藤する」「絆が深まる」「真実を知る」のような、見えない言い方を使わない。
 - 決まっている設定と、作者がわざと決めていないことを守る。決めていないことに答えを出さない。
-- whyには、渡された物語のどれが、この案でどんな新しい働きを持ったかを、その物の名前を出して一文で書く。受け手の感想、ほめ言葉、三案で同じ言い回しは書かない。`
+- whyには、この案で、だれが何を得て、だれが何に困るようになるかを、人の名前か役目を出して一文で書く。仕組みの説明、受け手の感想、ほめ言葉、三案で同じ言い回しは書かない。
+- 嘘だと分かることと、本当の中身が分かることを、同じにしない。人物が何を見て、どこまで分かったかを守る。`
 const askShape=`各案は2〜4枚を線でつなぐ。必要は場面どうしだけで、輪にしない。targetは既存の場面を置き換える時だけ、その場面ID。出力は次の構造だけ。
 {"ideas":[{"name":"12文字まで","cards":[{"id":"a","type":"場面または情報","text":"40文字まで","target":""}],"edges":[{"from":"始点ID","to":"終点ID","kind":"必要または見せるまたは因果","label":"8文字まで"}],"why":"一文","sources":"使った資料・設定","conflict":"確定済みの内容との矛盾だけ。なければ空文字"}]}`
 function instruction(dialogue,question=4){
@@ -3648,6 +3612,9 @@ function run(action){
  if(command==='switch')return openWork(arg)
  if(['trashWork','restoreWork','rename','named','export','exportAll'].includes(command))return manageWork(command,arg||workId)
  if(command==='project')return projectList()
+ if(command==='toggleKnown'){cache('tt-known',showKnown=!showKnown);$('#beforeScene').hidden=!showKnown;$('[data-act=toggleKnown]').classList.toggle('on',showKnown);return}
+ if(command==='begin')return begin()
+ if(command==='firstSpark'){firstSpark=+arg;return projectList()}
  if(!s){if(action==='close')return projectList();if(action==='import')return choose(true);if(action.startsWith('load:'))return load(action.split(':')[1]);return}
  let [k,id,j]=action.split(':'),c=cur(),a=get(id),r=d.routes.find(t=>t.id===id)||active(),i=Number(id),p=at
  at=null;$('#menu').hidden=true

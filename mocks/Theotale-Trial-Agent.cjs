@@ -375,6 +375,13 @@ async function checkedLink(url,seen){
 }
 const uuid=require('node:crypto').randomUUID
 const home=path.resolve(process.env.THEOTALE_DATA||path.join(process.env.LOCALAPPDATA||path.join(os.homedir(),'AppData/Local'),'Theotale-Trial'))
+// 前の版の作品を写して始める。写しの途中で止まっても、半端な保存先を使わない
+if(process.env.THEOTALE_COPY&&!fs.existsSync(home)&&fs.existsSync(process.env.THEOTALE_COPY)){
+ const part=home+'.copying'
+ fs.rmSync(part,{recursive:true,force:true})
+ fs.cpSync(process.env.THEOTALE_COPY,part,{recursive:true})
+ fs.renameSync(part,home)
+}
 const validId=id=>typeof id==='string'&&/^[a-zA-Z0-9-]{1,80}$/.test(id)
 // 組み立てを調べた作品は保存先の structures にある分だけ棚に出す。ないとき、読めないときは飛ばす。
 function libraryWorks(){

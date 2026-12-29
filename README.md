@@ -19,6 +19,8 @@ Windowsで動きます。リポジトリをダウンロードして使います�
 1. [Node.js](https://nodejs.org/) を入れる。
 2. [Start-Theotale-Trial.cmd](mocks/Start-Theotale-Trial.cmd) を開く。ふだんのブラウザーで画面が開きます。一緒に出る黒い窓を閉じると止まります。
 
+前の版を残したまま新しい版を試すときは、別のフォルダに置いて [Start-Theotale-Copy.cmd](mocks/Start-Theotale-Copy.cmd) を開きます。初めて開いたときに前の作品を写し、その後は `%LOCALAPPDATA%\Theotale-Trial-2` に保存します。
+
 開いた画面の欄に思いつきを一行書いて Enter を押すと、新しい作品が始まります。前に書いた作品はその下に並びます。
 
 「箇条書き」で一行ずつ書き、Tab で「だから」の先へ、Shift+Tab で一段戻ります。行はそのまま盤面のカードになります。盤面ではカードを選び、Tab で先、Enter で同じ親の隣に書き足せます。種類は後から選べます。

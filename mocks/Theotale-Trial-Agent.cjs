@@ -1009,7 +1009,7 @@ server.on('error',async e=>{
  console.error(e.code==='EADDRINUSE'?'Theotaleを始められません。ほかの黒い窓を閉じてから、もう一度開いてください。':e.message)
  process.exitCode=1
 })
-function listen(){server.listen(port,'127.0.0.1')}
+function listen(){server.keepAliveTimeout=75000;server.listen(port,'127.0.0.1')}
 server.on('listening',()=>{try{geminiTail=probe('Gemini');probe('Codex');initialize()}catch{diskError=true}openPage()})
 async function start(){
  if(launch&&await existing())return openPage()

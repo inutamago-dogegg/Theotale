@@ -30,7 +30,7 @@ const states=[
  ['箇条書き',1,async p=>{await act(p,'view:0');await act(p,'notes')}],
  ['AIに頼む',1,async p=>{await act(p,'view:0');await scene(p);await act(p,'ai')}],
  ['AIに頼む つながっている時',1,async p=>{await act(p,'view:0');await scene(p);await act(p,'ai');await p.evaluate(()=>{window.fetch=()=>new Promise(()=>{});connected=true;availability[selectedWriter]='このまま頼めます';askActions()})}],
- ['広げ方',1,async p=>{await act(p,'view:0');await scene(p);await act(p,'ai');await p.locator('#ask button',{hasText:'根拠に広げる'}).click();await p.locator('#ask summary',{hasText:'自分で頼む'}).click();await p.locator('[data-field=answer]').fill(waysReply);await act(p,'answer')}],
+ ['広げ方',1,async p=>{await act(p,'view:0');await scene(p);await act(p,'ai');await p.locator('#ask button',{hasText:'根拠に広げる'}).click();await p.locator('#ask summary',{hasText:/自分/}).click();await p.locator('[data-field=answer]').fill(waysReply);await act(p,'answer')}],
  ['資料',1,p=>act(p,'docs')],
  ['設定',1,p=>act(p,'other')],
  ['検索',1,p=>act(p,'search')],

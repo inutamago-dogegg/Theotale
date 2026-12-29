@@ -340,11 +340,11 @@ function youtube(u){
  if(!/^[\w-]{11}$/.test(id||''))return ''
  return 'https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+id)
 }
-async function verifyLink(link,signal,hops=0,embed=false){
+async function verifyLink(link,signal,hops=0,embed=false,seen={}){
  if(signal.aborted||hops>3||!webURL(link))return false
  const u=new URL(link),host=u.hostname.replace(/^\[|\]$/g,'')
  const video=youtube(u)
- if(!embed&&video!==null)return !!video&&verifyLink(video,signal,hops,true)
+ if(!embed&&video!==null)return !!video&&verifyLink(video,signal,hops,true,seen)
  if(embed&&host!=='www.youtube.com')return false
  const addresses=await dns.lookup(host,{all:true,verbatim:true})
  if(signal.aborted||!addresses.length||!addresses.every(a=>publicIP(a.address)))return false
@@ -354,10 +354,10 @@ async function verifyLink(link,signal,hops=0,embed=false){
   const req=https.get(u,{signal,agent:false,family,autoSelectFamily:false,lookup:(_,opts,cb)=>cb(null,address,family),headers:{'Accept-Encoding':'identity','User-Agent':'Theotale/1.0'}},resolve)
   req.on('error',reject)
  })
- const status=response.statusCode
+ const status=seen.status=response.statusCode
  if(status>=300&&status<400&&response.headers.location){
   response.destroy()
-  return verifyLink(new URL(response.headers.location,u).href,signal,hops+1,embed)
+  return verifyLink(new URL(response.headers.location,u).href,signal,hops+1,embed,seen)
  }
  if(status<200||status>=300){response.destroy();return false}
  if(!embed){response.destroy();return true}
@@ -366,11 +366,11 @@ async function verifyLink(link,signal,hops=0,embed=false){
  const item=JSON.parse(Buffer.concat(buf).toString('utf8'))
  return item.type==='video'&&!!item.title
 }
-async function checkedLink(url){
+async function checkedLink(url,seen){
  const timer=new AbortController()
  let handle
  try{
-  return await Promise.race([verifyLink(url,timer.signal),new Promise(resolve=>{handle=setTimeout(()=>{timer.abort();resolve(false)},4500)})])
+  return await Promise.race([verifyLink(url,timer.signal,0,false,seen),new Promise(resolve=>{handle=setTimeout(()=>{timer.abort();resolve(false)},4500)})])
  }catch{return false}finally{clearTimeout(handle)}
 }
 const uuid=require('node:crypto').randomUUID
@@ -762,6 +762,9 @@ async function execute(j){
         j.checkReply=out
         const complete=applyChecks(j.result.story,out,openedPages.get(j.id))
         if(input.ways){
+         // 途中で切れたURLなど、ページがないと分かった公式サイトは出さない
+         await Promise.all(j.result.story.sources.map(async s=>{const seen={};if(s.official&&!await checkedLink(s.official,seen)&&[404,410].includes(seen.status))delete s.official}))
+         if(stopped())return
          let changed=false
          for(const item of shelf){
           if(item.wayJob!==j.id)continue

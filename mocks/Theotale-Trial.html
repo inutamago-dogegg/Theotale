@@ -388,7 +388,7 @@ function warn(t='保存できません。保存先と空き容量を確認して
  if(t!==disconnected||!$('#warning').textContent)$('#warning').textContent=t
 }
 function cache(k,v){
- try{if(v===undefined)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}
+ try{if(v===undefined)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v));return true}
  catch{warn()}
 }
 async function api(path,data={},retry=true){
@@ -425,8 +425,13 @@ function queueSave(path,value){
  if(prior&&path==='stock')value={...prior.value,...value}
  if(prior&&path==='work'&&!prior.sending)value={...value,parent:prior.value.parent}
  const item={path,value}
- pending.set(name,item);cache(name,item);upload()
+ pending.set(name,item)
+ // 打っている間はブラウザに残し、ファイルへは五秒に一度まとめて書く
+ const wait=cache(name,item)&&path==='work'?lastUpload+5000-Date.now():0
+ clearTimeout(uploadTimer)
+ if(wait>0&&!document.hidden)uploadTimer=setTimeout(upload,wait);else upload()
 }
+let lastUpload=0,uploadTimer
 async function pictures(value,put=false){
  let docs=value.state?worlds(value.state).flatMap(a=>a.docs):[value.add||value]
  for(let a of docs)if(a.image&&(put||!a.img)){
@@ -437,7 +442,7 @@ async function pictures(value,put=false){
 }
 async function upload(){
  if(uploading||!online)return
- uploading=true
+ uploading=true;lastUpload=Date.now();clearTimeout(uploadTimer)
  try{
   for(let [name,item] of pending){
    item.sending=true
@@ -457,7 +462,7 @@ async function upload(){
    if(pending.get(name)===item){pending.delete(name);cache(name,undefined)}
    else {let next=pending.get(name);if(next.path==='work')next.value.parent=result.rev;cache(name,next)}
   }
-  if(pending.size)setTimeout(upload,0)
+  if(pending.size)uploadTimer=setTimeout(upload,document.hidden||[...pending.values()].some(a=>a.path!=='work')?0:5000)
   else if($('#warning').textContent===disconnected)$('#warning').textContent=''
  }catch(e){for(let item of pending.values())item.sending=false;warn(e.message)}
  finally{uploading=false}
@@ -587,8 +592,8 @@ async function manageWork(k,id){
   projectList()
  }catch(e){warn(e.message)}
 }
-addEventListener('pagehide',flush)
-document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()})
+addEventListener('pagehide',()=>{flush();if(pending.size)upload()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden){flush();if(pending.size)upload()}})
 // 保存するのは画像を除いた変更前の値だけ。復元時は新しい方から順にたどる。
 const previews=new WeakMap()
 let historyDirty=false
@@ -1637,7 +1642,7 @@ async function sync(){
    refreshStories(previous);refreshStructure()
   if(studies().some(j=>!previous.some(t=>t.id===j.id&&t.status===j.status&&t.ready===j.ready)))showStock()
   if(data.shelf)showStock()
-  upload()
+  if(Date.now()-lastUpload>=5000)upload()
  }catch(e){connected=false;if($('#availability'))$('#availability').textContent=writerProblem();askActions();if(pending.size)warn()}
  finally{syncing=false}
 }

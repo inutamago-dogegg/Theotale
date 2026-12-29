@@ -80,5 +80,5 @@ function words([all,reply]){
   for(const [t,at] of found)if(!kept.has(t)){failed=1;console.log('理由の無い文',at[0],t)}
   for(const [t,at] of kept)if(t!=='文'&&!at.startsWith('ある時だけ')&&!found.has(t)){failed=1;console.log('もう出ない文',t)}
   if(!failed)console.log('画面の文: 問題なし')
- }finally{await browser.close();server.kill();fs.rmSync(data,{recursive:true,force:true});process.exitCode=failed}
+ }finally{await browser.close();server.kill();fs.rmSync(data,{recursive:true,force:true,maxRetries:10,retryDelay:300});process.exitCode=failed}
 })()

@@ -414,15 +414,39 @@ function settle(from,to){
   }
  }
 }
+// 画像は一度だけ別のファイルに書き、作品には名前だけを残す。文を直すたびに画像を書き直さないため
+const pictureDir=path.join(home,'images'),pictureNames=new Map(),wroteLast=new Map()
+function keepPicture(key,v){
+ if(key!=='img'||typeof v!=='string'||v.length<2000||!v.startsWith('data:'))return v
+ let name=pictureNames.get(v)
+ if(!name){
+  name=require('node:crypto').createHash('sha256').update(v).digest('hex')
+  const file=path.join(pictureDir,name)
+  if(!fs.existsSync(file)){
+   fs.mkdirSync(pictureDir,{recursive:true})
+   fs.writeFileSync(file+'.tmp',v,{flush:true});settle(file+'.tmp',file)
+  }
+  pictureNames.set(v,name)
+ }
+ return 'picture:'+name
+}
+function loadPicture(key,v){
+ if(key!=='img'||typeof v!=='string'||!/^picture:[0-9a-f]{64}$/.test(v))return v
+ try{const data=fs.readFileSync(path.join(pictureDir,v.slice(8)),'utf8');pictureNames.set(data,v.slice(8));return data}catch{log('-','画像なし')}
+}
 function write(name,value){
  const file=path.join(home,name+'.json'),tmp=file+'.tmp'
  try{
-  fs.writeFileSync(tmp,JSON.stringify(value),{flush:true})
+  const text=JSON.stringify(value,keepPicture),sum=require('node:crypto').createHash('sha256').update(text).digest('hex')
+  if(wroteLast.get(name)===sum&&fs.existsSync(file))return
+  fs.writeFileSync(tmp,text,{flush:true})
   if(fs.existsSync(file)){
-   fs.copyFileSync(file,file+'.bak.tmp')
+   // 控えは中身を書き写さず、同じ中身に別の名前を付ける
+   fs.rmSync(file+'.bak.tmp',{force:true})
+   try{fs.linkSync(file,file+'.bak.tmp')}catch{fs.copyFileSync(file,file+'.bak.tmp')}
    settle(file+'.bak.tmp',file+'.bak')
   }
-  settle(tmp,file)
+  settle(tmp,file);wroteLast.set(name,sum)
   version=uuid()
  }catch(e){diskError=true;throw e}
 }
@@ -432,7 +456,7 @@ function read(name,check){
   let src=file+suffix
   if(!fs.existsSync(src))continue
   try{
-   const value=JSON.parse(fs.readFileSync(src,'utf8'))
+   const value=JSON.parse(fs.readFileSync(src,'utf8'),loadPicture)
    if(!check(value))throw Error()
    if(suffix)write(name,value)
    return value
@@ -606,8 +630,16 @@ function failure(name,err){
  }
  return name+'が途中で止まりました。もう一度頼んでください。'
 }
+// 一時の置き場は一つだけ。前に消し切れなかった分は、次に開いた時に消す
+const scratch=path.join(os.tmpdir(),'theotale-work-'+port),logFile=path.join(os.tmpdir(),'theotale-trial.log')
+const sweep=dir=>fs.rm(dir,{recursive:true,force:true,maxRetries:10,retryDelay:300},()=>{})
+function tidy(){
+ try{fs.rmSync(scratch,{recursive:true,force:true})}catch{}
+ fs.mkdirSync(scratch,{recursive:true})
+ try{if(fs.statSync(logFile).size>1e6)fs.truncateSync(logFile)}catch{}
+}
 async function probe(name){
- const dir=fs.mkdtempSync(path.join(os.tmpdir(),'theotale-status-'))
+ const dir=fs.mkdtempSync(path.join(scratch,'status-'))
  try{
   const child=launchAI(name,name==='Gemini'?['login','--status']:['login','status'],dir)
   child.stdin.on('error',()=>{}).end();child.stdout.resume();let errors='';child.stderr.setEncoding('utf8').on('data',s=>errors+=s)
@@ -618,7 +650,7 @@ async function probe(name){
    availability[name]=status===0?'':expired||name==='Gemini'&&keyTimeout(errors)?name+'の確認に時間がかかっています。このまま頼めます。':failure(name,status===1&&name!=='Gemini'?'login':name==='Gemini'&&!quotaError(errors)?'':errors)
   }finally{clearTimeout(timer)}
  }catch(e){availability[name]=failure(name,e.code)}
- finally{fs.rm(dir,{recursive:true,force:true},()=>{})}
+ finally{sweep(dir)}
 }
 function writer(j){return !j.research&&!j.input.structure&&j.input.writer==='Gemini'?'Gemini':'Codex'}
 function checking(j){return !!(j.input.story&&j.result?.story?.sources?.length||j.input.structure&&j.draft)}
@@ -792,7 +824,7 @@ async function execute(j){
   progress(j,'返事が届きました','done')
  }
  try{
-  root=fs.mkdtempSync(path.join(os.tmpdir(),'theotale-'))
+  root=fs.mkdtempSync(path.join(scratch,'job-'))
   const prompt=grow&&!story?null:input.prompt
   if(!prompt)return finish('以前の依頼です。送る内容を確認して新しく頼んでください。')
   if(input.ways&&!checking(j))return await threeWays(prompt)
@@ -898,11 +930,11 @@ async function execute(j){
  finally{
   if(jobs.get(j.id)===j)stops.delete(j.id)
   if(story&&j.status!=='waiting'&&jobs.get(j.id)===j)openedPages.delete(j.id)
-  if(root)fs.rm(root,{recursive:true,force:true,maxRetries:3},()=>{})
+  if(root)sweep(root)
  }
 }
 function log(code,reason){
- fs.appendFile(path.join(os.tmpdir(),'theotale-trial.log'),new Date().toISOString()+' '+code+' '+reason+'\n',()=>{})
+ fs.appendFile(logFile,new Date().toISOString()+' '+code+' '+reason+'\n',()=>{})
 }
 const officialImage=require('./official-image.cjs')(home)
 const server=http.createServer(async(req,res)=>{
@@ -1014,7 +1046,7 @@ server.on('error',async e=>{
  process.exitCode=1
 })
 function listen(){server.keepAliveTimeout=75000;server.listen(port,'127.0.0.1')}
-server.on('listening',()=>{try{geminiTail=probe('Gemini');probe('Codex');initialize()}catch{diskError=true}openPage()})
+server.on('listening',()=>{try{tidy();geminiTail=probe('Gemini');probe('Codex');initialize()}catch{diskError=true}openPage()})
 async function start(){
  if(launch&&await existing())return openPage()
  listen()

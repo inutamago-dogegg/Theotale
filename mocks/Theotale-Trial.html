@@ -302,6 +302,7 @@ body>div#app>header{gap:3px;padding:4px 6px}
 .wayList>section{flex:1 0 min(310px,95%);min-width:0;padding:0 8px 32px;border-left:1px solid #cad8cf}
 .wayList button{margin:4px 0;line-height:1.6}
 #story .wayList h2{font-size:16px;line-height:1.5;margin:0 0 6px;padding:0;min-height:3em}#story .wayLine{margin:0 0 6px;padding:0}#story .wayLine button{display:block;width:100%;text-align:left;margin:0}.wayWork{display:flex;gap:10px;margin:14px 0 0;padding-top:12px;border-top:1px solid #dfe8e2}.wayWork>div{flex:1;min-width:0}.wayWork button{font-weight:600;margin:0}.wayWork small{display:block;margin:2px 0 6px}.wayWork .row{gap:0}#story .wayWork p{margin:3px 0;font-size:var(--ui);line-height:1.6}#story .wayList .decide{margin:14px 0 8px;font-size:var(--ui);line-height:1.6}.decide small{display:block;color:#5c6f69}#story .wayNext{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}#story .wayNext button{width:auto}
+#story.ways .wayList>section{display:flex;flex-direction:column;padding-bottom:0;overflow:visible;height:max-content;min-height:100%;background:none}#story .wayList>section>*{flex:none}#story.ways .wayNext{position:sticky;bottom:0;margin:auto -8px 0;padding:10px 8px 12px;background:#fffef9}
 .wayList .hypothesis button{color:#783d12;background:#ffebca}
 </style>
 <div id="warning" role="alert"></div><div id="jobs"></div><div id="app"></div><dialog id="dlg"></dialog><div id="toast"></div><div id="menu" hidden></div>
@@ -2721,7 +2722,7 @@ function showWays(page){
    return '<div class="wayLine '+(l.if?'hypothesis':'')+'">'+btn('wayPut:'+i+'-'+n,(used?'✓ ':'')+l.text,used)+'</div>'
   }).join('')
   return '<section><h2>'+esc(s.heading)+'</h2>'+rows+
-   (s.title?'<div class="wayWork">'+cover(s,true)+'<div>'+btn('wayWork:'+i,s.title)+'<small>'+esc([s.作者,s.year].filter(Boolean).join(' ・ '))+(webURL(s.official)?' '+outLink(s.official,'公式サイト'):'')+'</small>':'<div><div>')+
+   (s.title?'<div class="wayWork">'+cover({...s,id},true)+'<div>'+btn('wayWork:'+i,s.title)+'<small>'+esc([s.作者,s.year].filter(Boolean).join(' ・ '))+(webURL(s.official)?' '+outLink(s.official,'公式サイト'):'')+'</small>':'<div><div>')+
    (hidden?btn('wayReveal:'+i,'核心に触れる内容'):[s.借りた手,s.だから人は].filter(Boolean).map(v=>'<p>'+esc(v)+'</p>').join(''))+'</div></div>'+
    (s.決めること?'<p class="decide"><small>決めること</small>'+esc(s.決めること)+'</p>':'')+
    (rows?'<div class="wayNext">'+btn('wayNext:'+i,'この先を広げる')+btn('wayStory:'+i,'あらすじにする')+'</div>':'')+'</section>'
@@ -2771,7 +2772,9 @@ function wayAction(k,arg){
   }
   u.sel=[prev.id];render()
   const space=page.getBoundingClientRect().left-rect().x
-  u.z=Math.max(.1,Math.min(1,(space-36)/w(prev)));u.x=16-prev.x*u.z;u.y=90-prev.y*u.z;transform();save();return
+  // 文は右の欄で読めるので、盤面には元のカードから置いた先までの流れを出す
+  const chain=[get(x.anchor)||get(x.origin),...keys.map(key=>d.cards.find(c=>c.wayKey===key))].filter(Boolean),all=bounds(chain)
+  u.z=Math.max(.28,Math.min(1,(space-32)/all.w));u.x=space-16-(all.x+all.w)*u.z;u.y=Math.max(90,rect().height*.3)-all.y*u.z;transform();save();return
  }
  const fixed=[...x.fixed||[],...s.lines.map(l=>l.text)]
  const anchor=d.cards.find(c=>c.wayKey===id+'-'+s.sourceIndex+'-'+(s.lines.length-1))?.id

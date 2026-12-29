@@ -7,6 +7,9 @@ const flag=n=>process.argv.includes(n),shots=flag('--shots')&&process.argv[proce
 const act=(p,id)=>p.locator('[data-act="'+id+'"]:visible').first().click()
 const fact=p=>p.locator('[data-card]').filter({hasText:'伝えたいこと'}).first().click({position:{x:60,y:14}})
 const scene=p=>p.locator('[data-card]').filter({hasText:'場面'}).first().click({position:{x:60,y:14}})
+// 広げ方の返事の見本。作品も作者も架空
+const ways=[['橋を渡る人が、先に許しをもらいに行く',['だから、許す相手がもういない魚売りだけは、市へ行けない'],'灯りを売る町','架空太郎','配る人にだけ、それを使わせない','許してもらえなかった約束は、だれとのものか'],['忘れた約束を、紙が先に覚えている',['もし、約束を書いた紙が橋に残るなら、町の人は必ず書いて結ぶ'],'雪の帳場','見本花子','記録を付ける人だけが、記録に載らない','白い紙を最初に見つけるのはだれか'],['橋を渡らない人が、重い約束を持つ',['だから、橋番の家の子は、生まれた時から渡ることを許されない'],'鍵のない蔵','例野次郎','信用される役目が、その人から自由を奪う','弟が忘れると困る約束は何か']]
+const waysReply=ways.map(([head,lines,title,by,move,ask],i)=>'## 広げ方'+(i+1)+'：'+head+'\n'+lines.map(l=>'- '+l).join('\n')+'\n### 『'+title+'』\n作者：'+by+'\n年：2001\n媒体：小説\n公式サイト：https://example.com/\n借りた手：'+move+'\n分析: だから人は：続きを確かめたくなる\n決めること：'+ask).join('\n')
 // 名前、見本を使うか、開く操作
 const states=[
  ['最初',0,async()=>{}],
@@ -23,12 +26,13 @@ const states=[
  ['見せる順の名前',1,async p=>{await act(p,'view:3');await act(p,'routes')}],
  ['続けて書く',1,async p=>{await act(p,'view:0');await act(p,'notes')}],
  ['AIに頼む',1,async p=>{await act(p,'view:0');await scene(p);await act(p,'ai')}],
+ ['広げ方',1,async p=>{await act(p,'view:0');await scene(p);await act(p,'ai');await p.locator('#ask button',{hasText:'根拠に広げる'}).click();await p.locator('#ask summary',{hasText:'返事を貼り付ける'}).click();await p.locator('[data-field=answer]').fill(waysReply);await act(p,'answer')}],
  ['資料',1,p=>act(p,'docs')],
  ['設定',1,p=>act(p,'other')],
  ['検索',1,p=>act(p,'search')],
 ]
-function words(all){
- const saved=JSON.stringify(window.mock?.state()||''),mine=t=>saved.includes(JSON.stringify(t).slice(1,-1))
+function words([all,reply]){
+ const saved=JSON.stringify(window.mock?.state()||''),mine=t=>saved.includes(JSON.stringify(t).slice(1,-1))||reply.includes(t.replace(/^✓ /,''))
  const out=new Set(),said=t=>/[ぁ-ん].*。|(です|ます|ません|ください|ました)$/.test(t)
  const sentence=(t,e)=>t&&!mine(t)&&(all||said(t)||/^(送る|渡す)物/.test(t)||t.length>=12&&(t.match(/[ぁ-ん]/g)||[]).length>=4&&!e.closest('button,label,summary,th,h1,h2,h3'))
  const seen=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>1&&r.height>1&&s.visibility!=='hidden'&&s.display!=='none'&&s.opacity!=='0'}
@@ -59,7 +63,7 @@ function words(all){
     await open(page);await page.waitForTimeout(350)
     if(shots){fs.mkdirSync(shots,{recursive:true});await page.screenshot({path:path.join(shots,name.replace(/[「」…]/g,'')+'.png')})}
     await page.evaluate(()=>document.querySelectorAll('details').forEach(d=>d.open=true))
-    for(const t of await page.evaluate(words,flag('--all')))found.set(t,[...(found.get(t)||[]),name])
+    for(const t of await page.evaluate(words,[flag('--all'),waysReply]))found.set(t,[...(found.get(t)||[]),name])
    }catch(e){failed=1;console.log('開けない',name,e.message.split('\n')[0])}
    await page.close()
   }

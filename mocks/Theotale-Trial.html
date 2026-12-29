@@ -287,6 +287,7 @@ body>div#app>header{gap:3px;padding:4px 6px}
 .wayList{display:flex;overflow:auto;gap:16px;min-height:0;overscroll-behavior:contain}
 .wayList>section{flex:1 0 min(310px,95%);min-width:0;padding:0 8px 32px;border-left:1px solid #cad8cf}
 .wayList button{margin:4px 0;line-height:1.6}
+#story .wayList h2{font-size:16px;line-height:1.5;margin:0 0 6px;padding:0;min-height:3em}#story .wayLine{margin:0 0 6px;padding:0}#story .wayLine button{display:block;width:100%;text-align:left;margin:0}.wayWork{display:flex;gap:10px;margin:14px 0 0;padding-top:12px;border-top:1px solid #dfe8e2}.wayWork>div{flex:1;min-width:0}.wayWork button{font-weight:600;margin:0}.wayWork small{display:block;margin:2px 0 6px}.wayWork .row{gap:0}#story .wayWork p{margin:3px 0;font-size:var(--ui);line-height:1.6}#story .wayList .decide{margin:14px 0 8px;font-size:var(--ui);line-height:1.6}.decide small{display:block;color:#5c6f69}#story .wayNext{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}#story .wayNext button{width:auto}
 .wayList .hypothesis button{color:#783d12;background:#ffebca}
 </style>
 <div id="warning" role="alert"></div><div id="jobs"></div><div id="app"></div><dialog id="dlg"></dialog><div id="toast"></div><div id="menu" hidden></div>
@@ -1331,7 +1332,7 @@ function tile(c){
  (c.review?'<small class="bad">見直す</small>':'')+
  (c.type==='情報'&&d.cards.some(t=>t.type==='場面')&&!d.edges.some(e=>e.kind==='伝え方'&&e.a===c.id)?'<span class="gapDot" title="まだ伝わっていない"></span>':''))+
  cardTools(c)+
- (c.waySource?btn('wayCard:'+c.id,'📎 '+c.waySource.title):'')+
+ (c.waySource&&!d.edges.some(e=>e.b===c.id&&get(e.a)?.waySource?.title===c.waySource.title)?btn('wayCard:'+c.id,'📎 '+c.waySource.title):'')+
  (c.sourceClip?btn('strSource:'+c.id,'📎 '+c.sourceClip.title):'')+
  '<div class="readStory">'+storyButton(c.id)+'</div>'+
  (frame||edit===c.id?'':['left','right','top','bottom'].map(p=>'<button class="pin" tabindex="-1" data-pin="'+p+'" title="つなぐ" aria-label="つなぐ"></button>').join(''))+(edit===c.id?'':'<i data-size="e"></i><i data-size="s"></i><i data-size="se" title="大きさ"></i>')+'</div>'
@@ -2621,13 +2622,13 @@ function showWays(page){
   const hidden=s.spoiler&&!page.revealed?.has(s.sourceIndex)
   const rows=s.lines.map((l,n)=>{
    const used=d.cards.some(c=>c.wayKey===id+'-'+s.sourceIndex+'-'+n)
-   return '<div class="'+(l.if?'hypothesis':'')+'">'+btn('wayPut:'+i+'-'+n,(used?'✓ ':'')+l.text,used)+'</div>'
+   return '<div class="wayLine '+(l.if?'hypothesis':'')+'">'+btn('wayPut:'+i+'-'+n,(used?'✓ ':'')+l.text,used)+'</div>'
   }).join('')
   return '<section><h2>'+esc(s.heading)+'</h2>'+rows+
-   (s.title?'<div class="row">'+cover(s,true)+btn('wayWork:'+i,s.title)+esc([s.作者,s.year].filter(Boolean).join(' ・ '))+(webURL(s.official)?outLink(s.official,'公式サイト'):'')+'</div>':'')+
-   (hidden?btn('wayReveal:'+i,'核心に触れる内容'):[s.借りた手,s.だから人は].filter(Boolean).map(v=>'<p>'+esc(v)+'</p>').join(''))+
-   (s.決めること?'<h3>決めること</h3><p>'+esc(s.決めること)+'</p>':'')+
-   (rows?btn('wayNext:'+i,'この先を広げる')+btn('wayStory:'+i,'一つの物語にする'):'')+'</section>'
+   (s.title?'<div class="wayWork">'+cover(s,true)+'<div>'+btn('wayWork:'+i,s.title)+'<small>'+esc([s.作者,s.year].filter(Boolean).join(' ・ '))+(webURL(s.official)?' '+outLink(s.official,'公式サイト'):'')+'</small>':'<div><div>')+
+   (hidden?btn('wayReveal:'+i,'核心に触れる内容'):[s.借りた手,s.だから人は].filter(Boolean).map(v=>'<p>'+esc(v)+'</p>').join(''))+'</div></div>'+
+   (s.決めること?'<p class="decide"><small>決めること</small>'+esc(s.決めること)+'</p>':'')+
+   (rows?'<div class="wayNext">'+btn('wayNext:'+i,'この先を広げる')+btn('wayStory:'+i,'一つの物語にする')+'</div>':'')+'</section>'
  }).join('')
  const old=page.querySelector('.wayList'),left=old?.scrollLeft,top=old?.scrollTop
  page.innerHTML='<div class="row">'+storyVersions(page.job)+'</div><div class="wayList">'+(body||(!t.removed?(t.raw.includes('【結末】')?'<details><summary>核心に触れる内容</summary><p>'+esc(t.raw)+'</p></details>':'<p>'+esc(t.raw)+'</p>'):''))+'</div>'
@@ -2662,7 +2663,14 @@ function wayAction(k,arg){
   for(const [j,p] of plan.entries()){
    let c=p.id?get(p.id):{...card(p.x,p.y,'',s.lines[j].text.replace(/^だから[、,， ]*/,''),'未定'),wayKey:p.wayKey,wayJob:id,waySource:s.title?copy(s):undefined}
    if(!p.id)d.cards.push(c)
-   if(prev&&!d.edges.some(e=>so(e)&&e.a===prev.id&&e.b===c.id))d.edges.push({id:uid(),a:prev.id,b:c.id,kind:'因果',label:''})
+   // 続けて書く行から広げた分は、同じ行の下にも並べる
+   let rows=d.notes||[],at=prev&&!p.id?rows.findIndex(row=>row.card===prev.id):-1
+   if(at>=0){
+    let level=depth(rows[at]),end=at+1
+    while(end<rows.length&&depth(rows[end])>level)end++
+    rows.splice(end,0,{card:c.id,depth:level+1,parent:prev.id})
+   }
+   if(prev&&!d.edges.some(e=>so(e)&&e.a===prev.id&&e.b===c.id))d.edges.push({id:uid(),a:prev.id,b:c.id,kind:'因果',label:'',...(at>=0?{indent:true}:{})})
    prev=c
   }
   u.sel=[prev.id];render()
@@ -2717,7 +2725,7 @@ function readStory(job){
 }
 async function storyAction(k,i){
  const page=$('#story'),{input:x,result:{story:t}}=page.job
- if(k==='closeStory'){page.remove();return}
+ if(k==='closeStory'){let ways=page.classList.contains('ways');page.remove();if(ways&&!u.view)fit(false);return}
  const c=get(x.origin)
  if(!c)return note('元のカードが見つかりません。設定から頼んだことの記録を開いてください。')
  const steps=all('#story .cause textarea').map(el=>el.value)

@@ -432,7 +432,7 @@ function keepPicture(key,v){
 }
 function loadPicture(key,v){
  if(key!=='img'||typeof v!=='string'||!/^picture:[0-9a-f]{64}$/.test(v))return v
- try{const data=fs.readFileSync(path.join(pictureDir,v.slice(8)),'utf8');pictureNames.set(data,v.slice(8));return data}catch{log('-','画像なし')}
+ try{const data=fs.readFileSync(path.join(pictureDir,v.slice(8)),'utf8');pictureNames.set(data,v.slice(8));return data}catch{log('-','画像なし');return v}
 }
 function write(name,value){
  const file=path.join(home,name+'.json'),tmp=file+'.tmp'

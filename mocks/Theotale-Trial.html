@@ -543,7 +543,7 @@ async function combine(){
    let meta=await api('work',w);works.set(meta.id,meta)
   }
   for(let a of incoming.docs){
-   if(!/^[a-zA-Z0-9-]+$/.test(a.id)||stock.has(a.id)||typeof a.text!=='string'||typeof a.title!=='string'||a.url&&!/^https?:\/\//i.test(a.url)||a.img&&!/^data:image\//.test(a.img))continue
+   if(!/^[a-zA-Z0-9-]+$/.test(a.id)||stock.has(a.id)||typeof a.text!=='string'||typeof a.title!=='string'||a.url&&!/^https?:\/\//i.test(a.url)||a.img&&!/^(data:image\/|picture:[0-9a-f]{64}$)/.test(a.img))continue
    if(a.steps&&(!Array.isArray(a.steps)||!Array.isArray(a.links)||!a.links.every(webURL)))continue
    await api('stock',{id:a.id,add:a})
   }
@@ -3454,7 +3454,7 @@ function valid(t){
  if(!Array.isArray(a.events)||!a.events.every(t=>id(t.id)&&str(t.text)&&str(t.time)&&Array.isArray(t.scenes)&&t.scenes.every(exists)))return false
  if(!a.cards.every(c=>[c.x,c.y,c.w??0,c.h??0].every(Number.isFinite)&&[c.type,c.title,c.text,c.body,c.place,c.time,c.status].every(str)&&[c.show,c.needs,c.links,c.refs].every(Array.isArray)&&c.show.every(str)&&c.refs.every(id)&&c.needs.every(n=>str(n.text)&&(!n.fact||id(n.fact))&&(!n.edgeId||id(n.edgeId)))&&c.links.every(l=>id(l.id))&&(!c.ref||id(c.ref))))return false
  if(a.title!==undefined&&!str(a.title))return false
- if(!a.edges.every(e=>id(e.id)&&exists(e.a)&&exists(e.b)&&(!e.quote||str(e.quote)))||!a.routes.every(r=>Array.isArray(r.steps)&&r.steps.every(k=>k==='loop'||exists(k))&&Array.isArray(r.carry))||!a.docs.every(a=>str(a.text)&&str(a.title)&&(!a.url||/^https?:\/\//i.test(a.url))&&(!a.img||/^data:image\//.test(a.img))))return false
+ if(!a.edges.every(e=>id(e.id)&&exists(e.a)&&exists(e.b)&&(!e.quote||str(e.quote)))||!a.routes.every(r=>Array.isArray(r.steps)&&r.steps.every(k=>k==='loop'||exists(k))&&Array.isArray(r.carry))||!a.docs.every(a=>str(a.text)&&str(a.title)&&(!a.url||/^https?:\/\//i.test(a.url))&&(!a.img||/^(data:image\/|picture:[0-9a-f]{64}$)/.test(a.img))))return false
  }
  return true
 }

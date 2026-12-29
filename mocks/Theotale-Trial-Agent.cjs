@@ -681,6 +681,8 @@ function settleShelf(j){
  }
  if(changed)saveShelf()
 }
+// 本人のCodexの設定にある別の道具を起こさない。その指定を知らない古いCodexでは、設定のまま頼む
+let ownSettings=false
 async function execute(j){
  const {research,input}=j,{data=[],dialogue=false,required=[],grow=false}=input
  const structure=input.structure,story=input.story||structure
@@ -698,6 +700,7 @@ async function execute(j){
  async function ask(name,message,options={}){
   try{return await attemptAI(name,message,options)}
   catch(e){
+   if(e.plain&&!stopped()&&/unexpected argument[^\n]*--ignore-user-config/.test(e.message)){ownSettings=true;return ask(name,message,options)}
    if(e.unasked||name!=='Gemini'||stopped()||!retryWriting(e.chars,options.retried,e.message))throw e
    try{return await ask(name,message,{...options,retried:true})}
    catch(next){if(keyTimeout(e.message)&&!quotaError(next.message))throw e;throw next}
@@ -705,7 +708,7 @@ async function execute(j){
  }
  async function attemptAI(name,message,{search=false,shape,collect=false,timeout=300000,opened}){
   provider=name
-  const work=path.join(root,'empty'+serial++),gemini=name==='Gemini'
+  const work=path.join(root,'empty'+serial++),gemini=name==='Gemini',plain=!gemini&&!ownSettings
   fs.mkdirSync(work)
   const format=path.join(root,'format'+serial+'.json')
   if(shape)fs.writeFileSync(format,JSON.stringify(shape))
@@ -715,8 +718,8 @@ async function execute(j){
    fs.writeFileSync(settings,JSON.stringify({agentMode:'',enableTerminalSandbox:true,useG1Credits:false,permissions:{deny:['command(*)','write_file(*)','read_url(*)','execute_url(*)','mcp(*)']}}))
    args=['--sandbox','--settings',settings,'--model',model,'--input-format','stream-json','--output-format','stream-json','--disable-slash-commands']
    if(shape)j.writePrompt=message+='\n返事は次の形式のJSONだけ。\n'+JSON.stringify(shape)
-  }else args=[...(search?['--search']:[]),'exec','--json','--sandbox','read-only','--ephemeral','--skip-git-repo-check',
-    ...(shape?['--output-schema',format]:['--model','gpt-6.3-astra','-c','model_reasoning_effort="low"']),'-']
+  }else args=[...(search?['--search']:[]),'exec',...(plain?['--ignore-user-config']:[]),'--json','--sandbox','read-only','--ephemeral','--skip-git-repo-check',
+    ...(shape?['--output-schema',format]:[]),'--model','gpt-6.3-astra','-c','model_reasoning_effort="low"','-']
   const child=launchAI(name,args,work)
   children.add(child)
   let buffer='',out='',err='',timer,result,expired=false,chars=0,wrongModel=false,keyExpired=false,limited=false
@@ -770,7 +773,7 @@ async function execute(j){
    if(code!==0||gemini&&(result?.status!=='SUCCESS'||!clean(result.response))||!gemini&&!out&&err)throw Error(err+JSON.stringify(result||{}))
    availability[name]=''
    return gemini?result.response:out
-  }catch(e){e.chars=chars||result?.response?.length;if(limited)e.message='quota';else if(keyExpired)e.message='Keyring LoadStoredToken timed out';e.provider=name;throw e}finally{clearTimeout(timer);children.delete(child)}
+  }catch(e){e.plain=plain;e.chars=chars||result?.response?.length;if(limited)e.message='quota';else if(keyExpired)e.message='Keyring LoadStoredToken timed out';e.provider=name;throw e}finally{clearTimeout(timer);children.delete(child)}
  }
  const checks=new Map()
  // 向きの違う三つを同時に進め、書けた物から出す。頼まれた時に書く側も開いておき、調べ終わりを待たせる

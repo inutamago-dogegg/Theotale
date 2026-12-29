@@ -1019,7 +1019,8 @@ function uses(a){
  d.edges.some(e=>e.a===a.id&&e.b===c.id||e.b===a.id&&e.a===c.id))
 }
 function reviewUses(a){
- if(['設定','情報'].includes(a.type)||a.ref||a.lie)for(let c of uses(a))c.review=true
+ if(!['設定','情報'].includes(a.type)&&!a.ref&&!a.lie&&!a.review)return
+ for(let c of [...a.type==='場面'?[]:uses(a),...d.edges.filter(e=>e.kind==='因果'&&e.a===a.id).map(e=>get(e.b)).filter(Boolean)])if(c!==a)c.review=true
 }
 const states=['知っている','知らない','思い違い','知っていて隠している']
 // 「橋番の少女は渡ったことがない」のように書いた人物は、主語を名前にする
@@ -1353,7 +1354,7 @@ function pathTaken(e){
 }
 function cardTools(c){
  if(c.type==='枠'||edit||cur()!==c||u.sel.length!==1)return ''
- return '<div class="cardTools">'+btn('body','本文')+(['場面','未定'].includes(c.type)?btn('markPeak','見どころ',c.peak):'')+btn('types:card','種類')+btn('ai','AIに頼む')+btn('cardMore','…')+'</div>'
+ return '<div class="cardTools">'+(c.review?btn('review','見直した'):'')+btn('body','本文')+(['場面','未定'].includes(c.type)?btn('markPeak','見どころ',c.peak):'')+btn('types:card','種類')+btn('ai','AIに頼む')+btn('cardMore','…')+'</div>'
 }
 function tile(c){
  let steps=u.view===3?route().steps.flatMap((t,i)=>t.id===c.id?[i+1]:[]):[]

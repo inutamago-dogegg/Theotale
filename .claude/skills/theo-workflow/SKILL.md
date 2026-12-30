@@ -90,7 +90,15 @@ Claudeは要件の整理、質問の取りまとめ、依頼文、結果の確�
 Get-Content task.md -Raw | codex exec --ephemeral -m gpt-6.3-astra -c model_reasoning_effort=low --sandbox workspace-write -C <作業用のリポジトリ> -o result.md -
 ```
 
-仕事ごとに新しい会話で始め、続きも、必要なことを依頼文に書いて渡す。本人のCodexの一覧に溜まらないよう、`--ephemeral` を必ず付ける。モデルは `gpt-6.3-astra` の `low` を基本にし、単純な作業は `gpt-6.2-sol` も試す。実際に足りなかった作業だけ上げる。commitとpushは、差分と試験結果を確かめた側が行う。Codexの報告だけで完了にしない。
+仕事ごとに新しい会話で始める。
+
+本人のCodexの一覧に、使わない会話を溜めない。
+
+- 一度頼んで返事をもらえば終わる物(調べもの、確かめ、試験)は、上のように `--ephemeral` を付けて残さない。
+- 直しや見直しを重ねる作業は、`--ephemeral` を外して会話を残し、続きは `codex exec resume <番号>` で頼む。番号は始めた時に控える。
+- その作業が終わったら、控えた番号だけを `codex delete` で消す。自分が始めていない会話は消さない。
+
+モデルは `gpt-6.3-astra` の `low` を基本にし、単純な作業は `gpt-6.2-sol` も試す。実際に足りなかった作業だけ上げる。commitとpushは、差分と試験結果を確かめた側が行う。Codexの報告だけで完了にしない。
 
 ## 試験と完成
 

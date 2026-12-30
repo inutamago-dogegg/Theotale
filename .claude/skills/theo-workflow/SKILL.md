@@ -87,10 +87,10 @@ Claudeは要件の整理、質問の取りまとめ、依頼文、結果の確�
 本人のパソコンでは、普段の作業フォルダを使わず、別に取得したリポジトリで実行する。書き込みを許すのは編集を任せるときだけにする。
 
 ```powershell
-Get-Content task.md -Raw | codex exec -m gpt-6.3-astra -c model_reasoning_effort=low --sandbox workspace-write -C <作業用のリポジトリ> -o result.md -
+Get-Content task.md -Raw | codex exec --ephemeral -m gpt-6.3-astra -c model_reasoning_effort=low --sandbox workspace-write -C <作業用のリポジトリ> -o result.md -
 ```
 
-仕事ごとに新しい会話で始め、続きも、必要なことを依頼文に書いて渡す。モデルは `gpt-6.3-astra` の `low` を基本にし、単純な作業は `gpt-6.2-sol` も試す。実際に足りなかった作業だけ上げる。commitとpushは、差分と試験結果を確かめた側が行う。Codexの報告だけで完了にしない。
+仕事ごとに新しい会話で始め、続きも、必要なことを依頼文に書いて渡す。本人のCodexの一覧に溜まらないよう、`--ephemeral` を必ず付ける。モデルは `gpt-6.3-astra` の `low` を基本にし、単純な作業は `gpt-6.2-sol` も試す。実際に足りなかった作業だけ上げる。commitとpushは、差分と試験結果を確かめた側が行う。Codexの報告だけで完了にしない。
 
 ## 試験と完成
 

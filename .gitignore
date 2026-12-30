@@ -1,0 +1,8 @@
+# 実在の作品の分析と、AIを試した記録は手元だけに置く
+/mocks/structures/
+/docs/trials/round*
+/docs/trials/ideas*
+/docs/trials/structures/
+/docs/trials/synopsis-compare*
+/docs/trials/gemini-in-app.md
+/mocks/theotale-works.json
